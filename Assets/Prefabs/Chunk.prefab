@@ -38,7 +38,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &5282562841596747586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76,8 +76,11 @@ MonoBehaviour:
   padding: -2
   rectTransform: {fileID: 583149048832893429}
   pointPrefab: {fileID: 5414057466656140589, guid: 5af3ad76395d3e04aac0cf9e21f535f2, type: 3}
+  spriteRenderer: {fileID: 8574554792719719528}
   chunkWidth: 20
   chunkHeight: 20
+  minimumDistanceBetweenObjects: 5
+  randomSampling: 20
 --- !u!1 &4522600078863707930
 GameObject:
   m_ObjectHideFlags: 0

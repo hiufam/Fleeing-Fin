@@ -9,18 +9,28 @@ class Chunk : MonoBehaviour
   public RectTransform rectTransform;
   public GameObject pointPrefab;
 
+  public SpriteRenderer spriteRenderer;
+
 
   public float chunkWidth = 20f;
   public float chunkHeight = 20f;
+  public float minimumDistanceBetweenObjects = 5f;
+  public int randomSampling = 20;
+
 
   void Start()
   {
     chunkWidth += padding;
     chunkHeight += padding;
 
-    PoissonDiskSampling(2f, 20).ForEach((p) =>
+    Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
+    spriteRenderer.color = color;
+
+    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
+
+    PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
     {
-      Instantiate(pointPrefab, p + (Vector2)rectTransform.position - new Vector2(padding / 2, padding / 2), Quaternion.identity);
+      Instantiate(pointPrefab, p + chunkBottomLeft, Quaternion.identity);
     });
   }
 
