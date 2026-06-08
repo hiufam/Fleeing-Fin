@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-class Chunk : MonoBehaviour
+public class Chunk : MonoBehaviour
 {
   public float padding = 0f;
   
@@ -10,6 +10,7 @@ class Chunk : MonoBehaviour
   public GameObject pointPrefab;
 
   public SpriteRenderer spriteRenderer;
+  public List<GameObject> gameObjects = new List<GameObject>();
 
 
   public float chunkWidth = 20f;
@@ -17,6 +18,14 @@ class Chunk : MonoBehaviour
   public float minimumDistanceBetweenObjects = 5f;
   public int randomSampling = 20;
 
+
+  public void OnDestroy()
+  {
+    gameObjects.ForEach((o) =>
+    {
+      Destroy(o);
+    });
+  }
 
   void Start()
   {
@@ -30,7 +39,8 @@ class Chunk : MonoBehaviour
 
     PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
     {
-      Instantiate(pointPrefab, p + chunkBottomLeft, Quaternion.identity);
+      GameObject o = Instantiate(pointPrefab, p + chunkBottomLeft, Quaternion.identity);
+      gameObjects.Add(o);
     });
   }
 

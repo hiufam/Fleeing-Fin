@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-class TerrainView : MonoBehaviour
+public class TerrainView : MonoBehaviour
 {
   [SerializeField] private Chunk chunkPrefab;
   [SerializeField] private Player player;
@@ -18,17 +18,40 @@ class TerrainView : MonoBehaviour
   void Update()
   {
     Vector2 playerPos = player.transform.position;
+    int[] indices = GetPositionChunkIndices(playerPos);
 
-    int chunkIndexX = (int)Math.Floor(playerPos.x / chunkPrefab.rectTransform.rect.width);
-    int chunkIndexY = (int)Math.Floor(playerPos.y / chunkPrefab.rectTransform.rect.height);
-
-    string playerChunkIndex = chunkIndexX + "" + chunkIndexY;
+    string playerChunkIndex = indices[0] + "_" + indices[1];
     if (playerChunkIndex != prevPlayerChunkIndex || prevPlayerChunkIndex == null) 
     {
       GenerateChunks(3, 3, playerPos);
     }
 
     prevPlayerChunkIndex = playerChunkIndex;
+  }
+
+  public int[] GetPositionChunkIndices(Vector2 pos)
+  {
+    int chunkIndexX = (int)Math.Floor(pos.x / chunkPrefab.rectTransform.rect.width);
+    int chunkIndexY = (int)Math.Floor(pos.y / chunkPrefab.rectTransform.rect.height);
+    return new int[] { chunkIndexX, chunkIndexY };
+  }
+
+  public Dictionary<string, Chunk> GetChunks()
+  {
+    return chunks;
+  }
+
+  public int[] GetChunkIndices(string id)
+  {
+    string[] indices = id.Split('_');
+    return new int[] {int.Parse(indices[0]), int.Parse(indices[1])};
+  }
+
+  public void RemoveChunk(string id)
+  {
+    Chunk chunk = chunks[id];
+    chunks.Remove(id);
+    Destroy(chunk.gameObject);
   }
 
   /// <summary>
@@ -49,7 +72,7 @@ class TerrainView : MonoBehaviour
         int newChunkIndexX = chunkIndexX + i;
         int newChunkIndexY = chunkIndexY + j;
 
-        string chunkId = newChunkIndexX + "" + newChunkIndexY;
+        string chunkId = newChunkIndexX + "_" + newChunkIndexY;
 
         if (!chunks.ContainsKey(chunkId)) {
           Vector2 chunkPos = new Vector2(newChunkIndexX * chunkPrefab.rectTransform.rect.width, newChunkIndexY * chunkPrefab.rectTransform.rect.height);
