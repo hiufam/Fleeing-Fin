@@ -1,46 +1,27 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Sweeper : MonoBehaviour
 {
-  public Player player;
-  public TerrainView terrainView;
+  public bool isSpin = false;
+  public bool isClockwise = true;
 
-  public float speed = 1f;
+  public float minSpinSpeed = 10f;
+  public float maxSpinSpeed = 30f;
 
-  // Start is called once before the first execution of Update after the MonoBehaviour is created
+  private float spinSpeed;
+  private int spinDirection = 1;
+
   void Start()
-  {
-
+  { 
+    if (!isClockwise)
+    {
+      spinDirection = -1;
+    }
+    spinSpeed = Random.Range(minSpinSpeed, maxSpinSpeed);
   }
 
-  // Update is called once per frame
   void Update()
   {
-    // Remove chunks that are 2 y-chunk-indices below sweeper
-    List<string> removableChunkIds = new List<string>();
-
-    int[] posChunkIndices = terrainView.GetPositionChunkIndices(transform.position);
-    foreach(KeyValuePair<string, Chunk> entry in terrainView.GetChunks())
-    {
-      int[] indices = terrainView.GetChunkIndices(entry.Key);
-      if (posChunkIndices[1] - indices[1] >= 2)
-      {
-        removableChunkIds.Add(entry.Key);
-      }
-    }
-
-    removableChunkIds.ForEach((id) =>
-    {
-      terrainView.RemoveChunk(id);
-    });
-  }
-
-  void FixedUpdate()
-  {
-    transform.position = new Vector2(player.transform.position.x, transform.position.y);
-
-    Vector3 movement = new Vector3(0, 1);
-    transform.position += speed * Time.deltaTime * movement;
+    transform.RotateAround(transform.position, spinDirection * Vector3.forward, spinSpeed * Time.deltaTime);
   }
 }

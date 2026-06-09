@@ -74,12 +74,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
   padding: -2
+  objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   rectTransform: {fileID: 583149048832893429}
   pointPrefab: {fileID: 5414057466656140589, guid: 5af3ad76395d3e04aac0cf9e21f535f2, type: 3}
   spriteRenderer: {fileID: 8574554792719719528}
+  gameObjects: []
   chunkWidth: 20
   chunkHeight: 20
-  minimumDistanceBetweenObjects: 5
+  minimumDistanceBetweenObjects: 4.5
   randomSampling: 20
 --- !u!1 &4522600078863707930
 GameObject:

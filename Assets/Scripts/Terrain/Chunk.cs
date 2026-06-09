@@ -2,15 +2,29 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+public struct ChunkItem
+{
+  public int weight;
+  public GameObject prefab;
+
+  public ChunkItem(int weight, GameObject prefab)
+  {
+    this.weight = weight;
+    this.prefab = prefab;
+  }
+}
+
 public class Chunk : MonoBehaviour
 {
   public float padding = 0f;
   
+  public ChunkObjectsManagerScriptable objectsManager;
   public RectTransform rectTransform;
   public GameObject pointPrefab;
 
   public SpriteRenderer spriteRenderer;
   public List<GameObject> gameObjects = new List<GameObject>();
+  public List<ChunkItem> items = new List<ChunkItem>();
 
 
   public float chunkWidth = 20f;
@@ -29,6 +43,14 @@ public class Chunk : MonoBehaviour
 
   void Start()
   {
+    if (objectsManager)
+    {
+      objectsManager.items.ForEach((o) =>
+      {
+        items.Add(new ChunkItem(o.spawnRate, o.prefab));
+      });
+    }
+
     chunkWidth += padding;
     chunkHeight += padding;
 
@@ -39,7 +61,10 @@ public class Chunk : MonoBehaviour
 
     PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
     {
-      GameObject o = Instantiate(pointPrefab, p + chunkBottomLeft, Quaternion.identity);
+      Vector2 spawnPosition = p + chunkBottomLeft;
+      ChunkItem ChunkItem = PickItem();
+
+      GameObject o = Instantiate(ChunkItem.prefab, spawnPosition, Quaternion.identity);
       gameObjects.Add(o);
     });
   }
@@ -148,5 +173,27 @@ public class Chunk : MonoBehaviour
     int yIndex = (int)Math.Floor(point.y / cellSize);
 
     grid[xIndex, yIndex] = point;
+  }
+  private ChunkItem PickItem()
+  {
+    int totalWeight = 0;
+    foreach (ChunkItem item in items)
+    {
+      totalWeight += item.weight;
+    }
+
+    int roll = UnityEngine.Random.Range(0, totalWeight);
+
+    int cumulative = 0;
+    foreach (ChunkItem item in items)
+    {
+      cumulative += item.weight;
+      if (roll < cumulative)
+      {
+        return item;
+      }
+    }
+
+    return items[0];
   }
 }
