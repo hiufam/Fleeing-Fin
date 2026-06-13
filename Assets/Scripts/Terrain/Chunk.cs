@@ -55,7 +55,7 @@ public class Chunk : MonoBehaviour
     chunkHeight += padding;
 
     Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
-    spriteRenderer.color = color;
+    // spriteRenderer.color = color;
 
     Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
 

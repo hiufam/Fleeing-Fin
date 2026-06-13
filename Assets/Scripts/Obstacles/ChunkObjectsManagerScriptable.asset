@@ -19,3 +19,5 @@ MonoBehaviour:
     prefab: {fileID: 5982211354296073271, guid: 63db9e1fa8842294a90c99b8cd3d9621, type: 3}
   - spawnRate: 1
     prefab: {fileID: 5982211354296073271, guid: 7d01459b20335e846ba5d771cc6005e7, type: 3}
+  - spawnRate: 1
+    prefab: {fileID: 4566507894135486798, guid: 3766a5ff1f9608b449f8c1bca4f161f1, type: 3}
