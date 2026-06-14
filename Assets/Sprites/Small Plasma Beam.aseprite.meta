@@ -189,9 +189,9 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 0
-        y: 7
+        y: 10
         width: 112
-        height: 19
+        height: 13
       spriteId: 9189d82df80e8ae4fbf7000932163dfc
     linkedCells: []
     tileCells: []

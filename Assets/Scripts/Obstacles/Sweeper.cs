@@ -33,7 +33,7 @@ public class Sweeper : MonoBehaviour
     int plasmaLength = Random.Range(minLength, maxLength);
     plasmaSprite.size = new Vector2(plasmaLength, plasmaSprite.size.y);
 
-    float plasmaBoxOffset = 0.75f;
+    float plasmaBoxOffset = 0.70f;
     leftPlasmaBox.transform.localPosition = new Vector2(-(plasmaLength / 2f + plasmaBoxOffset), 0);
     rightPlasmaBox.transform.localPosition = new Vector2(plasmaLength / 2f + plasmaBoxOffset, 0);
   
