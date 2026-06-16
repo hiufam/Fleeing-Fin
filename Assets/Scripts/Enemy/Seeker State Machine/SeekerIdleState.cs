@@ -11,6 +11,6 @@ public class SeekerIdleState : State
 
   public override void OnEnter()
   {
-    Debug.Log("idle");
+    // Debug.Log("idle");
   }
 }

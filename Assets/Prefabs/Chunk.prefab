@@ -73,16 +73,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8ad2c53f8811143990538e8839010f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
+  x: 0
+  y: 0
+  color: {r: 0, g: 0, b: 0, a: 0}
   padding: -2
   objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   rectTransform: {fileID: 583149048832893429}
   pointPrefab: {fileID: 5414057466656140589, guid: 5af3ad76395d3e04aac0cf9e21f535f2, type: 3}
   spriteRenderer: {fileID: 8574554792719719528}
-  gameObjects: []
+  chunkObjects: []
   chunkWidth: 20
   chunkHeight: 20
   minimumDistanceBetweenObjects: 4.5
-  randomSampling: 20
+  randomSampling: 1
 --- !u!1 &4522600078863707930
 GameObject:
   m_ObjectHideFlags: 0

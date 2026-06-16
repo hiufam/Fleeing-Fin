@@ -1,7 +1,10 @@
 using UnityEngine;
 
-public class Spike : MonoBehaviour
+public class Spike : ChunkObject
 {
+  public override ObjectType Type => ObjectType.Spike;
+  public override Chunk Chunk {get; set;}
+
   // Start is called once before the first execution of Update after the MonoBehaviour is created
   void Start()
   {
@@ -16,6 +19,11 @@ public class Spike : MonoBehaviour
 
   void OnTriggerEnter2D(Collider2D collision)
   {
-    Debug.Log("Death");  
+    // Debug.Log("Death");  
+  }
+
+  public override object GetData()
+  {
+    return new () {};
   }
 }

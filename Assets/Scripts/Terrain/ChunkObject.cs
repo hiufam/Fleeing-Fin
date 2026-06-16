@@ -1,0 +1,24 @@
+using Unity.Mathematics;
+using UnityEngine;
+
+public enum ObjectType
+{
+  Seeker,
+  Spike,
+  Sweeper,
+}
+
+public abstract class ChunkObject : MonoBehaviour
+{
+  public abstract Chunk Chunk { get; set; }
+  public abstract ObjectType Type { get; } 
+  public abstract object GetData();
+}
+
+public class ChunkObjectData
+{
+  public ObjectType type;
+  // position relative to chunk origin
+  public float2 position;
+  public object data;
+}

@@ -11,6 +11,6 @@ public class SeekerSeekingState : State
 
   public override void OnEnter()
   {
-    Debug.Log("seeking");
+    // Debug.Log("seeking");
   }
 }

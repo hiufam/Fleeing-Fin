@@ -1,21 +1,35 @@
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
+using System.Linq;
 using UnityEngine;
 
 public struct ChunkItem
 {
   public int weight;
-  public GameObject prefab;
+  public ChunkObject prefab;
 
-  public ChunkItem(int weight, GameObject prefab)
+  public ChunkItem(int weight, ChunkObject prefab)
   {
     this.weight = weight;
     this.prefab = prefab;
   }
 }
 
+public class ChunkData
+{
+  public int x;
+  public int y;
+  public Color color;
+  public ChunkObjectData[] chunkObjects;
+}
+
 public class Chunk : MonoBehaviour
 {
+  public int x;
+  public int y;
+
+  public Color color;
   public float padding = 0f;
   
   public ChunkObjectsManagerScriptable objectsManager;
@@ -23,25 +37,49 @@ public class Chunk : MonoBehaviour
   public GameObject pointPrefab;
 
   public SpriteRenderer spriteRenderer;
-  public List<GameObject> gameObjects = new List<GameObject>();
+  public List<ChunkObject> chunkObjects = new List<ChunkObject>();
   public List<ChunkItem> items = new List<ChunkItem>();
-
 
   public float chunkWidth = 20f;
   public float chunkHeight = 20f;
   public float minimumDistanceBetweenObjects = 5f;
   public int randomSampling = 20;
-
-
+  
   public void OnDestroy()
   {
-    gameObjects.ForEach((o) =>
+    chunkObjects.ForEach((o) =>
     {
-      Destroy(o);
+      if (o != null)
+      {
+        Destroy(o.gameObject);
+      }
     });
   }
 
   void Start()
+  {
+
+  }
+
+  public ChunkData GetData()
+  {
+    ChunkObjectData[] objectDatas = chunkObjects.Select(o => new ChunkObjectData()
+    {
+      data = o.GetData(),
+      type = o.Type,
+      position = { x = o.transform.position.x, y = o.transform.position.y },
+    }).ToArray();
+
+    return new()
+    {
+      chunkObjects = objectDatas,
+      x = x,
+      y = y,
+      color = color,
+    };
+  }
+
+  public void CreateObjects(ChunkData data = null)
   {
     if (objectsManager)
     {
@@ -54,19 +92,41 @@ public class Chunk : MonoBehaviour
     chunkWidth += padding;
     chunkHeight += padding;
 
-    Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
-    // spriteRenderer.color = color;
-
     Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
-
-    PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
+    
+    if (data != null)
     {
-      Vector2 spawnPosition = p + chunkBottomLeft;
-      ChunkItem ChunkItem = PickItem();
+      ChunkObjectData[] objectData = data.chunkObjects;
+      List<Items> prefabItems = objectsManager.items;
 
-      GameObject o = Instantiate(ChunkItem.prefab, spawnPosition, Quaternion.identity);
-      gameObjects.Add(o);
-    });
+      foreach (ChunkObjectData od in objectData)
+      {
+        ChunkObject o = Instantiate(prefabItems.Find((i) => i.objectType == od.type).prefab, new Vector2(od.position.x, od.position.y), Quaternion.identity);
+        o.Chunk = this;
+        chunkObjects.Add(o);
+      }
+
+      // Debugging
+      spriteRenderer.color = data.color;
+      color = data.color;
+    }
+    else
+    {
+      PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
+      {
+        Vector2 spawnPosition = p + chunkBottomLeft;
+        ChunkItem ChunkItem = PickItem();
+
+        ChunkObject o = Instantiate(ChunkItem.prefab, spawnPosition, Quaternion.identity);
+        o.Chunk = this;
+        chunkObjects.Add(o);
+      });
+
+      // Debugging
+      Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
+      spriteRenderer.color = color;
+      this.color = color;
+    }
   }
 
   // Source: https://sighack.com/post/poisson-disk-sampling-bridsons-algorithm

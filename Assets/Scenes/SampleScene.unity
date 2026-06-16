@@ -412,7 +412,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 16.875
+  orthographic size: 33.75
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -456,7 +456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
   m_ComponentVersion: 1
-  m_AssetsPPU: 32
+  m_AssetsPPU: 16
   m_RefResolutionX: 1
   m_RefResolutionY: 1080
   m_CropFrame: 0
@@ -1058,6 +1058,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Terrain
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   player: {fileID: 1463458026}
+  chunksCache:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!4 &1523851170
 Transform:
   m_ObjectHideFlags: 0
@@ -1212,9 +1222,9 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 619394802}
-  - {fileID: 1463458027}
   - {fileID: 275625483}
   - {fileID: 1718973858}
   - {fileID: 374271067}
-  - {fileID: 1523851170}
   - {fileID: 1409241824}
+  - {fileID: 1523851170}
+  - {fileID: 1463458027}

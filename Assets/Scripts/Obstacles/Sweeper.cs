@@ -1,7 +1,7 @@
 using Unity.Collections;
 using UnityEngine;
 
-public class Sweeper : MonoBehaviour
+public class Sweeper : ChunkObject
 {
   public GameObject plasmaBeam;
   public GameObject leftPlasmaBox;
@@ -17,6 +17,14 @@ public class Sweeper : MonoBehaviour
 
   private float spinSpeed;
   private int spinDirection = 1;
+
+  public override ObjectType Type =>  ObjectType.Sweeper;
+  public override Chunk Chunk {get; set;}
+
+  public override object GetData()
+  {
+    return new () {};
+  }
 
   void Start()
   { 

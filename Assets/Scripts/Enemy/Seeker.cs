@@ -1,7 +1,13 @@
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
-public class Seeker : MonoBehaviour
+public struct SeekerData
+{
+  public float speed;
+}
+
+public class Seeker : ChunkObject
 {
   public float speed = 5f;
   public CircleCollider2D detectionRange;
@@ -14,6 +20,9 @@ public class Seeker : MonoBehaviour
   private StateContext stateContext;
   private SeekerIdleState idleState;
   private SeekerSeekingState seekingState;
+
+  public override ObjectType Type => ObjectType.Seeker;
+  public override Chunk Chunk {get; set;}
 
   // Start is called once before the first execution of Update after the MonoBehaviour is created
   void Awake()
@@ -34,7 +43,20 @@ public class Seeker : MonoBehaviour
   // Update is called once per frame
   void Update()
   {
+    // If entity move to different CACHED chunk, update its chunk and itself
+    int2 indices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
+    if (Chunk != null && (indices.x != Chunk.x || indices.y != Chunk.y))
+    {
+      ChunkCache chunkCache = TerrainView.Instance.FindCacheChunk(indices.x, indices.y, TerrainView.Instance.chunksCache);
+      if (chunkCache == null) return;
+      
+      Chunk newChunk = chunkCache.chunk;
+      
+      Chunk.chunkObjects.Remove(this);
+      newChunk.chunkObjects.Add(this);
 
+      Chunk = newChunk;
+    }
   }
 
   void FixedUpdate()
@@ -66,5 +88,15 @@ public class Seeker : MonoBehaviour
       detectionOutline.SetColor(Color.yellow);
       stateContext.TransitionTo(idleState);
     }
+  }
+
+  public override object GetData()
+  {
+    SeekerData data = new()
+    {
+      speed = speed
+    };
+
+    return data;
   }
 }

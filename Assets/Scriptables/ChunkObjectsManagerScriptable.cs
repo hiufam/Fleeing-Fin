@@ -4,8 +4,9 @@ using UnityEngine;
 
 [Serializable]
 public class Items {
+  public ObjectType objectType;
   public int spawnRate;
-  public GameObject prefab;
+  public ChunkObject prefab;
 }
 
 [CreateAssetMenu(fileName = "ChunkObjectsManagerScriptable", menuName = "Scriptable Objects/ChunkObjectsManagerScriptable")]

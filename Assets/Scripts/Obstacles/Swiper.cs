@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class Swiper : MonoBehaviour
@@ -20,11 +21,11 @@ public class Swiper : MonoBehaviour
     // Remove chunks that are 2 y-chunk-indices below sweeper
     List<string> removableChunkIds = new List<string>();
 
-    int[] posChunkIndices = terrainView.GetPositionChunkIndices(transform.position);
+    int2 posChunkIndices = terrainView.GetPositionChunkIndices(transform.position);
     foreach(KeyValuePair<string, Chunk> entry in terrainView.GetChunks())
     {
       int[] indices = terrainView.GetChunkIndices(entry.Key);
-      if (posChunkIndices[1] - indices[1] >= 2)
+      if (posChunkIndices.y - indices[1] >= 2)
       {
         removableChunkIds.Add(entry.Key);
       }
