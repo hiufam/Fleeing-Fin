@@ -85,7 +85,7 @@ MonoBehaviour:
   chunkWidth: 20
   chunkHeight: 20
   minimumDistanceBetweenObjects: 4.5
-  randomSampling: 1
+  randomSampling: 20
 --- !u!1 &4522600078863707930
 GameObject:
   m_ObjectHideFlags: 0

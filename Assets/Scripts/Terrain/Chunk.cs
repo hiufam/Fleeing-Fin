@@ -20,6 +20,8 @@ public class ChunkData
 {
   public int x;
   public int y;
+  public float heightMultipler;
+  public bool isSafeZone;
   public Color color;
   public ChunkObjectData[] chunkObjects;
 }
@@ -28,6 +30,9 @@ public class Chunk : MonoBehaviour
 {
   public int x;
   public int y;
+  // Use height multipler to adjust chunk height for terrain loop
+  public float heightMultipler = 1f;
+  public bool isSafeZone = false;
 
   public Color color;
   public float padding = 0f;
@@ -56,9 +61,13 @@ public class Chunk : MonoBehaviour
     });
   }
 
-  void Start()
+  void Awake()
   {
-
+    // For every n - 1 chunks there is a safe zone (Some objects might get despawned)
+    if ((int)(transform.position.y / chunkHeight) % 10 == 0)
+    {
+      isSafeZone = true;
+    }
   }
 
   public ChunkData GetData()
@@ -76,11 +85,18 @@ public class Chunk : MonoBehaviour
       x = x,
       y = y,
       color = color,
+      heightMultipler = heightMultipler,
+      isSafeZone = isSafeZone,
     };
   }
 
   public void CreateObjects(ChunkData data = null)
   {
+    if (isSafeZone)
+    {
+      return;
+    }
+
     if (objectsManager)
     {
       objectsManager.items.ForEach((o) =>
