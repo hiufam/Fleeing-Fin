@@ -109,34 +109,40 @@ public class Chunk : MonoBehaviour
     chunkWidth += padding;
     chunkHeight += padding;
 
-    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
     
     if (data != null)
     {
-      SpawnObjectsFromData(data);
+      SpawnExistingObjects(data);
     }
     else
     {
-      PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
-      {
-        Vector2 spawnPosition = p + chunkBottomLeft;
-        ChunkItem? ChunkItem = PickItem();
-
-        if (ChunkItem == null) return;
-
-        ChunkObject o = Instantiate(ChunkItem.Value.prefab, spawnPosition, Quaternion.identity);
-        o.Chunk = this;
-        chunkObjects.Add(o);
-      });
-
-      // Debugging
-      Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
-      spriteRenderer.color = color;
-      this.color = color;
+      SpawnNewObjects();
     }
   }
 
-  private void SpawnObjectsFromData(ChunkData data)
+  private void SpawnNewObjects()
+  {
+    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
+
+    PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
+    {
+      Vector2 spawnPosition = p + chunkBottomLeft;
+      ChunkItem? ChunkItem = PickItem();
+
+      if (ChunkItem == null) return;
+
+      ChunkObject o = Instantiate(ChunkItem.Value.prefab, spawnPosition, Quaternion.identity);
+      o.Chunk = this;
+      chunkObjects.Add(o);
+    });
+
+    // Debugging
+    Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
+    spriteRenderer.color = color;
+    this.color = color;
+  }
+
+  private void SpawnExistingObjects(ChunkData data)
   {
     ChunkObjectData[] objectData = data.chunkObjects;
     List<Items> prefabItems = objectsManager.items;
