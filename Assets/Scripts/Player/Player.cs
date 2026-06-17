@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
@@ -12,6 +13,7 @@ public class Player : MonoBehaviour
   
 
   private Rigidbody2D rb;
+  private SpriteRenderer sprite;
   private float movementX;
   private float movementY;
   private Vector2 lookVector;
@@ -22,6 +24,7 @@ public class Player : MonoBehaviour
     // InputSystem.actions.FindActionMap("Player").Disable();
 
     rb = GetComponent<Rigidbody2D>();
+    sprite = GetComponent<SpriteRenderer>();
 
     if (weapon)
     {
@@ -62,6 +65,33 @@ public class Player : MonoBehaviour
     if (backgroundImage != null)
     {
       backgroundImage.ScrollImage(rb.linearVelocityX * bgDrag * Time.deltaTime, rb.linearVelocityY * bgDrag * Time.deltaTime);
+    }
+
+    if (rb.linearVelocityX > 0)
+    {
+      sprite.flipX = false;
+    }
+
+
+    if (rb.linearVelocityX < 0)
+    {
+      sprite.flipX = true;
+    }
+
+    var angle = Vector2.SignedAngle((sprite.flipX ? -1 : 1) * Vector2.right, rb.linearVelocity);
+    transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+  }
+
+  private void OnDrawGizmos()
+  {
+    if (rb != null)
+    {
+      // Set the color for the line
+      Gizmos.color = Color.red;
+
+      // Draw line from this object's position to the target's position
+      Gizmos.DrawLine(transform.position, rb.linearVelocity + (Vector2)transform.position);
+      
     }
   }
 
