@@ -430,8 +430,8 @@ MonoBehaviour:
   plasmaBeam: {fileID: 3974906576765794820}
   leftPlasmaBox: {fileID: 5979790227043416176}
   rightPlasmaBox: {fileID: 5888728573042229408}
-  isSpin: 0
-  isClockwise: 1
+  isSpin: 1
+  isClockwise: 0
   minLength: 5
   maxLength: 7
   minSpinSpeed: 10

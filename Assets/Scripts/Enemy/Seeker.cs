@@ -99,4 +99,10 @@ public class Seeker : ChunkObject
 
     return data;
   }
+
+  public override void LoadData(object data)
+  {
+    SeekerData seekerData = (SeekerData)data;
+    speed = seekerData.speed;
+  }
 }

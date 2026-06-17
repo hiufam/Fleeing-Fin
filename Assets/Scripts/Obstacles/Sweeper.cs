@@ -1,6 +1,12 @@
 using Unity.Collections;
 using UnityEngine;
 
+public struct SweeperData
+{
+  public bool isClockwise;
+}
+
+
 public class Sweeper : ChunkObject
 {
   public GameObject plasmaBeam;
@@ -23,7 +29,16 @@ public class Sweeper : ChunkObject
 
   public override object GetData()
   {
-    return new () {};
+    return new SweeperData ()
+    {
+      isClockwise = isClockwise
+    };
+  }
+
+  public override void LoadData(object data)
+  {
+    SweeperData sweeperData = (SweeperData)data;
+    isClockwise = sweeperData.isClockwise;
   }
 
   void Start()

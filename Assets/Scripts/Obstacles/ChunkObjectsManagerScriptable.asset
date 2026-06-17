@@ -20,7 +20,7 @@ MonoBehaviour:
     spawnRate: 10
     prefab: {fileID: 694135415394022693, guid: 63db9e1fa8842294a90c99b8cd3d9621, type: 3}
   - objectType: 2
-    spawnRate: 10
+    spawnRate: 0
     prefab: {fileID: 694135415394022693, guid: 7d01459b20335e846ba5d771cc6005e7, type: 3}
   - objectType: 0
     spawnRate: 10

@@ -405,9 +405,9 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.31250003
+    x: 0
     y: 0
-    width: 0.37500003
+    width: 1
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
@@ -460,7 +460,7 @@ MonoBehaviour:
   m_AssetsPPU: 32
   m_RefResolutionX: 720
   m_RefResolutionY: 1080
-  m_CropFrame: 1
+  m_CropFrame: 0
   m_GridSnapping: 0
   m_FilterMode: 0
   m_UpscaleRT: 0
@@ -875,7 +875,7 @@ Rigidbody2D:
   m_LinearDamping: 1
   m_AngularDamping: 1
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 6251d788d9271944f87015d51969d8e3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

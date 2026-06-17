@@ -26,4 +26,8 @@ public class Spike : ChunkObject
   {
     return new () {};
   }
+  public override void LoadData(object data)
+  {
+    
+  }
 }

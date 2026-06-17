@@ -13,6 +13,7 @@ public abstract class ChunkObject : MonoBehaviour
   public abstract Chunk Chunk { get; set; }
   public abstract ObjectType Type { get; } 
   public abstract object GetData();
+  public abstract void LoadData(object data);
 }
 
 public class ChunkObjectData

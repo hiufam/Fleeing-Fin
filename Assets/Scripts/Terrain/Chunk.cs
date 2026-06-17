@@ -49,7 +49,8 @@ public class Chunk : MonoBehaviour
   public float chunkHeight = 20f;
   public float minimumDistanceBetweenObjects = 5f;
   public int randomSampling = 20;
-  
+  public int chunksPerSaveZone = 21;
+
   public void OnDestroy()
   {
     chunkObjects.ForEach((o) =>
@@ -63,10 +64,8 @@ public class Chunk : MonoBehaviour
 
   void Awake()
   {
-    int nChunksPerSaveZone = 11;
-
     // For every n - 1 chunks there is a safe zone (Some objects might get despawned)
-    if ((int)(transform.position.y / chunkHeight) % nChunksPerSaveZone == 0)
+    if ((int)(transform.position.y / chunkHeight) % chunksPerSaveZone == 0)
     {
       isSafeZone = true;
     }
@@ -114,19 +113,7 @@ public class Chunk : MonoBehaviour
     
     if (data != null)
     {
-      ChunkObjectData[] objectData = data.chunkObjects;
-      List<Items> prefabItems = objectsManager.items;
-
-      foreach (ChunkObjectData od in objectData)
-      {
-        ChunkObject o = Instantiate(prefabItems.Find((i) => i.objectType == od.type).prefab, new Vector2(od.position.x, od.position.y), Quaternion.identity);
-        o.Chunk = this;
-        chunkObjects.Add(o);
-      }
-
-      // Debugging
-      spriteRenderer.color = data.color;
-      color = data.color;
+      SpawnObjectsFromData(data);
     }
     else
     {
@@ -147,6 +134,26 @@ public class Chunk : MonoBehaviour
       spriteRenderer.color = color;
       this.color = color;
     }
+  }
+
+  private void SpawnObjectsFromData(ChunkData data)
+  {
+    ChunkObjectData[] objectData = data.chunkObjects;
+    List<Items> prefabItems = objectsManager.items;
+
+    foreach (ChunkObjectData od in objectData)
+    {
+      ChunkObject o = Instantiate(prefabItems.Find((i) => i.objectType == od.type).prefab, new Vector2(od.position.x, od.position.y), Quaternion.identity);
+      o.Chunk = this;
+      chunkObjects.Add(o);
+
+      // Loading data to object if any
+      o.LoadData(od.data);
+    }
+
+    // Debugging
+    spriteRenderer.color = data.color;
+    color = data.color;
   }
 
   // Source: https://sighack.com/post/poisson-disk-sampling-bridsons-algorithm
