@@ -63,8 +63,10 @@ public class Chunk : MonoBehaviour
 
   void Awake()
   {
+    int nChunksPerSaveZone = 11;
+
     // For every n - 1 chunks there is a safe zone (Some objects might get despawned)
-    if ((int)(transform.position.y / chunkHeight) % 10 == 0)
+    if ((int)(transform.position.y / chunkHeight) % nChunksPerSaveZone == 0)
     {
       isSafeZone = true;
     }
@@ -131,9 +133,11 @@ public class Chunk : MonoBehaviour
       PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
       {
         Vector2 spawnPosition = p + chunkBottomLeft;
-        ChunkItem ChunkItem = PickItem();
+        ChunkItem? ChunkItem = PickItem();
 
-        ChunkObject o = Instantiate(ChunkItem.prefab, spawnPosition, Quaternion.identity);
+        if (ChunkItem == null) return;
+
+        ChunkObject o = Instantiate(ChunkItem.Value.prefab, spawnPosition, Quaternion.identity);
         o.Chunk = this;
         chunkObjects.Add(o);
       });
@@ -250,7 +254,7 @@ public class Chunk : MonoBehaviour
 
     grid[xIndex, yIndex] = point;
   }
-  private ChunkItem PickItem()
+  private ChunkItem? PickItem()
   {
     int totalWeight = 0;
     foreach (ChunkItem item in items)
@@ -270,6 +274,6 @@ public class Chunk : MonoBehaviour
       }
     }
 
-    return items[0];
+    return null;
   }
 }

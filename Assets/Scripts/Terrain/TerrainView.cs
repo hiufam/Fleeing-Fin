@@ -14,13 +14,15 @@ public class TerrainView : MonoBehaviour
 {
   [SerializeField] private Chunk chunkPrefab;
   [SerializeField] private Player player;
+  // Odd number only
+  [SerializeField] private int chunkSize = 5; 
 
 
   private int2? prevPlayerChunkIndex = null;
   private Dictionary<string, Chunk> chunks = new Dictionary<string, Chunk>();
   public List<ChunkData> chunksBuffer = new List<ChunkData>();
-  // Caching 3x3 chunks
-  public ChunkCache[] chunksCache = new ChunkCache[9];
+  // Default to caching 3x3 chunks
+  public ChunkCache[] chunksCache = new ChunkCache[(int)Mathf.Pow(3 , 2)];
 
 
   // Singleton
@@ -46,6 +48,7 @@ public class TerrainView : MonoBehaviour
 
   void Start()
   {
+    chunksCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
   }
 
   void Update()
@@ -53,9 +56,10 @@ public class TerrainView : MonoBehaviour
     Vector2 playerPos = player.transform.position;
     int2 indices = GetPositionChunkIndices(playerPos);
 
-    if (prevPlayerChunkIndex == null || indices.x != prevPlayerChunkIndex?.x || indices.y != prevPlayerChunkIndex?.y)
+    if (prevPlayerChunkIndex == null || indices.x != prevPlayerChunkIndex.Value.x || indices.y != prevPlayerChunkIndex.Value.y)
     {
-      GenerateChunks(3, 3, playerPos);
+      // Note: Odd number only
+      GenerateChunks(chunkSize, chunkSize, playerPos);
     }
 
     prevPlayerChunkIndex = indices;
@@ -144,7 +148,7 @@ public class TerrainView : MonoBehaviour
       }
     }
 
-    ChunkCache[] newCache = new ChunkCache[9];
+    ChunkCache[] newCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
 
     for (int i = -xRange; i <= xRange; i++)
     {
