@@ -16,6 +16,18 @@ public struct ChunkItem
   }
 }
 
+public struct ChunkSpriteItem
+{
+  public int weight;
+  public Sprite sprite;
+
+  public ChunkSpriteItem(int weight, Sprite sprite)
+  {
+    this.weight = weight;
+    this.sprite = sprite;
+  }
+}
+
 public class ChunkData
 {
   public int x;
@@ -24,6 +36,7 @@ public class ChunkData
   public bool isSafeZone;
   public Color color;
   public ChunkObjectData[] chunkObjects;
+  public Sprite sprite;
 }
 
 public class Chunk : MonoBehaviour
@@ -38,12 +51,15 @@ public class Chunk : MonoBehaviour
   public float padding = 0f;
   
   public ChunkObjectsManagerScriptable objectsManager;
+  public ChunkSpritesManagerScriptable spritesManager;
+
   public RectTransform rectTransform;
   public GameObject pointPrefab;
 
   public SpriteRenderer spriteRenderer;
   public List<ChunkObject> chunkObjects = new List<ChunkObject>();
   public List<ChunkItem> items = new List<ChunkItem>();
+  public List<ChunkSpriteItem> spriteItems = new List<ChunkSpriteItem>();
 
   public float chunkWidth = 20f;
   public float chunkHeight = 20f;
@@ -69,6 +85,22 @@ public class Chunk : MonoBehaviour
     {
       isSafeZone = true;
     }
+
+    if (objectsManager)
+    {
+      objectsManager.items.ForEach((o) =>
+      {
+        items.Add(new ChunkItem(o.spawnWeight, o.prefab));
+      });
+    }
+
+    if (spritesManager)
+    {
+      spritesManager.chunkSprites.ForEach((o) =>
+      {
+        spriteItems.Add(new ChunkSpriteItem(o.spawnWeight, o.sprite));
+      });
+    }
   }
 
   public ChunkData GetData()
@@ -88,6 +120,7 @@ public class Chunk : MonoBehaviour
       color = color,
       heightMultipler = heightMultipler,
       isSafeZone = isSafeZone,
+      sprite = spriteRenderer.sprite,
     };
   }
 
@@ -98,14 +131,6 @@ public class Chunk : MonoBehaviour
       return;
     }
 
-    if (objectsManager)
-    {
-      objectsManager.items.ForEach((o) =>
-      {
-        items.Add(new ChunkItem(o.spawnRate, o.prefab));
-      });
-    }
-
     chunkWidth += padding;
     chunkHeight += padding;
 
@@ -113,10 +138,23 @@ public class Chunk : MonoBehaviour
     if (data != null)
     {
       SpawnExistingObjects(data);
+
+      // Draw existing background
+      if (data.sprite != null)
+      {
+        spriteRenderer.sprite = data.sprite;
+      }
     }
     else
     {
       SpawnNewObjects();
+      
+      // Draw background
+      ChunkSpriteItem? spriteItem = PickSprite();
+      if (spriteItem != null)
+      {
+        spriteRenderer.sprite = spriteItem.Value.sprite;
+      }
     }
   }
 
@@ -137,9 +175,9 @@ public class Chunk : MonoBehaviour
     });
 
     // Debugging
-    Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
-    spriteRenderer.color = color;
-    this.color = color;
+    // Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
+    // spriteRenderer.color = color;
+    // this.color = color;
   }
 
   private void SpawnExistingObjects(ChunkData data)
@@ -158,8 +196,8 @@ public class Chunk : MonoBehaviour
     }
 
     // Debugging
-    spriteRenderer.color = data.color;
-    color = data.color;
+    // spriteRenderer.color = data.color;
+    // color = data.color;
   }
 
   // Source: https://sighack.com/post/poisson-disk-sampling-bridsons-algorithm
@@ -279,6 +317,29 @@ public class Chunk : MonoBehaviour
 
     int cumulative = 0;
     foreach (ChunkItem item in items)
+    {
+      cumulative += item.weight;
+      if (roll < cumulative)
+      {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+    private ChunkSpriteItem? PickSprite()
+  {
+    int totalWeight = 0;
+    foreach (ChunkSpriteItem item in spriteItems)
+    {
+      totalWeight += item.weight;
+    }
+
+    int roll = UnityEngine.Random.Range(0, totalWeight);
+
+    int cumulative = 0;
+    foreach (ChunkSpriteItem item in spriteItems)
     {
       cumulative += item.weight;
       if (roll < cumulative)

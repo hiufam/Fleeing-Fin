@@ -1,0 +1,16 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[Serializable]
+public class ChunkSprite {
+  public int spawnWeight;
+  public Sprite sprite;
+}
+
+[CreateAssetMenu(fileName = "ChunkSpritesManagerScriptable", menuName = "Scriptable Objects/ChunkSpritesManagerScriptable")]
+public class ChunkSpritesManagerScriptable : ScriptableObject
+{
+  public List<ChunkSprite> chunkSprites;
+
+}

@@ -17,7 +17,7 @@ public class Player : MonoBehaviour
   private float movementX;
   private float movementY;
   private Vector2 lookVector;
-  private float bgDrag = 0.1f;
+  private float bgDrag = 0.01f;
 
   void Start()
   {
@@ -28,7 +28,7 @@ public class Player : MonoBehaviour
 
     if (weapon)
     {
-      Vector3 offset = new(0, 1);
+      Vector3 offset = new(0, 0.7f);
 
       weapon.transform.SetParent(itemMount.transform);
       weapon.transform.position = itemMount.position + offset;

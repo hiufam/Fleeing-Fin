@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 583149048832893429}
   - component: {fileID: 5282562841596747586}
-  - component: {fileID: 4268088744483592066}
   - component: {fileID: 1762037674931005624}
   m_Layer: 0
   m_Name: Chunk
@@ -53,14 +52,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
---- !u!222 &4268088744483592066
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1299065478445483583}
-  m_CullTransparentMesh: 1
 --- !u!114 &1762037674931005624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80,6 +71,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   padding: -2
   objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
+  spritesManager: {fileID: 11400000, guid: da8ea5a4dc7bd1e44915b65e33313ffd, type: 2}
   rectTransform: {fileID: 583149048832893429}
   pointPrefab: {fileID: 5414057466656140589, guid: 5af3ad76395d3e04aac0cf9e21f535f2, type: 3}
   spriteRenderer: {fileID: 8574554792719719528}
@@ -194,11 +186,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1600811635
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3808491831615291110, guid: ac325f3ff613c1d429b614c79de61405, type: 3}
+  m_Sprite: {fileID: 8143368247382215703, guid: 9f12159cbba192c48a9cb359c1fc0e5f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

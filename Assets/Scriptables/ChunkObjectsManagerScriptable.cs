@@ -5,7 +5,7 @@ using UnityEngine;
 [Serializable]
 public class Items {
   public ObjectType objectType;
-  public int spawnRate;
+  public int spawnWeight;
   public ChunkObject prefab;
 }
 
