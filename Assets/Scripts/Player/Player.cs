@@ -8,6 +8,8 @@ public class Player : MonoBehaviour
 {
   public float speed = 1;
   public Transform itemMount;
+  public Transform arm;
+
   public Weapon weapon;
   public Scroller backgroundImage;
   
@@ -28,10 +30,8 @@ public class Player : MonoBehaviour
 
     if (weapon)
     {
-      Vector3 offset = new(0, 0.7f);
-
       weapon.transform.SetParent(itemMount.transform);
-      weapon.transform.position = itemMount.position + offset;
+      weapon.transform.position = itemMount.position;
     }
   }
 
@@ -42,7 +42,7 @@ public class Player : MonoBehaviour
       Vector2 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
       lookVector = (pos - (Vector2)transform.position).normalized;
       
-      itemMount.transform.up = lookVector;
+      arm.transform.right = lookVector;
     }
 
     if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
@@ -53,7 +53,7 @@ public class Player : MonoBehaviour
         rb.AddForce(forceVector);      
       };
 
-      weapon.Use(onUse);
+      weapon.Use(lookVector, onUse);
     }
   }
 

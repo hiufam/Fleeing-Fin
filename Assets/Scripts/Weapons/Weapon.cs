@@ -2,20 +2,24 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Weapon : MonoBehaviour
+public abstract class Weapon : MonoBehaviour
 {
+	public Vector2 positionOffset = new(0.7f, 0);
 	public bool isUsable = true;
 	public float coolDown = 0.5f;
 	public float knockbackForce = 200.0f;
 
 	private float nextUseTimeStamp = 0f;
 
-	public void Use(Action<bool> onUse = null)
+	public void Use(Vector2 direction, Action<bool> onUse = null)
 	{
 		if (nextUseTimeStamp <= Time.time)
 		{
 			nextUseTimeStamp = Time.time + coolDown;
       onUse?.Invoke(true);
+			OnUse(0, direction);
     }
 	}
+
+	public abstract void OnUse(int type, Vector2 direction);
 }
