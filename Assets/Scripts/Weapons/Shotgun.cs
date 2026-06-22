@@ -3,9 +3,12 @@ using UnityEngine;
 public class Shotgun : Weapon
 {
   public int bulletsCount = 1;
+  public int secondaryBulletsCount = 1;
   public Projectile bulletPrefab;
+  public Projectile secondaryBulletPrefab;
   public Transform projectileSpawnPosition;
   public float shotSpread = 0f;
+  public float secondaryShotSpread = 0f;
 
   private Animation anim;
 
@@ -19,19 +22,37 @@ public class Shotgun : Weapon
   {
     anim.Play("Shoot");
 
-    if (projectileSpawnPosition != null && bulletPrefab != null)
+    Projectile projectilePrefab = null;
+    int projectilesCount = 0;
+    float projectileSpread = shotSpread;
+
+    if (type == 0)
     {
-      for (int i = 0; i < bulletsCount; i++)
+      projectilePrefab = bulletPrefab;
+      projectilesCount = bulletsCount;
+    }
+    if (type == 1)
+    {
+      projectilePrefab = secondaryBulletPrefab;
+      projectilesCount = secondaryBulletsCount;
+      projectileSpread = secondaryShotSpread;
+    }
+
+    if (projectileSpawnPosition != null && projectilePrefab != null)
+    {
+      for (int i = 0; i < projectilesCount; i++)
       {
-        float spread = Random.Range(-shotSpread, shotSpread) * Mathf.Deg2Rad;
 
-        Projectile projectile = Instantiate(bulletPrefab, projectileSpawnPosition.position, Quaternion.identity);
+        Projectile projectile = Instantiate(projectilePrefab, projectileSpawnPosition.position, Quaternion.identity);
 
+        float spreadAngle = Random.Range(-projectileSpread, projectileSpread) * Mathf.Deg2Rad;
+        
         // https://matthew-brett.github.io/teaching/rotation_2d.html
         Vector2 newDirection = new Vector2(
-          Mathf.Cos(spread) * direction.x - Mathf.Sin(spread) * direction.y,
-          Mathf.Sin(spread) * direction.x + Mathf.Cos(spread) * direction.y
+          Mathf.Cos(spreadAngle) * direction.x - Mathf.Sin(spreadAngle) * direction.y,
+          Mathf.Sin(spreadAngle) * direction.x + Mathf.Cos(spreadAngle) * direction.y
         );
+
         projectile.direction = newDirection;
 
         float angle = Vector2.SignedAngle(Vector2.right, newDirection);
