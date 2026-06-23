@@ -12,9 +12,11 @@ public class Shotgun : Weapon
   public Transform projectileSpawnPosition;
   public float shotSpread = 0f;
   public float secondaryShotSpread = 0f;
+  public float secondaryShotInitSpread = 0f;
 
   private int secondaryAmmoCount = 3;
   private float reloadTimer = 0f;
+  private bool secondaryShotInitSpreadUsed = false;
 
   private Animation anim;
 
@@ -81,6 +83,12 @@ public class Shotgun : Weapon
 
         float spreadAngle = UnityEngine.Random.Range(-projectileSpread, projectileSpread) * Mathf.Deg2Rad;
         
+        if (type == 1 && secondaryShotInitSpreadUsed == false)
+        {
+          spreadAngle = 0f;
+          secondaryShotInitSpreadUsed = true;
+        }
+
         // https://matthew-brett.github.io/teaching/rotation_2d.html
         Vector2 newDirection = new Vector2(
           Mathf.Cos(spreadAngle) * direction.x - Mathf.Sin(spreadAngle) * direction.y,
@@ -92,6 +100,8 @@ public class Shotgun : Weapon
         float angle = Vector2.SignedAngle(Vector2.right, newDirection);
         projectile.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
       }
+
+      secondaryShotInitSpreadUsed = false;
     }
 
     anim.Play("Shoot");
