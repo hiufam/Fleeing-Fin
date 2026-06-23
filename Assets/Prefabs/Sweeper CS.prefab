@@ -79,7 +79,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1266930159
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5819587352879844440, guid: ca2f6071b84828445a4d6a8901ffef82, type: 3}
@@ -183,7 +183,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1266930159
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7293391512428932423, guid: d55af3925a1a77e4aa5644c8ce010a45, type: 3}
@@ -321,7 +321,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1266930159
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7293391512428932423, guid: d55af3925a1a77e4aa5644c8ce010a45, type: 3}
@@ -390,6 +390,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7240798684274395190}
   - component: {fileID: 694135415394022693}
+  - component: {fileID: 3691191406215461496}
   m_Layer: 0
   m_Name: Sweeper CS
   m_TagString: Untagged
@@ -436,3 +437,16 @@ MonoBehaviour:
   maxLength: 7
   minSpinSpeed: 10
   maxSpinSpeed: 100
+--- !u!114 &3691191406215461496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5982211354296073271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c4b48bfcf2c2614497315843368fca6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  maxHealth: 3

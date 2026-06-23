@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 
-public class Swiper : MonoBehaviour
+public class Shreder : MonoBehaviour
 {
   public Player player;
   public TerrainView terrainView;

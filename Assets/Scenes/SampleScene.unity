@@ -983,6 +983,7 @@ GameObject:
   - component: {fileID: 875591390}
   - component: {fileID: 875591392}
   - component: {fileID: 875591391}
+  - component: {fileID: 875591393}
   m_Layer: 5
   m_Name: Heart Count
   m_TagString: Untagged
@@ -1109,6 +1110,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 875591389}
   m_CullTransparentMesh: 1
+--- !u!114 &875591393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875591389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7e3cc531b84f794ca0dcc6c49231d89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeartsCount
+  healthComponent: {fileID: 1463458032}
 --- !u!1 &1022518155
 GameObject:
   m_ObjectHideFlags: 0
@@ -1424,6 +1438,7 @@ GameObject:
   - component: {fileID: 1463458031}
   - component: {fileID: 1463458030}
   - component: {fileID: 1463458026}
+  - component: {fileID: 1463458032}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -1616,6 +1631,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &1463458032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463458025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c4b48bfcf2c2614497315843368fca6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  maxHealth: 3
 --- !u!1 &1490319458
 GameObject:
   m_ObjectHideFlags: 0
