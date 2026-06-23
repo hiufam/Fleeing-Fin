@@ -486,7 +486,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 8.4375
+  orthographic size: 16.875
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -530,7 +530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
   m_ComponentVersion: 1
-  m_AssetsPPU: 64
+  m_AssetsPPU: 32
   m_RefResolutionX: 1920
   m_RefResolutionY: 1080
   m_CropFrame: 0
@@ -566,8 +566,9 @@ GameObject:
   - component: {fileID: 536933806}
   - component: {fileID: 536933805}
   - component: {fileID: 536933807}
+  - component: {fileID: 536933808}
   m_Layer: 5
-  m_Name: Ammo
+  m_Name: Ammo Reload Cooldown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -676,12 +677,25 @@ MonoBehaviour:
   m_HandleRect: {fileID: 0}
   m_Direction: 2
   m_MinValue: 0
-  m_MaxValue: 100
+  m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 100
+  m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &536933808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536933803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aa1f2c7f74021e4d93efe479ed9240c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReloadCooldown
+  shotgun: {fileID: 275625484}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -2075,8 +2089,8 @@ RectTransform:
   - {fileID: 125593560}
   - {fileID: 791356147}
   - {fileID: 875591390}
-  - {fileID: 1621294018}
   - {fileID: 1022518156}
+  - {fileID: 1621294018}
   - {fileID: 536933804}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2161,9 +2175,9 @@ PrefabInstance:
       value: Shotgun
       objectReference: {fileID: 0}
     - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
-      propertyPath: secondaryBulletPrefab
+      propertyPath: reloadCooldown
       value: 
-      objectReference: {fileID: -526375271635329203, guid: bc44505b086a2704c929dc065d752bb2, type: 3}
+      objectReference: {fileID: 536933808}
     - target: {fileID: 8199576373371012233, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

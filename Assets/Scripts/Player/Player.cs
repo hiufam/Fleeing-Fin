@@ -138,16 +138,15 @@ public class Player : MonoBehaviour
     weapon.Use(lookVector, 0, onUse: onUse);
   }
 
-  
   // Secondary use. Apply no knockback
-  // if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
-  // {
-  //   Action<bool> onUse = (isUsed) =>
-  //   {
-  //     Vector2 forceVector = -1 * lookVector;
-  //     rb.AddForce(forceVector);      
-  //   };
+  private void OnAltAttack(InputValue inputValue)
+  {
+    Action<bool> onUse = (isUsed) =>
+    {
+      Vector2 forceVector = -1 * lookVector;
+      rb.AddForce(forceVector);      
+    };
 
-  //   weapon.Use(lookVector, 1, onUse: onUse);
-  // }
+    weapon.Use(lookVector, 1, onUse: onUse);
+  }
 }

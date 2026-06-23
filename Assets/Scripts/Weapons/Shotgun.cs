@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class Shotgun : Weapon
 {
+  public float reloadTime = 3f; 
+  public int maxSecondaryAmmoCount = 3;
   public int bulletsCount = 1;
   public int secondaryBulletsCount = 1;
   public Projectile bulletPrefab;
@@ -10,18 +13,42 @@ public class Shotgun : Weapon
   public float shotSpread = 0f;
   public float secondaryShotSpread = 0f;
 
+  private int secondaryAmmoCount = 3;
+  private float reloadTimer = 0f;
+
   private Animation anim;
 
+  // Reloading percentage from 0 to 1
+  public Action<float> onReloading;
+
+  public int GetSecondaryAmmoCount()
+  {
+    return secondaryAmmoCount;
+  }
 
   void Start()
   {
     anim = gameObject.GetComponent<Animation>();
   }
+  void Update()
+  {
+    if (secondaryAmmoCount >= 0 && secondaryAmmoCount < maxSecondaryAmmoCount)
+    {
+      reloadTimer += Time.deltaTime;
+
+      if (reloadTimer >= reloadTime)
+      {
+        secondaryAmmoCount++;
+        reloadTimer = 0;
+      }
+
+      onReloading?.Invoke(reloadTimer / reloadTime);
+    }
+  }
+
 
   public override void OnUse(int type, Vector2 direction)
   {
-    anim.Play("Shoot");
-
     Projectile projectilePrefab = null;
     int projectilesCount = 0;
     float projectileSpread = shotSpread;
@@ -33,9 +60,16 @@ public class Shotgun : Weapon
     }
     if (type == 1)
     {
+      if (secondaryAmmoCount <= 0) return;
+
       projectilePrefab = secondaryBulletPrefab;
       projectilesCount = secondaryBulletsCount;
       projectileSpread = secondaryShotSpread;
+
+      if (secondaryAmmoCount > 0 && secondaryAmmoCount <= maxSecondaryAmmoCount)
+      {
+        secondaryAmmoCount -= 1;
+      }
     }
 
     if (projectileSpawnPosition != null && projectilePrefab != null)
@@ -45,7 +79,7 @@ public class Shotgun : Weapon
 
         Projectile projectile = Instantiate(projectilePrefab, projectileSpawnPosition.position, Quaternion.identity);
 
-        float spreadAngle = Random.Range(-projectileSpread, projectileSpread) * Mathf.Deg2Rad;
+        float spreadAngle = UnityEngine.Random.Range(-projectileSpread, projectileSpread) * Mathf.Deg2Rad;
         
         // https://matthew-brett.github.io/teaching/rotation_2d.html
         Vector2 newDirection = new Vector2(
@@ -60,5 +94,6 @@ public class Shotgun : Weapon
       }
     }
 
+    anim.Play("Shoot");
   }
 }

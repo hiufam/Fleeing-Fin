@@ -137,13 +137,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8381d4ea6f98b1a439a472559afcd00d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shotgun
+  positionOffset: {x: 0.7, y: 0}
   isUsable: 1
   coolDown: 0.2
   knockbackForce: 500
+  reloadTime: 2
+  maxSecondaryAmmoCount: 3
   bulletsCount: 6
+  secondaryBulletsCount: 4
   bulletPrefab: {fileID: -8974487689271324241, guid: 41006fea726a06744a76bbd9c47e9c69, type: 3}
+  secondaryBulletPrefab: {fileID: -526375271635329203, guid: bc44505b086a2704c929dc065d752bb2, type: 3}
   projectileSpawnPosition: {fileID: 4475507512319450096}
   shotSpread: 15
+  secondaryShotSpread: 15
 --- !u!111 &8440513120222748987
 Animation:
   m_ObjectHideFlags: 0
