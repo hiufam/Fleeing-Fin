@@ -11,15 +11,15 @@ public abstract class Weapon : MonoBehaviour
 
 	private float nextUseTimeStamp = 0f;
 
-	public void Use(Vector2 direction, int type = 0, Action<bool> onUse = null)
+	public void Use(Vector2 direction, int type = 0, GameObject origin = null, Action<bool> onUse = null)
 	{
 		if (nextUseTimeStamp <= Time.time)
 		{
 			nextUseTimeStamp = Time.time + coolDown;
       onUse?.Invoke(true);
-			OnUse(type, direction);
+			OnUse(type, direction, origin);
     }
 	}
 
-	public abstract void OnUse(int type, Vector2 direction);
+	public abstract void OnUse(int type, Vector2 direction, GameObject origin);
 }

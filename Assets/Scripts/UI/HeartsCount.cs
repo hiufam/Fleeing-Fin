@@ -15,7 +15,7 @@ public class HeartsCount : MonoBehaviour
   // Update is called once per frame
   void Update()
   {
-    int health = healthComponent.GetHealth();
+    float health = healthComponent.GetHealth();
     
     if (health >= 0)
     {

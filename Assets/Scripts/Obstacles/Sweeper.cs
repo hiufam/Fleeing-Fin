@@ -4,15 +4,21 @@ using UnityEngine;
 public struct SweeperData
 {
   public bool isClockwise;
+  public bool leftPlasmaoBoxDisable;
+  public bool rightPlasmaBoxtDisable;
+  public float rotationZ;
+  public float rotationW;
+
 }
 
 
 public class Sweeper : ChunkObject
 {
   public GameObject plasmaBeam;
-  public GameObject leftPlasmaBox;
-  public GameObject rightPlasmaBox;  
+  public PlasmaBox leftPlasmaBox;
+  public PlasmaBox rightPlasmaBox;  
 
+  public AnimationCurve finalRotateCurve;
   public bool isSpin = false;
   public bool isClockwise = true;
   public int minLength = 5;
@@ -23,6 +29,7 @@ public class Sweeper : ChunkObject
 
   private float spinSpeed;
   private int spinDirection = 1;
+  private bool finalSpin = false;
 
   public override ObjectType Type =>  ObjectType.Sweeper;
   public override Chunk Chunk {get; set;}
@@ -31,7 +38,11 @@ public class Sweeper : ChunkObject
   {
     return new SweeperData ()
     {
-      isClockwise = isClockwise
+      isClockwise = isClockwise,
+      leftPlasmaoBoxDisable = leftPlasmaBox.isDisabled,
+      rightPlasmaBoxtDisable = rightPlasmaBox.isDisabled,
+      rotationZ = transform.rotation.z,
+      rotationW = transform.rotation.w,
     };
   }
 
@@ -39,6 +50,33 @@ public class Sweeper : ChunkObject
   {
     SweeperData sweeperData = (SweeperData)data;
     isClockwise = sweeperData.isClockwise;
+
+    if (sweeperData.leftPlasmaoBoxDisable || sweeperData.rightPlasmaBoxtDisable)
+    {
+      Disable();
+    }
+
+    transform.rotation = new Quaternion(0, 0, sweeperData.rotationZ, sweeperData.rotationW);
+  }
+
+  void Awake()
+  {
+    if (leftPlasmaBox.TryGetComponent(out HealthComponent healthComponent))
+    {
+      healthComponent.OnNoHealth += () => {
+        Disable();
+        finalSpin = true;
+      };
+    }
+
+    if (rightPlasmaBox.TryGetComponent(out HealthComponent healthComponent2))
+    {
+      healthComponent2.OnNoHealth += () =>
+      {
+        Disable();
+        finalSpin = true;
+      };
+    }
   }
 
   void Start()
@@ -66,8 +104,44 @@ public class Sweeper : ChunkObject
     boxCollider2D.size = new Vector2(plasmaSprite.size.x, plasmaSprite.size.y);
   }
 
+  private float finalSpeedTime;
+
   void Update()
   {
-    transform.RotateAround(transform.position, spinDirection * Vector3.forward, spinSpeed * Time.deltaTime);
+    if (isSpin)
+    {
+      transform.RotateAround(transform.position, spinDirection * Vector3.forward, spinSpeed * Time.deltaTime);
+    }
+
+    // Source: https://www.loekvandenouweland.com/content/using-AnimationCurve-and-Vector3.Lerp-to-animate-an-object-in-unity.html
+    if (finalSpin)
+    {
+      finalSpeedTime += Time.deltaTime;
+      float finalSpinSpeed = Mathf.Lerp(spinSpeed, 0, finalRotateCurve.Evaluate(finalSpeedTime));
+
+      transform.RotateAround(transform.position, spinDirection * Vector3.forward, finalSpinSpeed * Time.deltaTime);
+
+      if (finalSpinSpeed <= 0) finalSpin = false;
+    }
+  }
+
+  private void Disable()
+  {
+    if (!leftPlasmaBox.isDisabled)
+    {
+      leftPlasmaBox.Disable();
+    }
+    
+    if (!rightPlasmaBox.isDisabled)
+    {
+      rightPlasmaBox.Disable();
+    }
+
+    if (plasmaBeam != null)
+    {
+      plasmaBeam.SetActive(false);
+    }
+
+    isSpin = false;
   }
 }

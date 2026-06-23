@@ -1,18 +1,26 @@
+using System;
 using UnityEngine;
 
 public class HealthComponent : MonoBehaviour
 {
-  public int maxHealth = 3;
-  private int health = 3;
+  public float maxHealth = 3;
+  private float health = 3;
 
-  public int GetHealth()
+  public Action OnNoHealth;
+
+  void Start()
+  {
+    health = maxHealth;
+  }
+
+  public float GetHealth()
   {
     return health;
   }
 
-  public void SetHealth(int value)
+  public void AffectHealth(float value)
   {
-    if (health > 0)
+    if (health >= 0)
     {
       health += value;
     }
@@ -22,9 +30,10 @@ public class HealthComponent : MonoBehaviour
       health = maxHealth;
     }
 
-    if (health < 0)
+    if (health <= 0)
     {
       health = 0;
+      OnNoHealth?.Invoke();
     }
   }
 }

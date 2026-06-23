@@ -49,7 +49,7 @@ public class Shotgun : Weapon
   }
 
 
-  public override void OnUse(int type, Vector2 direction)
+  public override void OnUse(int type, Vector2 direction, GameObject origin)
   {
     Projectile projectilePrefab = null;
     int projectilesCount = 0;
@@ -80,6 +80,9 @@ public class Shotgun : Weapon
       {
 
         Projectile projectile = Instantiate(projectilePrefab, projectileSpawnPosition.position, Quaternion.identity);
+
+        // Set projectile origin
+        projectile.origin = origin;
 
         float spreadAngle = UnityEngine.Random.Range(-projectileSpread, projectileSpread) * Mathf.Deg2Rad;
         

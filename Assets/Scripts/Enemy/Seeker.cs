@@ -12,14 +12,15 @@ public class Seeker : ChunkObject
   public float speed = 5f;
   public CircleCollider2D detectionRange;
   public CircleOutline detectionOutline;
-
-  private Player player;
-  private Vector2 direction;
-
+  public Player player;
+  
   // State Machine
-  private StateContext stateContext;
-  private SeekerIdleState idleState;
-  private SeekerSeekingState seekingState;
+  public StateContext stateContext;
+  public SeekerIdleState idleState;
+  public SeekerSeekingState seekingState;
+
+  private Vector2 direction;
+  private HealthComponent healthComponent;
 
   public override ObjectType Type => ObjectType.Seeker;
   public override Chunk Chunk {get; set;}
@@ -38,6 +39,14 @@ public class Seeker : ChunkObject
     seekingState = new SeekerSeekingState(this);
     
     stateContext = new StateContext(idleState);
+
+    // Components
+    healthComponent = GetComponent<HealthComponent>();
+    healthComponent.OnNoHealth = () =>
+    {
+      Destroy(gameObject);
+      RemoveFromChunk();
+    };
   }
 
   // Update is called once per frame
@@ -65,28 +74,6 @@ public class Seeker : ChunkObject
     {
       direction = (player.transform.position - transform.position).normalized; 
       transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
-    }
-  }
-
-
-  void OnTriggerEnter2D(Collider2D collision)
-  {
-    // Check if collider is from player
-    if (collision.gameObject.layer == 3)
-    {
-      player = collision.gameObject.GetComponent<Player>();
-      detectionOutline.SetColor(Color.red);
-      stateContext.TransitionTo(seekingState);
-    }
-  }
-
-  void OnTriggerExit2D(Collider2D collision)
-  {
-    if (collision.gameObject.layer == 3)
-    {
-      player = null;
-      detectionOutline.SetColor(Color.yellow);
-      stateContext.TransitionTo(idleState);
     }
   }
 

@@ -134,7 +134,7 @@ public class Player : MonoBehaviour
       rb.AddForce(forceVector);      
     };
 
-    weapon.Use(lookVector, 0, onUse: onUse);
+    weapon.Use(lookVector, 0, origin: gameObject, onUse: onUse);
   }
 
   // Secondary use. Apply no knockback
@@ -146,6 +146,6 @@ public class Player : MonoBehaviour
       rb.AddForce(forceVector);      
     };
 
-    weapon.Use(lookVector, 1, onUse: onUse);
+    weapon.Use(lookVector, 1, origin: gameObject, onUse: onUse);
   }
 }
