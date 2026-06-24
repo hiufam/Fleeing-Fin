@@ -7,6 +7,7 @@ public class HealthComponent : MonoBehaviour
   private float health = 3;
 
   public Action OnNoHealth;
+  public Action OnTakeDamage;
 
   void Start()
   {
@@ -22,6 +23,10 @@ public class HealthComponent : MonoBehaviour
   {
     if (health >= 0)
     {
+      if (value < 0)
+      {
+        OnTakeDamage?.Invoke();
+      }
       health += value;
     }
 

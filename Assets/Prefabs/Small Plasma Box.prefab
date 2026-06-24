@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8048556982838551039}
   - component: {fileID: 810029407869107218}
   - component: {fileID: 4071192615124967208}
+  - component: {fileID: 5177295204763883497}
   m_Layer: 6
   m_Name: Small Plasma Box
   m_TagString: Untagged
@@ -62,7 +63,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 160191fb68ac6b447b8a1e7205eb18aa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -193,3 +194,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a39bf567a32dc41b9bcb5709f19930, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaBox
+  isDisabled: 0
+--- !u!114 &5177295204763883497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2711212029598498390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9914a434f08cbb42a94c7913570f8fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.25
+  flashSpeedCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -8.250247
+      outSlope: -8.250247
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.09942527
+      value: 0.17971691
+      inSlope: -4.7218933
+      outSlope: -4.7218933
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.25
+      value: 0
+      inSlope: -1.1935397
+      outSlope: -1.1935397
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

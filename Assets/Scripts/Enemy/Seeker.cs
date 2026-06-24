@@ -21,6 +21,7 @@ public class Seeker : ChunkObject
 
   private Vector2 direction;
   private HealthComponent healthComponent;
+  private DamageFlash damageFlash;
 
   public override ObjectType Type => ObjectType.Seeker;
   public override Chunk Chunk {get; set;}
@@ -41,11 +42,17 @@ public class Seeker : ChunkObject
     stateContext = new StateContext(idleState);
 
     // Components
+    damageFlash = GetComponent<DamageFlash>();
     healthComponent = GetComponent<HealthComponent>();
+
     healthComponent.OnNoHealth = () =>
     {
       Destroy(gameObject);
       RemoveFromChunk();
+    };
+    healthComponent.OnTakeDamage = () =>
+    {
+      damageFlash.CallDamageFlash(); 
     };
   }
 
