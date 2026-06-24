@@ -151,6 +151,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09b0fadbfecb39f478eb0abac01ae9bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slug
+  origin: {fileID: 0}
   projectileLifeTime: 1
   speed: 30
+  damage: 1
   direction: {x: 1, y: 0}
+  projectileShrapnelParticle: {fileID: 5953425948030918431, guid: 868007b4b3a386c4493d6c4dba8e4759, type: 3}

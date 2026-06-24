@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class Slug : Projectile
 {
+  [SerializeField] private ParticleSystem projectileShrapnelParticle;
+  
+  private ParticleSystem projectileShrapnelParticleInstance;
+
   protected override void OnFixedUpdate()
   {
   }
@@ -22,6 +26,16 @@ public class Slug : Projectile
       {
         healthComponent.AffectHealth(-damage);
       }
+
+      SpawnSharpnelParticles();
     }
+  }
+
+  // Particles
+  // Source: https://www.youtube.com/watch?v=0HKSvT2gcuk
+  private void SpawnSharpnelParticles()
+  {
+    Quaternion spawnRotation = Quaternion.FromToRotation(Vector2.right, direction * -1);
+    projectileShrapnelParticleInstance = Instantiate(projectileShrapnelParticle, transform.position, spawnRotation);
   }
 }
