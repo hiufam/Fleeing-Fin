@@ -2,24 +2,70 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+
 public abstract class Weapon : MonoBehaviour
 {
-	public Vector2 positionOffset = new(0.7f, 0);
-	public bool isUsable = true;
+	public int maxUsageCount = 3;
+	public Sprite icon;
+	public bool isSkill = false;
 	public float coolDown = 0.5f;
-	public float knockbackForce = 200.0f;
+	public float reloadTime = 3f;
 
-	private float nextUseTimeStamp = 0f;
+	protected float nextUseTimeStamp = 0f;
+	protected int usageCount = 3;
+	protected float reloadTimer = 0f;
+	protected Transform holder;
 
-	public void Use(Vector2 direction, int type = 0, GameObject origin = null, Action<bool> onUse = null)
+	// Reloading percentage from 0 to 1
+  public Action<float> onReloading;
+
+	public void SetHolder(Transform holder)
 	{
-		if (nextUseTimeStamp <= Time.time)
+		this.holder = holder;
+	}
+
+  public void Use(Vector2 direction, Action<bool> onUse = null)
+	{
+
+		if (nextUseTimeStamp <= Time.time && usageCount > 0)
 		{
+			usageCount--;
+
 			nextUseTimeStamp = Time.time + coolDown;
       onUse?.Invoke(true);
-			OnUse(type, direction, origin);
+			OnUse(direction, holder.gameObject);
     }
 	}
 
-	public abstract void OnUse(int type, Vector2 direction, GameObject origin);
+  public void Start()
+  {
+    usageCount = maxUsageCount;
+		OnStart();
+  }
+
+  public void Update()
+	{
+		if (usageCount >= 0 && usageCount < maxUsageCount)
+    {
+      reloadTimer += Time.deltaTime;
+
+      if (reloadTimer >= reloadTime)
+      {
+        usageCount++;
+        reloadTimer = 0;
+      }
+
+      onReloading?.Invoke(reloadTimer / reloadTime);
+    }
+
+		OnUpdate();
+	}
+
+	public int GetUsageCount()
+  {
+    return usageCount;
+  }
+	protected abstract void OnUse(Vector2 direction, GameObject origin);
+	protected abstract void OnUpdate();
+	protected abstract void OnStart();
 }

@@ -25,3 +25,6 @@ MonoBehaviour:
   - objectType: 0
     spawnWeight: 10
     prefab: {fileID: 880776740800990846, guid: 3766a5ff1f9608b449f8c1bca4f161f1, type: 3}
+  - objectType: 3
+    spawnWeight: 1
+    prefab: {fileID: 5514318383679914581, guid: 081ae92d7cbb3c14dbf0d7a0613e49a2, type: 3}

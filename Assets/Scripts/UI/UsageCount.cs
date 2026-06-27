@@ -1,9 +1,9 @@
 using TMPro;
 using UnityEngine;
 
-public class AmmoCount : MonoBehaviour
+public class UsageCount : MonoBehaviour
 {
-  public Shotgun shotgun;
+  public Weapon weapon;
 
   private TextMeshProUGUI textMesh;
 
@@ -14,11 +14,11 @@ public class AmmoCount : MonoBehaviour
 
   void Update()
   {
-    int ammoCount = shotgun.GetSecondaryAmmoCount();
+    int usageCount = weapon.GetUsageCount();
     
-    if (ammoCount >= 0)
+    if (usageCount >= 0)
     {
-      textMesh.text = $"X {ammoCount}";
+      textMesh.text = $"X {usageCount}";
     }
   }
 }

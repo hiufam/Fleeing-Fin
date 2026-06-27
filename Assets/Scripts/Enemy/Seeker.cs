@@ -9,6 +9,8 @@ public struct SeekerData
 
 public class Seeker : ChunkObject
 {
+  [SerializeField] private GameObject explosionParticles;
+
   public float speed = 5f;
   public CircleCollider2D detectionRange;
   public CircleOutline detectionOutline;
@@ -22,6 +24,7 @@ public class Seeker : ChunkObject
   private Vector2 direction;
   private HealthComponent healthComponent;
   private DamageFlash damageFlash;
+  private GameObject explosionParticlesInstance;
 
   public override ObjectType Type => ObjectType.Seeker;
   public override Chunk Chunk {get; set;}
@@ -49,8 +52,10 @@ public class Seeker : ChunkObject
     {
       Destroy(gameObject);
       RemoveFromChunk();
+
+      SpawnExplosionParticles();
     };
-    healthComponent.OnTakeDamage = () =>
+    healthComponent.OnLoseHealth = () =>
     {
       damageFlash.CallDamageFlash(); 
     };
@@ -98,5 +103,9 @@ public class Seeker : ChunkObject
   {
     SeekerData seekerData = (SeekerData)data;
     speed = seekerData.speed;
+  }
+  private void SpawnExplosionParticles()
+  {
+    explosionParticlesInstance = Instantiate(explosionParticles, transform.position, Quaternion.identity);
   }
 }

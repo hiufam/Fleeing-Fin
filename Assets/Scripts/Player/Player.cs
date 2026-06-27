@@ -5,11 +5,15 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+  [SerializeField] private FakeShadow fakeShadow;
+
   public float speed = 1;
   public Transform itemMount;
   public Transform arm;
 
-  public Weapon weapon;
+  public Shotgun shotgun;
+  public Weapon altWeapon;
+
   public Scroller backgroundImage;
   
 
@@ -17,7 +21,8 @@ public class Player : MonoBehaviour
   private SpriteRenderer sprite;
   private float movementX;
   private float movementY;
-  private Vector2 lookVector;
+  private Vector2 lookVector = Vector2.right;
+  private Vector2 mobileLookVector = Vector2.down; // Make so look for movement take priority
   private float bgDrag = 0.01f;
   private PlayerInput playerInput;
 
@@ -43,12 +48,15 @@ public class Player : MonoBehaviour
     rb = GetComponent<Rigidbody2D>();
     sprite = GetComponent<SpriteRenderer>();
 
-    if (weapon)
+    if (shotgun)
     {
-      weapon.transform.SetParent(itemMount.transform);
-      weapon.transform.position = itemMount.position;
+      EquipWeapon(shotgun);
     }
 
+    if (altWeapon)
+    {
+      EquipWeapon(altWeapon);
+    }
   }
 
   void Update()
@@ -65,6 +73,8 @@ public class Player : MonoBehaviour
       
       arm.transform.right = lookVector;
     }
+
+    fakeShadow.UpdateShadowLocation();
   }
 
   void FixedUpdate()
@@ -92,6 +102,23 @@ public class Player : MonoBehaviour
     transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
   }
 
+  private void EquipWeapon(Weapon weapon)
+  {
+    if (weapon == null) return;
+
+    if (weapon.isSkill)
+    {
+      weapon.transform.position = transform.position;
+    }
+    else
+    {
+      weapon.transform.position = itemMount.position;
+    }
+
+    weapon.transform.SetParent(itemMount.transform);
+    weapon.SetHolder(transform);
+  }
+
   private void OnDrawGizmos()
   {
     if (rb != null)
@@ -117,10 +144,12 @@ public class Player : MonoBehaviour
   { 
     if (playerInput.currentControlScheme == "Gamepad")
     {
-      Vector2 lookVector = value.Get<Vector2>();
+      Vector2 lookVector = value.Get<Vector2>().normalized;
       if (lookVector != Vector2.zero)
       {
-        this.lookVector = lookVector;
+        mobileLookVector = lookVector;
+        this.lookVector = mobileLookVector;
+        
         arm.transform.right = lookVector;
       }
     }
@@ -128,24 +157,39 @@ public class Player : MonoBehaviour
 
   private void OnAttack(InputValue inputValue)
   {
-    Action<bool> onUse = (isUsed) =>
+    if (playerInput.currentControlScheme == "Gamepad")
     {
-      Vector2 forceVector = -1 * weapon.knockbackForce * lookVector;
-      rb.AddForce(forceVector);      
-    };
+      lookVector = mobileLookVector;
+    }
 
-    weapon.Use(lookVector, 0, origin: gameObject, onUse: onUse);
+    shotgun.UseMain(lookVector, gameObject, () =>
+    {
+      Vector2 forceVector = -1 * shotgun.knockbackForce * lookVector;
+      rb.AddForce(forceVector);   
+    });
   }
 
   // Secondary use. Apply no knockback
   private void OnAltAttack(InputValue inputValue)
   {
+    if (playerInput.currentControlScheme == "Gamepad")
+    {
+      Vector2 lookVector = inputValue.Get<Vector2>().normalized;
+      if (lookVector != Vector2.zero)
+      {
+        this.lookVector = lookVector;
+        arm.transform.right = lookVector;
+      }
+    }
+
     Action<bool> onUse = (isUsed) =>
     {
       Vector2 forceVector = -1 * lookVector;
-      rb.AddForce(forceVector);      
+      rb.AddForce(forceVector);
+
+      mobileLookVector = lookVector;
     };
 
-    weapon.Use(lookVector, 1, origin: gameObject, onUse: onUse);
+    altWeapon.Use(lookVector, onUse: onUse);
   }
 }

@@ -1,17 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ReloadCooldown : MonoBehaviour
+public class UsageCooldown : MonoBehaviour
 {
-  public Shotgun shotgun;
+  public Weapon weapon;
   private Slider slider;
-
 
   void Start()
   {
     slider = GetComponent<Slider>();
 
-    shotgun.onReloading = (percentage) =>
+    weapon.onReloading = (percentage) =>
     {
       SetSliderValue(percentage);
     };

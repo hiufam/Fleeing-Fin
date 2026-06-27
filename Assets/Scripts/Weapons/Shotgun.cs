@@ -3,76 +3,75 @@ using UnityEngine;
 
 public class Shotgun : Weapon
 {
-  public float reloadTime = 3f; 
-  public int maxSecondaryAmmoCount = 3;
+  [Header("Main Usage Attributes")]
+  public float mainNextUseTimeStamp = 0f;
+  public float mainCoolDown = 0.5f;
+  public float knockbackForce = 200.0f;
   public int bulletsCount = 1;
-  public int secondaryBulletsCount = 1;
   public Projectile bulletPrefab;
-  public Projectile secondaryBulletPrefab;
-  public Transform projectileSpawnPosition;
   public float shotSpread = 0f;
+
+  [Header("Alt Usage Attributes")]
+  public Transform projectileSpawnPosition;
+  public int secondaryBulletsCount = 1;
+  public Projectile secondaryBulletPrefab;
   public float secondaryShotSpread = 0f;
   public float secondaryShotInitSpread = 0f;
-
-  private int secondaryAmmoCount = 3;
-  private float reloadTimer = 0f;
+  
   private bool secondaryShotInitSpreadUsed = false;
-
   private Animation anim;
 
-  // Reloading percentage from 0 to 1
-  public Action<float> onReloading;
-
-  public int GetSecondaryAmmoCount()
-  {
-    return secondaryAmmoCount;
-  }
-
-  void Start()
+	protected override void OnStart()
   {
     anim = gameObject.GetComponent<Animation>();
   }
-  void Update()
+  protected override void OnUpdate()
   {
-    if (secondaryAmmoCount >= 0 && secondaryAmmoCount < maxSecondaryAmmoCount)
-    {
-      reloadTimer += Time.deltaTime;
-
-      if (reloadTimer >= reloadTime)
-      {
-        secondaryAmmoCount++;
-        reloadTimer = 0;
-      }
-
-      onReloading?.Invoke(reloadTimer / reloadTime);
-    }
   }
 
-
-  public override void OnUse(int type, Vector2 direction, GameObject origin)
+  public void UseMain(Vector2 direction, GameObject origin, Action onUse)
   {
-    Projectile projectilePrefab = null;
-    int projectilesCount = 0;
+    if (mainNextUseTimeStamp > Time.time) return;
+
+    onUse();
+    mainNextUseTimeStamp = Time.time + mainCoolDown;  
+
+    Projectile projectilePrefab = bulletPrefab;
+    int projectilesCount = bulletsCount;
     float projectileSpread = shotSpread;
 
-    if (type == 0)
+    if (projectileSpawnPosition != null && projectilePrefab != null)
     {
-      projectilePrefab = bulletPrefab;
-      projectilesCount = bulletsCount;
-    }
-    if (type == 1)
-    {
-      if (secondaryAmmoCount <= 0) return;
-
-      projectilePrefab = secondaryBulletPrefab;
-      projectilesCount = secondaryBulletsCount;
-      projectileSpread = secondaryShotSpread;
-
-      if (secondaryAmmoCount > 0 && secondaryAmmoCount <= maxSecondaryAmmoCount)
+      for (int i = 0; i < projectilesCount; i++)
       {
-        secondaryAmmoCount -= 1;
+        Projectile projectile = Instantiate(projectilePrefab, projectileSpawnPosition.position, Quaternion.identity);
+
+        // Set projectile origin
+        projectile.origin = origin;
+
+        float spreadAngle = UnityEngine.Random.Range(-projectileSpread, projectileSpread) * Mathf.Deg2Rad;
+
+        // https://matthew-brett.github.io/teaching/rotation_2d.html
+        Vector2 newDirection = new Vector2(
+          Mathf.Cos(spreadAngle) * direction.x - Mathf.Sin(spreadAngle) * direction.y,
+          Mathf.Sin(spreadAngle) * direction.x + Mathf.Cos(spreadAngle) * direction.y
+        );
+
+        projectile.direction = newDirection;
+
+        float angle = Vector2.SignedAngle(Vector2.right, newDirection);
+        projectile.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
       }
     }
+
+    anim.Play("Shoot");
+  }
+
+  protected override void OnUse(Vector2 direction, GameObject origin)
+  {
+    Projectile projectilePrefab = secondaryBulletPrefab;
+    int projectilesCount = secondaryBulletsCount;
+    float projectileSpread = secondaryShotSpread;
 
     if (projectileSpawnPosition != null && projectilePrefab != null)
     {
@@ -86,7 +85,7 @@ public class Shotgun : Weapon
 
         float spreadAngle = UnityEngine.Random.Range(-projectileSpread, projectileSpread) * Mathf.Deg2Rad;
         
-        if (type == 1 && secondaryShotInitSpreadUsed == false)
+        if (secondaryShotInitSpreadUsed == false)
         {
           spreadAngle = 0f;
           secondaryShotInitSpreadUsed = true;

@@ -64,6 +64,7 @@ public class Sweeper : ChunkObject
     if (leftPlasmaBox.TryGetComponent(out HealthComponent healthComponent))
     {
       healthComponent.OnNoHealth += () => {
+        RemoveFromChunk();
         Disable();
         finalSpin = true;
       };
@@ -73,6 +74,7 @@ public class Sweeper : ChunkObject
     {
       healthComponent2.OnNoHealth += () =>
       {
+        RemoveFromChunk();
         Disable();
         finalSpin = true;
       };

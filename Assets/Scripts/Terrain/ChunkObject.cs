@@ -6,6 +6,8 @@ public enum ObjectType
   Seeker,
   Spike,
   Sweeper,
+  HealthPowerup,
+  Powerup,
 }
 
 public abstract class ChunkObject : MonoBehaviour
