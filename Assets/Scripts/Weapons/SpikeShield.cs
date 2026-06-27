@@ -13,12 +13,14 @@ public class SpikeShield : Weapon
   private Collider2D collider2D;
   private HealthComponent healthComponent;
 
-  protected override void OnUse(Vector2 direction, GameObject origin)
+  protected override bool OnUse(Vector2 direction, GameObject origin)
   {
-    if (isEnabled || usageTimer > 0) return;
+    if (isEnabled || usageTimer > 0) return false;
     
     usageTimer = usageDuration;
     Enable();
+
+    return true;
   }
 
 	protected override void OnStart()

@@ -67,7 +67,7 @@ public class Shotgun : Weapon
     anim.Play("Shoot");
   }
 
-  protected override void OnUse(Vector2 direction, GameObject origin)
+  protected override bool OnUse(Vector2 direction, GameObject origin)
   {
     Projectile projectilePrefab = secondaryBulletPrefab;
     int projectilesCount = secondaryBulletsCount;
@@ -107,5 +107,7 @@ public class Shotgun : Weapon
     }
 
     anim.Play("Shoot");
+
+    return true;
   }
 }

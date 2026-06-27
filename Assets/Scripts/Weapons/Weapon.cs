@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 
 public abstract class Weapon : MonoBehaviour
@@ -29,11 +30,14 @@ public abstract class Weapon : MonoBehaviour
 
 		if (nextUseTimeStamp <= Time.time && usageCount > 0)
 		{
-			usageCount--;
+			if (OnUse(direction, holder.gameObject))
+			{
+				usageCount--;
 
-			nextUseTimeStamp = Time.time + coolDown;
-      onUse?.Invoke(true);
-			OnUse(direction, holder.gameObject);
+				nextUseTimeStamp = Time.time + coolDown;
+				onUse?.Invoke(true);
+			}
+
     }
 	}
 
@@ -65,7 +69,7 @@ public abstract class Weapon : MonoBehaviour
   {
     return usageCount;
   }
-	protected abstract void OnUse(Vector2 direction, GameObject origin);
+	protected abstract bool OnUse(Vector2 direction, GameObject origin);
 	protected abstract void OnUpdate();
 	protected abstract void OnStart();
 }
