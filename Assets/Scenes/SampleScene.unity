@@ -16417,7 +16417,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2b9369ad121300439365a4693fbcd7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fakeShadow: {fileID: 0}
+  fakeShadow: {fileID: 127499998}
   speed: 6
   itemMount: {fileID: 2110144678}
   arm: {fileID: 2094890739}

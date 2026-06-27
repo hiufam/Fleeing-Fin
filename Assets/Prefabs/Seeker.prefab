@@ -212,6 +212,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seeker
   explosionParticles: {fileID: 1957300066701658993, guid: 712ffc1a8bcf9654a99d565bc4dacccd, type: 3}
+  DebrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
   speed: 5
   detectionRange: {fileID: 9189518298938765967}
   detectionOutline: {fileID: 1010076625979005245}
