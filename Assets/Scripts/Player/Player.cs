@@ -74,7 +74,7 @@ public class Player : MonoBehaviour
     UpdateArmRotation();
     UpdateDamageInvulnerabilityTimer();
     
-    fakeShadow.UpdateShadowLocation();
+    fakeShadow.UpdateShadowLocation(flipX: sprite.flipX);
   }
 
   void FixedUpdate()
