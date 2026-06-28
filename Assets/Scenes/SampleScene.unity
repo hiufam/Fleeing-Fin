@@ -2121,7 +2121,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Terrain
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   player: {fileID: 1463458026}
-  chunkSize: 5
+  chunkWidth: 5
+  chunkHeight: 3
 --- !u!4 &1523851170
 Transform:
   m_ObjectHideFlags: 0
@@ -2306,7 +2307,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1718973855
 MonoBehaviour:
   m_ObjectHideFlags: 0
