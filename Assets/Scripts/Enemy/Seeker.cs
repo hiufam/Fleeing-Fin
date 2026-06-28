@@ -58,7 +58,8 @@ public class Seeker : ChunkObject
       SpawnExplosionParticles();
       SpawnDebisParticles();
     };
-    healthComponent.OnLoseHealth = () =>
+
+    healthComponent.OnLoseHealth = (source) =>
     {
       damageFlash.CallDamageFlash(); 
     };
@@ -115,5 +116,9 @@ public class Seeker : ChunkObject
   private void SpawnDebisParticles()
   {
     debrisParticlesInstance = Instantiate(DebrisParticles, transform.position, Quaternion.identity);
+  }
+
+  void OnTriggerEnter2D(Collider2D collision)
+  {
   }
 }

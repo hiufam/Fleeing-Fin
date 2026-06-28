@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8132449082945247546}
   - component: {fileID: 9009334853081705582}
   - component: {fileID: 3133322955659508493}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Spike Shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2140584377
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8862321979208542894, guid: e64c59491460d314db7edaf45f21343e, type: 3}

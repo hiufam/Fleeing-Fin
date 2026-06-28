@@ -94,6 +94,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 3
+  isInvulnerable: 0
 --- !u!1001 &193679773158533907
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -179,6 +180,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Small Plasma Beam
       objectReference: {fileID: 0}
+    - target: {fileID: 1479976235875784490, guid: d80a9521730fa0b4bbd35dc2a7483954, type: 3}
+      propertyPath: sweeper
+      value: 
+      objectReference: {fileID: 694135415394022693}
     - target: {fileID: 3846681516154487676, guid: d80a9521730fa0b4bbd35dc2a7483954, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

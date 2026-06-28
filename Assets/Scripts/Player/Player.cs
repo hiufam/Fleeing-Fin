@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
@@ -6,6 +7,8 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
   [SerializeField] private FakeShadow fakeShadow;
+  [SerializeField] private float damageInvulnerabilityTime = 2f;
+  [SerializeField] private float damageFreezeTime = 0.2f;
 
   public float speed = 1;
   public Transform itemMount;
@@ -13,11 +16,22 @@ public class Player : MonoBehaviour
 
   public Shotgun shotgun;
   public Weapon altWeapon;
-
   public Scroller backgroundImage;
-  
+
+  // State Machine
+  public StateContext stateContext;
+  public PlayerMoveState moveState;
+  public PlayerShockedState shockedState;
+
+  [Header("Shock State")]
+  public Sprite shockedSprite;
+
+  [Header("Move State")]
+  public Sprite moveSprite;
+
 
   private Rigidbody2D rb;
+  private Collider2D cl;
   private SpriteRenderer sprite;
   private float movementX;
   private float movementY;
@@ -25,55 +39,41 @@ public class Player : MonoBehaviour
   private Vector2 mobileLookVector = Vector2.down; // Make so look for movement take priority
   private float bgDrag = 0.01f;
   private PlayerInput playerInput;
+  private HealthComponent healthComponent;
+  private DamageFlash damageFlash;
+  private float damageInvulnerabilityTimer = 0f;
 
   void Start()
   {
+    // Initialize states
+    moveState = new PlayerMoveState(this);
+    shockedState = new PlayerShockedState(this);
+    stateContext = new StateContext(moveState);
+    // NOTE: Should I add invulnerable state ?
+
+    // Components
     playerInput = GetComponent<PlayerInput>();
-
-    if (playerInput)
-    {
-      playerInput.actions.Disable();
-      playerInput.actions.FindActionMap("Player").Enable();
-
-      if (Application.isMobilePlatform)
-      {
-        playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.current);
-      } 
-      else
-      {
-        playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Mouse.current, Keyboard.current);
-      }
-    }
-
     rb = GetComponent<Rigidbody2D>();
+    cl = GetComponent<Collider2D>();
     sprite = GetComponent<SpriteRenderer>();
+    healthComponent = GetComponent<HealthComponent>();
+    damageFlash = GetComponent<DamageFlash>();
 
-    if (shotgun)
-    {
-      EquipWeapon(shotgun);
-    }
+    // Input
+    InitPlayerInput();
 
-    if (altWeapon)
-    {
-      EquipWeapon(altWeapon);
-    }
+    // Weapons and/or Skills
+    EquipWeapon(shotgun);
+    EquipWeapon(altWeapon);
+
+    healthComponent.OnLoseHealth = (source) => OnHit(source);
   }
 
   void Update()
   {
-    if (playerInput.currentControlScheme == "Gamepad")
-    {
-      var weaponAngle = Vector2.SignedAngle(Vector2.right, lookVector);
-      arm.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle));
-    }
-    else if (Mouse.current != null)
-    {
-      Vector2 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-      lookVector = (pos - (Vector2)transform.position).normalized;
-      
-      arm.transform.right = lookVector;
-    }
-
+    UpdateArmRotation();
+    UpdateDamageInvulnerabilityTimer();
+    
     fakeShadow.UpdateShadowLocation();
   }
 
@@ -87,19 +87,7 @@ public class Player : MonoBehaviour
       backgroundImage.ScrollImage(rb.linearVelocityX * bgDrag * Time.deltaTime, rb.linearVelocityY * bgDrag * Time.deltaTime);
     }
 
-    if (rb.linearVelocityX > 0)
-    {
-      sprite.flipX = false;
-    }
-
-
-    if (rb.linearVelocityX < 0)
-    {
-      sprite.flipX = true;
-    }
-
-    var angle = Vector2.SignedAngle((sprite.flipX ? -1 : 1) * Vector2.right, rb.linearVelocity);
-    transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+    UpdateSpriteAndRotation();
   }
 
   private void EquipWeapon(Weapon weapon)
@@ -191,5 +179,113 @@ public class Player : MonoBehaviour
     };
 
     altWeapon.Use(lookVector, onUse: onUse);
+  }
+
+  private void UpdateDamageInvulnerabilityTimer() {
+    if (!healthComponent.isInvulnerable) return;
+
+    damageInvulnerabilityTimer += Time.deltaTime;
+
+    if (damageInvulnerabilityTimer > damageInvulnerabilityTime)
+    {
+      ExitInvulnerable();
+      return;
+    }
+  }
+  
+  private void UpdateArmRotation()
+  {
+    if (playerInput.currentControlScheme == "Gamepad")
+    {
+      var weaponAngle = Vector2.SignedAngle(Vector2.right, lookVector);
+      arm.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle));
+    }
+    else if (Mouse.current != null)
+    {
+      Vector2 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+      lookVector = (pos - (Vector2)transform.position).normalized;
+      
+      arm.transform.right = lookVector;
+    }
+  }
+
+  // Source: https://discussions.unity.com/t/how-to-freeze-and-unfreeze-my-game/311091
+  private IEnumerator FreezeTime(Action onUnfreeze)
+  {
+    Time.timeScale = 0f;
+    yield return new WaitForSecondsRealtime(damageFreezeTime);
+    Time.timeScale = 1f;
+
+    onUnfreeze();
+  }
+
+  private void OnHit(GameObject source)
+  {
+    if (source.TryGetComponent(out ChunkObject chunkObject))
+    {
+      if (chunkObject.Type == ObjectType.Spike || chunkObject.Type == ObjectType.Sweeper)
+      {
+        stateContext.TransitionTo(shockedState);
+      }
+    }
+
+    StartCoroutine(FreezeTime(onUnfreeze: () =>
+    {
+      stateContext.TransitionTo(moveState);
+      EnterInvulnerable();
+      
+    }));
+
+  }
+
+  private void EnterInvulnerable() {
+    healthComponent.isInvulnerable = true;
+    damageFlash.CallDamageFlash();
+
+    LayerMask mask = LayerMask.GetMask("Enemy");
+    cl.excludeLayers = mask;
+  }
+
+  private void ExitInvulnerable()
+  {
+    healthComponent.isInvulnerable = false;
+    damageInvulnerabilityTimer = 0f;
+  
+    cl.excludeLayers = 0;
+  }
+
+
+  private void InitPlayerInput()
+  {
+    if (playerInput)
+    {
+      playerInput.actions.Disable();
+      playerInput.actions.FindActionMap("Player").Enable();
+
+      if (Application.isMobilePlatform)
+      {
+        playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.current);
+      } 
+      else
+      {
+        playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Mouse.current, Keyboard.current);
+      }
+    }
+  }
+
+  private void UpdateSpriteAndRotation()
+  {
+    if (rb.linearVelocityX > 0)
+    {
+      sprite.flipX = false;
+    }
+
+    if (rb.linearVelocityX < 0)
+    {
+      sprite.flipX = true;
+    }
+
+    var angle = Vector2.SignedAngle((sprite.flipX ? -1 : 1) * Vector2.right, rb.linearVelocity);
+    transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
   }
 }

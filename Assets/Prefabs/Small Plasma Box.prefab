@@ -183,6 +183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 6
+  isInvulnerable: 0
 --- !u!114 &4071192615124967208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247,6 +248,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  isLoop: 0
+  loopCount: 8
 --- !u!1 &7131226720082961298
 GameObject:
   m_ObjectHideFlags: 0

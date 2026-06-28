@@ -30,7 +30,7 @@ public class PlasmaBox : MonoBehaviour
       SpawnExplosionParticles();
       SpawnSmokeTrailingParticles();
     };
-    healthComponent.OnLoseHealth = () =>
+    healthComponent.OnLoseHealth = (source) =>
     {
       damageFlash.CallDamageFlash(); 
     };

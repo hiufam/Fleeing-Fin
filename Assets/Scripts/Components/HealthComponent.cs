@@ -5,9 +5,10 @@ public class HealthComponent : MonoBehaviour
 {
   public float maxHealth = 3;
   private float health = 3;
+  public bool isInvulnerable = false;
 
   public Action OnNoHealth;
-  public Action OnLoseHealth;
+  public Action<GameObject> OnLoseHealth;
 
   void Start()
   {
@@ -24,13 +25,14 @@ public class HealthComponent : MonoBehaviour
     health = maxHealth;
   }
 
-  public void AffectHealth(float value)
+  public void AffectHealth(float value, GameObject source = null)
   {
+    if (isInvulnerable) return;
     if (health >= 0)
     {
       if (value < 0)
       {
-        OnLoseHealth?.Invoke();
+        OnLoseHealth?.Invoke(source);
       }
       health += value;
     }

@@ -9,6 +9,8 @@ public class DamageFlash : MonoBehaviour
   [SerializeField] private Color flashColor = Color.white;
   [SerializeField] private float flashTime = 0.25f;
   [SerializeField] private AnimationCurve flashSpeedCurve;
+  [SerializeField] private bool isLoop = false;
+  [SerializeField] private int loopCount = 8;
 
   private Coroutine damangeFlashCoroutine;
 
@@ -49,8 +51,11 @@ public class DamageFlash : MonoBehaviour
     // Lerp flash amount
     float currentFlashAmount = 0f;
     float elapsedTime = 0f;
+    int loopCounter = 0;
+
     while (elapsedTime < flashTime)
     {
+
       // iterate elapsedTime
       elapsedTime += Time.deltaTime;
 
@@ -58,8 +63,17 @@ public class DamageFlash : MonoBehaviour
       currentFlashAmount = Mathf.Lerp(1f, flashSpeedCurve.Evaluate(elapsedTime), elapsedTime / flashTime);
       SetFlashAmount(currentFlashAmount);
 
-      yield return null;      
+      if (isLoop && elapsedTime >= flashTime && loopCounter < loopCount)
+      {
+        elapsedTime = 0f;
+        loopCounter++;
+      }
+
+      yield return null;
     }
+
+
+    SetFlashAmount(0);
   }
 
   private void SetFlashColor()
