@@ -10,7 +10,7 @@ public class PlasmaBox : MonoBehaviour
   public bool isDisabled = false;
   public float despawnTimeAfterDisabled = 2f;
 
-  private Rigidbody2D rigidbody2D;
+  private Rigidbody2D rb;
   private HealthComponent healthComponent;
   private DamageFlash damageFlash;
   private GameObject explosionParticlesInstance;
@@ -22,7 +22,7 @@ public class PlasmaBox : MonoBehaviour
   {
     healthComponent = GetComponent<HealthComponent>();
     damageFlash = GetComponent<DamageFlash>();
-    rigidbody2D = GetComponent<Rigidbody2D>();
+    rb = GetComponent<Rigidbody2D>();
 
     healthComponent.OnNoHealth += () =>
     {
@@ -56,8 +56,8 @@ public class PlasmaBox : MonoBehaviour
     isDisabled = true;
     GetComponent<Collider2D>().enabled = false;
 
-    rigidbody2D.bodyType = RigidbodyType2D.Dynamic;
-    rigidbody2D.AddForce(new Vector2(Random.Range(-200, 200), Random.Range(100, 500)));
+    rb.bodyType = RigidbodyType2D.Dynamic;
+    rb.AddForce(new Vector2(Random.Range(-200, 200), Random.Range(100, 500)));
 
     transform.SetParent(null);
   }

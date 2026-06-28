@@ -10,7 +10,7 @@ public class SpikeShield : Weapon
 
   private float usageTimer = 0f;
   private SpriteRenderer spriteRenderer;
-  private Collider2D collider2D;
+  private Collider2D cl;
   private HealthComponent healthComponent;
 
   protected override bool OnUse(Vector2 direction, GameObject origin)
@@ -26,7 +26,7 @@ public class SpikeShield : Weapon
 	protected override void OnStart()
   {
     spriteRenderer = GetComponent<SpriteRenderer>();
-    collider2D = GetComponent<Collider2D>();
+    cl = GetComponent<Collider2D>();
     healthComponent= GetComponent<HealthComponent>();
 
     healthComponent.OnNoHealth = () =>
@@ -40,7 +40,7 @@ public class SpikeShield : Weapon
   public void Disable()
   {
     spriteRenderer.color = new Color(0, 0, 0, 0);
-    collider2D.enabled = false;
+    cl.enabled = false;
     isEnabled = false;
     usageTimer = 0f;
   }
@@ -48,7 +48,7 @@ public class SpikeShield : Weapon
   public void Enable()
   {
     spriteRenderer.color = Color.white;
-    collider2D.enabled = true;
+    cl.enabled = true;
     isEnabled = true;
     healthComponent.ResetHealth();
   }
