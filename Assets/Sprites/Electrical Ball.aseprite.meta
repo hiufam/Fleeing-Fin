@@ -7,7 +7,7 @@ ScriptedImporter:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: Electrical Ball_Clip
-    second: {fileID: 7400000, guid: eb13f42503390d74fa22a6f24b15467b, type: 2}
+    second: {fileID: 7400000, guid: 328bb50f371938f47907c47dc901574f, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -29,7 +29,7 @@ ScriptedImporter:
     normalMapFilter: 0
     flipGreenChannel: 0
     swizzle: 50462976
-    isReadable: 1
+    isReadable: 0
     streamingMipmaps: 0
     streamingMipmapsPriority: 0
     vTOnly: 0
@@ -107,7 +107,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 639181724600745793
+  platformSettingsDirtyTick: 639183511452199472
   textureAssetName: 
   singleSpriteImportData:
   - name: 

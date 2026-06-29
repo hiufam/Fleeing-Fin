@@ -117,9 +117,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3700655429055972473}
   - component: {fileID: 4991855089126360776}
-  - component: {fileID: 6207661222464010140}
   - component: {fileID: 8174590219097971225}
   - component: {fileID: 4818632159588974413}
+  - component: {fileID: -9022308355952304652}
   m_Layer: 0
   m_Name: Spike
   m_TagString: Untagged
@@ -202,28 +202,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &6207661222464010140
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9032167844291140394}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: -6458809552443668518, guid: 206b61190a429c44e9099c1d8893f52f, type: 3}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!58 &8174590219097971225
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -237,7 +215,7 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 136
+    m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 247
@@ -273,3 +251,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Script
   damage: 1
+--- !u!114 &-9022308355952304652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9032167844291140394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc79ad3ec92455243a98f7487fe3aa7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleAnimator
+  frames:
+  - {fileID: 531263988131465862, guid: 206b61190a429c44e9099c1d8893f52f, type: 3}
+  - {fileID: 474464007772593572, guid: 206b61190a429c44e9099c1d8893f52f, type: 3}
+  - {fileID: -1505750485313737014, guid: 206b61190a429c44e9099c1d8893f52f, type: 3}
+  framesPerSecond: 12
+  spriteRenderer: {fileID: 4991855089126360776}
