@@ -15,17 +15,17 @@ MonoBehaviour:
   chunkSprites:
   - spawnWeight: 20
     sprite: {fileID: 8143368247382215703, guid: 9f12159cbba192c48a9cb359c1fc0e5f, type: 3}
-  - spawnWeight: 5
+  - spawnWeight: 0
     sprite: {fileID: -3808491831615291110, guid: ac325f3ff613c1d429b614c79de61405, type: 3}
-  - spawnWeight: 5
+  - spawnWeight: 0
     sprite: {fileID: -5676410205728951104, guid: f35fd81d25b945b46a96b1239856e49d, type: 3}
-  - spawnWeight: 5
+  - spawnWeight: 0
     sprite: {fileID: -2362498500072168987, guid: 1a5fca53f639aaa468bba8815950574a, type: 3}
-  - spawnWeight: 5
+  - spawnWeight: 0
     sprite: {fileID: -6152259949958733945, guid: 0fb1750e000edaf4fa039c42f371cff8, type: 3}
-  - spawnWeight: 5
+  - spawnWeight: 0
     sprite: {fileID: 2879231058172615883, guid: 3051d0250011ff944b62cdf3a1855608, type: 3}
-  - spawnWeight: 5
+  - spawnWeight: 0
     sprite: {fileID: 6657455742590342283, guid: e682eca64638034469a40af74ecdecfa, type: 3}
-  - spawnWeight: 5
+  - spawnWeight: 0
     sprite: {fileID: -962145320534614575, guid: 4c2e7834ad6d5b843b8b830b69bf04f5, type: 3}

@@ -8,20 +8,23 @@ public class CircleOutline : MonoBehaviour
   public float radius;
   public Color color;
   public float spinSpeed = 20f;
+  public Transform parentTransform;
 
   public LineRenderer lineRendererPrefab;
   private LineRenderer[] lineRenderers;
+  private Transform mTransform;
 
   void Start()
   {
-    RenderDetectionOutline(center, segmentsCount, radius, color);
+    mTransform = transform;
+    RenderDetectionOutline(parentTransform.position, segmentsCount, radius, color);
   }
 
   void Update()
   {
     if (spinSpeed != 0)
     {
-      transform.RotateAround(transform.position, Vector3.forward, spinSpeed * Time.deltaTime);
+      transform.RotateAround(mTransform.position, Vector3.forward, spinSpeed * Time.deltaTime);
     }
   }
 
@@ -53,7 +56,7 @@ public class CircleOutline : MonoBehaviour
       
       LineRenderer line = Instantiate(lineRendererPrefab, linePosition, Quaternion.identity);
       
-      line.transform.parent = transform;
+      line.transform.SetParent(transform);
       line.transform.eulerAngles = new Vector3(0, 0, angle * Mathf.Rad2Deg + offsetAngle);
       line.startColor = color;
       line.endColor = color;

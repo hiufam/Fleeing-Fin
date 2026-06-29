@@ -67,19 +67,26 @@ public class Chunk : MonoBehaviour
   public int randomSampling = 20;
   public int chunksPerSaveZone = 21;
 
+  private TerrainView terrainView;
+
   public void OnDestroy()
   {
+    // NOTE: this part can be optimized better
     chunkObjects.ForEach((o) =>
     {
       if (o != null)
       {
-        Destroy(o.gameObject);
+        // Destroy(o.gameObject);
+        ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(o.Type);
+        chunkObjectsPool.pool.Release(o);
       }
     });
   }
 
   void Awake()
   {
+    terrainView = TerrainView.Instance;
+
     // For every n - 1 chunks there is a safe zone (Some objects might get despawned)
     if ((int)(transform.position.y / chunkHeight) % chunksPerSaveZone == 0)
     {
@@ -168,8 +175,14 @@ public class Chunk : MonoBehaviour
       ChunkItem? ChunkItem = PickItem();
 
       if (ChunkItem == null) return;
+      
+      // NOTE: this part could be made better
+      // ChunkObject o = Instantiate(ChunkItem.Value.prefab, spawnPosition, Quaternion.identity);
+      ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(ChunkItem.Value.prefab.Type);
+      
+      ChunkObject o = chunkObjectsPool.pool.Get();
 
-      ChunkObject o = Instantiate(ChunkItem.Value.prefab, spawnPosition, Quaternion.identity);
+      o.gameObject.transform.position = spawnPosition;
       o.Chunk = this;
       chunkObjects.Add(o);
     });
@@ -187,7 +200,12 @@ public class Chunk : MonoBehaviour
 
     foreach (ChunkObjectData od in objectData)
     {
-      ChunkObject o = Instantiate(prefabItems.Find((i) => i.objectType == od.type).prefab, new Vector2(od.position.x, od.position.y), Quaternion.identity);
+      // NOTE: this part can also be made better
+      // ChunkObject o = Instantiate(prefabItems.Find((i) => i.objectType == od.type).prefab, new Vector2(od.position.x, od.position.y), Quaternion.identity);
+      ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(od.type);
+      ChunkObject o = chunkObjectsPool.pool.Get();
+
+      o.gameObject.transform.position = new Vector2(od.position.x, od.position.y);
       o.Chunk = this;
       chunkObjects.Add(o);
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Pool;
 
 // Do this so cached chunk can be linked with buffered chunk data (Why am I doing this ?)
 public class ChunkCache
@@ -18,17 +19,18 @@ public class TerrainView : MonoBehaviour
   // [SerializeField] private int chunkSize = 5; 
   [SerializeField] private int chunkWidth = 5; 
   [SerializeField] private int chunkHeight = 3; 
-
-
-  private int2? prevPlayerChunkIndex = null;
+  
+  public ChunkObjectsManagerScriptable objectsManager;
   private Dictionary<string, Chunk> chunks = new Dictionary<string, Chunk>();
   public List<ChunkData> chunksBuffer = new List<ChunkData>();
   // Default to caching 3x3 chunks
-  public ChunkCache[] chunksCache = new ChunkCache[(int)Mathf.Pow(3 , 2)];
+  public ChunkCache[] chunksCache = new ChunkCache[9];
+  public Dictionary<ObjectType, ChunkObjectsPool> chunkObjectsPools = new();
 
-
+  private int2? prevPlayerChunkIndex = null;
   // Singleton
   private static TerrainView instance;
+  
   public static TerrainView Instance
   {
     get
@@ -52,6 +54,15 @@ public class TerrainView : MonoBehaviour
   {
     // chunksCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
     chunksCache = new ChunkCache[chunkWidth * chunkHeight];
+
+    // Initialize pools of chunk objects
+    foreach (var item in objectsManager.items)
+    {
+      if (chunkObjectsPools.ContainsKey(item.objectType)) continue;
+
+      ChunkObjectsPool chunkObjectsPool = new(item.prefab);
+      chunkObjectsPools.Add(item.objectType, chunkObjectsPool);
+    }
   }
 
   void Update()
@@ -61,6 +72,7 @@ public class TerrainView : MonoBehaviour
 
     if (prevPlayerChunkIndex == null || indices.x != prevPlayerChunkIndex.Value.x || indices.y != prevPlayerChunkIndex.Value.y)
     {
+      // chunksBuffer.RemoveAll((data) => indices.y - data.y > 2);
       // Note: Odd number only
       GenerateChunks(chunkWidth, chunkHeight, playerPos);
     }

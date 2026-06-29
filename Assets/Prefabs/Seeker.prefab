@@ -87,6 +87,7 @@ MonoBehaviour:
   radius: 0
   color: {r: 1, g: 0.95602655, b: 0, a: 0}
   spinSpeed: 20
+  parentTransform: {fileID: 1308798699782935022}
   lineRendererPrefab: {fileID: 4756281851872915476, guid: ac44f02b14cc5364282e17d168e8f256, type: 3}
 --- !u!114 &6188004515337888791
 MonoBehaviour:
