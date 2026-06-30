@@ -16,6 +16,7 @@ public class Seeker : ChunkObject
   public CircleCollider2D detectionRange;
   public CircleOutline detectionOutline;
   public Player player;
+  public DamageFlash damageFlash;
   
   // State Machine
   public StateContext stateContext;
@@ -24,7 +25,6 @@ public class Seeker : ChunkObject
 
   private Vector2 direction;
   private HealthComponent healthComponent;
-  private DamageFlash damageFlash;
   private GameObject explosionParticlesInstance;
   private ParticleSystem debrisParticlesInstance;
 

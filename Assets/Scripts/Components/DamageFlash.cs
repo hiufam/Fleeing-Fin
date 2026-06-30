@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -9,11 +10,8 @@ public class DamageFlash : MonoBehaviour
   [SerializeField] private Color flashColor = Color.white;
   [SerializeField] private float flashTime = 0.25f;
   [SerializeField] private AnimationCurve flashSpeedCurve;
-  [SerializeField] private bool isLoop = false;
-  [SerializeField] private int loopCount = 8;
 
   private Coroutine damangeFlashCoroutine;
-
   private SpriteRenderer[] spriteRenderers;
   private Material[] materials;
 
@@ -28,9 +26,33 @@ public class DamageFlash : MonoBehaviour
     Init();
   }
 
-  public void CallDamageFlash()
+  /// <summary>
+  /// -1 loopCount for infinite loop
+  /// </summary>
+  /// <param name="flashTimeLoopModifier"></param>
+  /// <param name="isLoop"></param>
+  /// <param name="loopCount"></param>
+  public void CallDamageFlash(
+    float flashTimeLoopModifier = 0f,
+    float minFlashTime = 0f, 
+    float maxFlashTime = 0f,
+    bool isLoop = false,
+    int loopCount = 0
+  )
   {
-    damangeFlashCoroutine = StartCoroutine(DamageFlasher());
+    damangeFlashCoroutine = StartCoroutine(DamageFlasher(
+      flashTimeLoopModifier, 
+      minFlashTime, 
+      maxFlashTime, 
+      isLoop, 
+      loopCount
+    ));
+  }
+
+  public void StopDamageFlash()
+  {
+    StopCoroutine(damangeFlashCoroutine);
+    SetFlashAmount(0);
   }
 
   private void Init()
@@ -43,35 +65,45 @@ public class DamageFlash : MonoBehaviour
     }
   }
 
-  private IEnumerator DamageFlasher()
+  private IEnumerator DamageFlasher(
+    float flashTimeLoopModifier = 0f,
+    float minFlashTime = 0f, 
+    float maxFlashTime = 0f,
+    bool isLoop = false,
+    int loopCount = 0)
   {
     // Set color
     SetFlashColor();
 
+    int loopCounter = 0;
+
     // Lerp flash amount
     float currentFlashAmount = 0f;
     float elapsedTime = 0f;
-    int loopCounter = 0;
+    float newFlashTime = Mathf.Max(maxFlashTime, flashTime);
 
-    while (elapsedTime < flashTime)
+    while (elapsedTime < newFlashTime)
     {
-
       // iterate elapsedTime
       elapsedTime += Time.deltaTime;
 
       // lerp flash amount
-      currentFlashAmount = Mathf.Lerp(1f, flashSpeedCurve.Evaluate(elapsedTime), elapsedTime / flashTime);
+      currentFlashAmount = Mathf.Lerp(1f, flashSpeedCurve.Evaluate(elapsedTime), elapsedTime / newFlashTime);
       SetFlashAmount(currentFlashAmount);
 
-      if (isLoop && elapsedTime >= flashTime && loopCounter < loopCount)
+      if (isLoop && elapsedTime >= newFlashTime && (loopCounter < loopCount || loopCount == -1))
       {
         elapsedTime = 0f;
-        loopCounter++;
+        newFlashTime = Mathf.Max(minFlashTime, newFlashTime + flashTimeLoopModifier);
+
+        if (loopCounter < loopCount)
+        {
+          loopCounter++;
+        }
       }
 
       yield return null;
     }
-
 
     SetFlashAmount(0);
   }

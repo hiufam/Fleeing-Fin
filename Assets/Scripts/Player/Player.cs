@@ -240,7 +240,8 @@ public class Player : MonoBehaviour
 
   private void EnterInvulnerable() {
     healthComponent.isInvulnerable = true;
-    damageFlash.CallDamageFlash();
+    // Since damage flash for 0.25 second and 2 second of invulnerability
+    damageFlash.CallDamageFlash(isLoop: true, loopCount: 8);
 
     LayerMask mask = LayerMask.GetMask("Enemy");
     cl.excludeLayers = mask;

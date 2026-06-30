@@ -12,6 +12,14 @@ public class SeekerDectection : MonoBehaviour
       seeker.player = collision.gameObject.GetComponent<Player>();
       seeker.detectionOutline.SetColor(Color.red);
       seeker.stateContext.TransitionTo(seeker.seekingState);
+
+      seeker.damageFlash.CallDamageFlash(
+        isLoop: true, 
+        loopCount: -1,
+        flashTimeLoopModifier: -0.2f,
+        maxFlashTime: 1f,
+        minFlashTime: 0.25f
+      );
     }
   }
 
@@ -22,6 +30,8 @@ public class SeekerDectection : MonoBehaviour
       seeker.player = null;
       seeker.detectionOutline.SetColor(Color.yellow);
       seeker.stateContext.TransitionTo(seeker.idleState);
+
+      seeker.damageFlash.StopDamageFlash();
     }
   }
 }
