@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Net.Security;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -22,10 +24,20 @@ public abstract class ChunkObject : MonoBehaviour
   protected TerrainView terrainView;
   protected ObjectPool<ChunkObject> chunkObjectsPool;
 
-  void Start()
+  protected ObjectPool<ChunkObject> GetObjectsPool()
   {
+    if (chunkObjectsPool != null) return chunkObjectsPool;
+    chunkObjectsPool = GetTerrainView().chunkObjectsPools.GetValueOrDefault(Type).pool;
+
+    return chunkObjectsPool;
+  }
+
+  protected TerrainView GetTerrainView()
+  {
+    if (terrainView != null) return terrainView;
     terrainView = TerrainView.Instance;
-    chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(Type).pool;
+
+    return terrainView;
   }
 
   protected void RemoveFromChunk()
@@ -35,7 +47,7 @@ public abstract class ChunkObject : MonoBehaviour
 
   protected void RemoveFromPool()
   {
-    chunkObjectsPool.Release(this);
+    GetObjectsPool().Release(this);
   }
 }
 

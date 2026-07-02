@@ -8,7 +8,7 @@ public class ChunkObjectsPool
   private ChunkObject prefab;
   private TerrainView terrainView;
 
-  public ChunkObjectsPool(ChunkObject prefab, int maxSize = 150, int defaultCapacity = 20)
+  public ChunkObjectsPool(ChunkObject prefab, int maxSize = 150, int defaultCapacity = 10)
   {
     this.prefab = prefab;
 

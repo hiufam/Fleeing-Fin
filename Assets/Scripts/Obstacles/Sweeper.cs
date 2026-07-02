@@ -1,5 +1,8 @@
+using System;
+using TMPro;
 using Unity.Collections;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public struct SweeperData
 {
@@ -16,7 +19,7 @@ public class Sweeper : ChunkObject
 {
   public GameObject plasmaBeam;
   public PlasmaBox leftPlasmaBox;
-  public PlasmaBox rightPlasmaBox;  
+  public PlasmaBox rightPlasmaBox;
 
   public AnimationCurve finalRotateCurve;
   public bool isSpin = false;
@@ -26,6 +29,10 @@ public class Sweeper : ChunkObject
 
   public float minSpinSpeed = 10f;
   public float maxSpinSpeed = 30f;
+
+  [Header("Debugging")]
+  public TextMeshPro healthText;
+  public TextMeshPro idText;
 
   private float spinSpeed;
   private int spinDirection = 1;
@@ -59,27 +66,55 @@ public class Sweeper : ChunkObject
     transform.rotation = new Quaternion(0, 0, sweeperData.rotationZ, sweeperData.rotationW);
   }
 
+  public void Init()
+  {
+    isSpin = true;
+
+    plasmaBeam.SetActive(true);
+
+    leftPlasmaBox.gameObject.SetActive(true);
+    rightPlasmaBox.gameObject.SetActive(true);
+  }
+ 
+  void OnEnable()
+  {
+    Init(); 
+  }
+
   void Awake()
   {
-    if (leftPlasmaBox.TryGetComponent(out HealthComponent healthComponent))
-    {
-      healthComponent.OnNoHealth += () => {
-        RemoveFromChunk();
+    if (leftPlasmaBox.TryGetComponent(out HealthComponent healthComponent)) {
+      healthComponent.OnNoHealth += () =>
+      {
         Disable();
-        finalSpin = true;
+        RemoveFromChunk();
       };
     }
 
-    if (rightPlasmaBox.TryGetComponent(out HealthComponent healthComponent2))
-    {
+    if (rightPlasmaBox.TryGetComponent(out HealthComponent healthComponent2)) {
       healthComponent2.OnNoHealth += () =>
       {
-        RemoveFromChunk();
         Disable();
-        finalSpin = true;
+        RemoveFromChunk();
       };
     }
+
+    leftPlasmaBox.onDespawn = () =>
+    {
+      if (!gameObject.activeSelf) return;
+      RemoveFromPool();
+    };
+
+    rightPlasmaBox.onDespawn = () =>
+    {
+      if (!gameObject.activeSelf) return;
+      RemoveFromPool();
+    };
+
+    // Debugging
+    idText.text = gameObject.GetEntityId().ToString();
   }
+
 
   void Start()
   { 
@@ -87,19 +122,25 @@ public class Sweeper : ChunkObject
     {
       spinDirection = -1;
     }
-    spinSpeed = Random.Range(minSpinSpeed, maxSpinSpeed);
+    spinSpeed = UnityEngine.Random.Range(minSpinSpeed, maxSpinSpeed);
 
     // Setting sprites positions
     plasmaBeam.transform.position = transform.position;
     SpriteRenderer plasmaSprite = plasmaBeam.GetComponent<SpriteRenderer>();
 
-    int plasmaLength = Random.Range(minLength, maxLength);
+    int plasmaLength = UnityEngine.Random.Range(minLength, maxLength);
     plasmaSprite.size = new Vector2(plasmaLength, plasmaSprite.size.y);
 
     float plasmaBoxOffset = 0.70f;
-    leftPlasmaBox.transform.localPosition = new Vector2(-(plasmaLength / 2f + plasmaBoxOffset), 0);
-    rightPlasmaBox.transform.localPosition = new Vector2(plasmaLength / 2f + plasmaBoxOffset, 0);
-  
+    Vector2 leftPos = new Vector2(-(plasmaLength / 2f + plasmaBoxOffset), 0);
+    Vector2 rightPos = new Vector2(plasmaLength / 2f + plasmaBoxOffset, 0);
+    
+    leftPlasmaBox.transform.localPosition = leftPos;
+    rightPlasmaBox.transform.localPosition = rightPos;
+
+    leftPlasmaBox.initLocalPosition = leftPos;
+    rightPlasmaBox.initLocalPosition = rightPos;
+
     // Add trigger collider to plasma beam
     BoxCollider2D boxCollider2D = plasmaBeam.AddComponent<BoxCollider2D>();
     boxCollider2D.isTrigger = true;
@@ -130,25 +171,23 @@ public class Sweeper : ChunkObject
 
       if (finalSpinSpeed <= 0) finalSpin = false;
     }
+  
+    // Debugging
+    healthText.text = string.Format("{0}/{1}", leftPlasmaBox.GetHealth(), rightPlasmaBox.GetHealth());
   }
 
-  private void Disable()
+    private void Disable()
   {
-    if (!leftPlasmaBox.isDisabled)
-    {
+    if (!leftPlasmaBox.isDisabled) 
       leftPlasmaBox.Disable();
-    }
     
-    if (!rightPlasmaBox.isDisabled)
-    {
+    if (!rightPlasmaBox.isDisabled) 
       rightPlasmaBox.Disable();
-    }
-
-    if (plasmaBeam != null)
-    {
+    
+    if (plasmaBeam) 
       plasmaBeam.SetActive(false);
-    }
 
     isSpin = false;
+    finalSpin = true;
   }
 }

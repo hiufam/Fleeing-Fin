@@ -1,3 +1,6 @@
+using TMPro;
+using Unity.VisualScripting;
+using UnityEditor.UI;
 using UnityEngine;
 
 public class PlasmaBox : MonoBehaviour
@@ -9,29 +12,40 @@ public class PlasmaBox : MonoBehaviour
   
   public bool isDisabled = false;
   public float despawnTimeAfterDisabled = 2f;
+  public Vector2 initLocalPosition;
 
   private Rigidbody2D rb;
+  private Collider2D cl;
   private HealthComponent healthComponent;
   private DamageFlash damageFlash;
   private ParticleSystem explosionParticlesInstance;
   private ParticleSystem smokeTrailingParticlesInstance;
+  private Sweeper sweeper;
 
   private float despawnTimer = 0f;
+
+  public System.Action onDespawn;
 
   void Awake()
   {
     healthComponent = GetComponent<HealthComponent>();
     damageFlash = GetComponent<DamageFlash>();
     rb = GetComponent<Rigidbody2D>();
+    cl = GetComponent<Collider2D>();
+    sweeper = GetComponentInParent<Sweeper>();
 
     healthComponent.OnNoHealth += () =>
     {
       Disable();
       SpawnExplosionParticles();
       SpawnSmokeTrailingParticles();
+
+      damageFlash.ResetFlash();
     };
     healthComponent.OnLoseHealth = (source) =>
     {
+      if (!sweeper.gameObject.activeSelf) return;
+
       damageFlash.CallDamageFlash(); 
     };
   }
@@ -46,18 +60,46 @@ public class PlasmaBox : MonoBehaviour
     if (despawnTimer > despawnTimeAfterDisabled)
     {
       gameObject.SetActive(false);
+      onDespawn?.Invoke();
     }
 
     fakeShadow.UpdateShadowLocation();
   }
 
+  void OnEnable()
+  {
+    Init();
+  }
+
+  public float GetHealth()
+  {
+    return healthComponent.GetHealth();
+  }
+
+  public void Init()
+  {
+    isDisabled = false;
+    despawnTimer = 0f;
+
+    cl.enabled = true;
+    rb.bodyType = RigidbodyType2D.Static;
+    healthComponent.ResetHealth();
+
+    if (smokeTrailingParticlesInstance)
+      Destroy(smokeTrailingParticlesInstance.gameObject);
+
+    transform.SetParent(sweeper.gameObject.transform);
+    transform.SetLocalPositionAndRotation(initLocalPosition, Quaternion.identity);
+  }
+
   public void Disable()
   {
     isDisabled = true;
-    GetComponent<Collider2D>().enabled = false;
 
+    cl.enabled = false;
     rb.bodyType = RigidbodyType2D.Dynamic;
     rb.AddForce(new Vector2(Random.Range(-200, 200), Random.Range(100, 500)));
+    healthComponent.SetHealth(0);
 
     transform.SetParent(null);
   }

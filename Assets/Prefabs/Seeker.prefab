@@ -110,7 +110,7 @@ CircleCollider2D:
     m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -810,9 +810,11 @@ MonoBehaviour:
   explosionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
   DebrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
   seekerElectricWave: {fileID: 3019734053432165970}
+  isDisabled: 0
   speed: 5
   damage: 1
   attackCountDown: 3
+  despawnTimeAfterDisabled: 2
   detectionRange: {fileID: 9189518298938765967}
   detectionOutline: {fileID: 1010076625979005245}
   player: {fileID: 0}
