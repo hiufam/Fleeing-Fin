@@ -104,6 +104,11 @@ public class Sweeper : ChunkObject
     BoxCollider2D boxCollider2D = plasmaBeam.AddComponent<BoxCollider2D>();
     boxCollider2D.isTrigger = true;
     boxCollider2D.size = new Vector2(plasmaSprite.size.x, plasmaSprite.size.y);
+
+    LayerMask mask = LayerMask.GetMask("Player");
+
+    boxCollider2D.includeLayers = mask;
+    boxCollider2D.excludeLayers = ~mask;
   }
 
   private float finalSpeedTime;

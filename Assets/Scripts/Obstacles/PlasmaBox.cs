@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlasmaBox : MonoBehaviour
 {
-  [SerializeField] private GameObject explosionParticles;
+  [SerializeField] private ParticleSystem explosionParticles;
   [SerializeField] private ParticleSystem smokeTrailingParticles;
   [SerializeField] private FakeShadow fakeShadow;
 
@@ -13,7 +13,7 @@ public class PlasmaBox : MonoBehaviour
   private Rigidbody2D rb;
   private HealthComponent healthComponent;
   private DamageFlash damageFlash;
-  private GameObject explosionParticlesInstance;
+  private ParticleSystem explosionParticlesInstance;
   private ParticleSystem smokeTrailingParticlesInstance;
 
   private float despawnTimer = 0f;
@@ -45,7 +45,7 @@ public class PlasmaBox : MonoBehaviour
 
     if (despawnTimer > despawnTimeAfterDisabled)
     {
-      Destroy(gameObject);
+      gameObject.SetActive(false);
     }
 
     fakeShadow.UpdateShadowLocation();

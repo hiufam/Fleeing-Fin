@@ -1766,7 +1766,7 @@ MonoBehaviour:
   itemMount: {fileID: 2110144678}
   arm: {fileID: 2094890739}
   shotgun: {fileID: 275625484}
-  altWeapon: {fileID: 119139248}
+  altWeapon: {fileID: 275625484}
   backgroundImage: {fileID: 1490319463}
   shockedSprite: {fileID: 5656531243793001299, guid: 1a8a71a753617444eb7d6c2c8eb1570d, type: 3}
   moveSprite: {fileID: -5751527595168830944, guid: a809d7f27afd8174c9039908734a782b, type: 3}
@@ -1861,7 +1861,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 1
   m_AngularDamping: 1
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 6200000, guid: 6251d788d9271944f87015d51969d8e3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -2000,8 +2000,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  isLoop: 1
-  loopCount: 8
 --- !u!1 &1490319458
 GameObject:
   m_ObjectHideFlags: 0
@@ -2121,8 +2119,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Terrain
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   player: {fileID: 1463458026}
-  chunkWidth: 5
-  chunkHeight: 5
+  chunkWidth: 3
+  chunkHeight: 3
   objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
 --- !u!4 &1523851170
 Transform:

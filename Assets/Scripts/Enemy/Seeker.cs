@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -9,10 +10,16 @@ public struct SeekerData
 
 public class Seeker : ChunkObject
 {
-  [SerializeField] private GameObject explosionParticles;
+  [SerializeField] private ParticleSystem explosionParticles;
   [SerializeField] private ParticleSystem DebrisParticles;
+  [SerializeField] private SeekerElectricWave seekerElectricWave;
 
+  public bool isDisabled = false;
   public float speed = 5f;
+  public float damage = 1f;
+  public float attackCountDown = 3f;
+  public float despawnTimeAfterDisabled = 2f;
+
   public CircleCollider2D detectionRange;
   public CircleOutline detectionOutline;
   public Player player;
@@ -23,13 +30,33 @@ public class Seeker : ChunkObject
   public SeekerIdleState idleState;
   public SeekerSeekingState seekingState;
 
-  private Vector2 direction;
-  private HealthComponent healthComponent;
-  private GameObject explosionParticlesInstance;
-  private ParticleSystem debrisParticlesInstance;
-
   public override ObjectType Type => ObjectType.Seeker;
   public override Chunk Chunk {get; set;}
+
+  [Header("Debugging")]
+  public TextMeshPro healthText;
+  public TextMeshPro idText;
+
+  private Vector2 direction;
+  private HealthComponent healthComponent;
+  private ParticleSystem explosionParticlesInstance;
+  private ParticleSystem debrisParticlesInstance;
+  private Rigidbody2D rb;
+  private float attackCountDownTimer = 0f;
+  private float despawnTimer = 0f;
+  private bool hasAttacked = false;
+
+  void OnEnable()
+  {
+    // Reset some values when get from pools
+    despawnTimer = 0f;
+    isDisabled = false;
+
+    rb.bodyType = RigidbodyType2D.Static;
+    healthComponent.SetHealth(healthComponent.maxHealth);
+    
+    detectionOutline.gameObject.SetActive(true);
+  }
 
   // Start is called once before the first execution of Update after the MonoBehaviour is created
   void Awake()
@@ -49,47 +76,45 @@ public class Seeker : ChunkObject
     // Components
     damageFlash = GetComponent<DamageFlash>();
     healthComponent = GetComponent<HealthComponent>();
+    rb = GetComponent<Rigidbody2D>();
 
     healthComponent.OnNoHealth = () =>
     {
-      Destroy(gameObject);
+      RemoveFromPool();
       RemoveFromChunk();
 
       SpawnExplosionParticles();
       SpawnDebisParticles();
+
+      damageFlash.ResetFlash();
     };
 
     healthComponent.OnLoseHealth = (source) =>
     {
+      if (!gameObject.activeSelf) return;
       damageFlash.CallDamageFlash(); 
     };
+
+    // Debugging
+    string uniqueID = System.Guid.NewGuid().ToString().Split('-')[0];
+    idText.text = uniqueID; 
   }
 
   // Update is called once per frame
   void Update()
   {
-    // If entity move to different CACHED chunk, update its chunk and itself
-    int2 indices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
-    if (Chunk != null && (indices.x != Chunk.x || indices.y != Chunk.y))
-    {
-      ChunkCache chunkCache = TerrainView.Instance.FindCacheChunk(indices.x, indices.y, TerrainView.Instance.chunksCache);
-      if (chunkCache == null) return;
-      
-      Chunk newChunk = chunkCache.chunk;
-      
-      Chunk.chunkObjects.Remove(this);
-      newChunk.chunkObjects.Add(this);
+    UpdateChunkPosition();
+    UpdateDespawnTimer();
 
-      Chunk = newChunk;
-    }
+    // Debugging
+    healthText.text = healthComponent.GetHealth().ToString();
   }
 
   void FixedUpdate()
   {
-    if (player)
+    if (player && !hasAttacked)
     {
-      direction = (player.transform.position - transform.position).normalized; 
-      transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
+      Attack(player.gameObject);
     }
   }
 
@@ -108,6 +133,51 @@ public class Seeker : ChunkObject
     SeekerData seekerData = (SeekerData)data;
     speed = seekerData.speed;
   }
+
+  public void ResetAttack()
+  {
+    attackCountDownTimer = 0f;
+    hasAttacked = false;
+  }
+
+  public void Attack(GameObject target)
+  {
+    direction = (target.transform.position - transform.position).normalized; 
+    transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
+
+    AttackCountDownUpdate();
+  }
+
+  private void UpdateDespawnTimer()
+  {
+    if (!isDisabled) return;
+
+    despawnTimer += Time.deltaTime;
+    if (despawnTimer > despawnTimeAfterDisabled)
+    {
+      RemoveFromPool();
+      RemoveFromChunk();
+    }
+  }
+
+  // If entity move to different CACHED chunk, update its chunk and itself
+  private void UpdateChunkPosition()
+  {
+    int2 indices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
+    if (Chunk != null && (indices.x != Chunk.x || indices.y != Chunk.y))
+    {
+      ChunkCache chunkCache = TerrainView.Instance.FindCacheChunk(indices.x, indices.y, TerrainView.Instance.chunksCache);
+      if (chunkCache == null) return;
+      
+      Chunk newChunk = chunkCache.chunk;
+      
+      Chunk.chunkObjects.Remove(this);
+      newChunk.chunkObjects.Add(this);
+
+      Chunk = newChunk;
+    }
+  }
+
   private void SpawnExplosionParticles()
   {
     explosionParticlesInstance = Instantiate(explosionParticles, transform.position, Quaternion.identity);
@@ -118,7 +188,34 @@ public class Seeker : ChunkObject
     debrisParticlesInstance = Instantiate(DebrisParticles, transform.position, Quaternion.identity);
   }
 
-  void OnTriggerEnter2D(Collider2D collision)
+  private void DisableAfterAttack()
   {
+    rb.bodyType = RigidbodyType2D.Dynamic;
+
+    healthComponent.SetHealth(0);
+    detectionOutline.gameObject.SetActive(false);
+    isDisabled = true;
+  }
+
+  void AttackCountDownUpdate()
+  {
+    if (hasAttacked) return;
+
+    attackCountDownTimer += Time.deltaTime;
+    if (attackCountDownTimer > attackCountDown)
+    {
+      damageFlash.StopDamageFlash();
+
+      hasAttacked = true;
+      seekerElectricWave.ActivateAttack(onAttackEnd: () =>
+      {
+        DisableAfterAttack();
+      });
+    }
+  }
+
+  void RagdollSimulate()
+  {
+    
   }
 }

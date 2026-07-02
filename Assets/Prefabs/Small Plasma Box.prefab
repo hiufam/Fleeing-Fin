@@ -110,7 +110,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 136
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -165,7 +165,7 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -196,7 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94a39bf567a32dc41b9bcb5709f19930, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaBox
-  explosionParticles: {fileID: 1957300066701658993, guid: 712ffc1a8bcf9654a99d565bc4dacccd, type: 3}
+  explosionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
   smokeTrailingParticles: {fileID: 80181981155174402, guid: eb6fe0d916461554293a92f42127a2f0, type: 3}
   fakeShadow: {fileID: 1624994097247502964}
   isDisabled: 0
@@ -248,8 +248,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  isLoop: 0
-  loopCount: 8
 --- !u!1 &7131226720082961298
 GameObject:
   m_ObjectHideFlags: 0

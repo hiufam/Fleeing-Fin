@@ -55,6 +55,11 @@ public class DamageFlash : MonoBehaviour
     SetFlashAmount(0);
   }
 
+  public void ResetFlash()
+  {
+    SetFlashAmount(0);
+  }
+
   private void Init()
   {
     materials = new Material[spriteRenderers.Length];

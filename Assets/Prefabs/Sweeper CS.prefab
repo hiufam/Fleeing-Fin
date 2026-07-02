@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7240798684274395190}
   - component: {fileID: 694135415394022693}
   - component: {fileID: 3691191406215461496}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sweeper CS
   m_TagString: Untagged
   m_Icon: {fileID: 0}

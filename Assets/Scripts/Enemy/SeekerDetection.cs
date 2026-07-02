@@ -32,6 +32,7 @@ public class SeekerDectection : MonoBehaviour
       seeker.stateContext.TransitionTo(seeker.idleState);
 
       seeker.damageFlash.StopDamageFlash();
+      seeker.ResetAttack();
     }
   }
 }

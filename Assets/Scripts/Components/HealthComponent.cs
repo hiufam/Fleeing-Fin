@@ -25,6 +25,11 @@ public class HealthComponent : MonoBehaviour
     health = maxHealth;
   }
 
+  public void SetHealth(float value)
+  {
+    health = value;
+  }
+
   public void AffectHealth(float value, GameObject source = null)
   {
     if (isInvulnerable) return;

@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Pool;
 
 public enum ObjectType
 {
@@ -17,9 +19,23 @@ public abstract class ChunkObject : MonoBehaviour
   public abstract object GetData();
   public abstract void LoadData(object data);
 
+  protected TerrainView terrainView;
+  protected ObjectPool<ChunkObject> chunkObjectsPool;
+
+  void Start()
+  {
+    terrainView = TerrainView.Instance;
+    chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(Type).pool;
+  }
+
   protected void RemoveFromChunk()
   {
     Chunk.chunkObjects.Remove(this);
+  }
+
+  protected void RemoveFromPool()
+  {
+    chunkObjectsPool.Release(this);
   }
 }
 

@@ -223,7 +223,10 @@ public class Player : MonoBehaviour
   {
     if (source.TryGetComponent(out ChunkObject chunkObject))
     {
-      if (chunkObject.Type == ObjectType.Spike || chunkObject.Type == ObjectType.Sweeper)
+      if (chunkObject.Type == ObjectType.Spike || 
+          chunkObject.Type == ObjectType.Sweeper ||
+          chunkObject.Type == ObjectType.Seeker
+        )
       {
         stateContext.TransitionTo(shockedState);
       }
