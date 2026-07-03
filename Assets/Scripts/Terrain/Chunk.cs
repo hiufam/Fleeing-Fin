@@ -74,7 +74,7 @@ public class Chunk : MonoBehaviour
     // NOTE: this part can be optimized better
     chunkObjects.ForEach((o) =>
     {
-      if (o != null)
+      if (o != null && o.gameObject.activeSelf)
       {
         // Destroy(o.gameObject);
         ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(o.Type);

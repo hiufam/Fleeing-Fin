@@ -184,7 +184,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3336716237988403685
 RectTransform:
   m_ObjectHideFlags: 0
@@ -467,7 +467,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8291520912523717474
 RectTransform:
   m_ObjectHideFlags: 0
@@ -648,7 +648,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8107045592260356875
 RectTransform:
   m_ObjectHideFlags: 0
@@ -991,18 +991,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seeker
   explosionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
-  DebrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
+  smokeTrailingParticles: {fileID: 80181981155174402, guid: eb6fe0d916461554293a92f42127a2f0, type: 3}
+  debrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
+  electricSparkParticles: {fileID: 2190975149755439544, guid: 663831c74b3b6a84197a8d3eadcc038b, type: 3}
   seekerElectricWave: {fileID: 3019734053432165970}
   isDisabled: 0
   speed: 5
   damage: 1
   attackCountDown: 3
-  despawnTimeAfterDisabled: 2
+  despawnTimeAfterDisabled: 3
   detectionRange: {fileID: 9189518298938765967}
   detectionOutline: {fileID: 1010076625979005245}
   player: {fileID: 0}
   damageFlash: {fileID: 0}
   timerFlash: {fileID: 0}
+  enableDebugger: 0
   healthText: {fileID: 4986824929658874355}
   idText: {fileID: 613984479022147273}
   attackTimeText: {fileID: 3971043863888133920}

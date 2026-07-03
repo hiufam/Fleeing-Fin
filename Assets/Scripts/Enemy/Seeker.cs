@@ -10,8 +10,13 @@ public struct SeekerData
 
 public class Seeker : ChunkObject
 {
+  [Header("Particles")]
   [SerializeField] private ParticleSystem explosionParticles;
-  [SerializeField] private ParticleSystem DebrisParticles;
+  [SerializeField] private ParticleSystem smokeTrailingParticles;
+  [SerializeField] private ParticleSystem debrisParticles;
+  [SerializeField] private ParticleSystem electricSparkParticles;
+
+  [Header("Object")]  
   [SerializeField] private SeekerElectricWave seekerElectricWave;
 
   public bool isDisabled = false;
@@ -35,6 +40,7 @@ public class Seeker : ChunkObject
   public override Chunk Chunk {get; set;}
 
   [Header("Debugging")]
+  public bool enableDebugger = false;
   public TextMeshPro healthText;
   public TextMeshPro idText;
   public TextMeshPro attackTimeText;
@@ -43,7 +49,11 @@ public class Seeker : ChunkObject
   private HealthComponent healthComponent;
   private ParticleSystem explosionParticlesInstance;
   private ParticleSystem debrisParticlesInstance;
+  private ParticleSystem smokeTrailingParticlesInstance;
+  private ParticleSystem electricSparkParticlesInstance;
+
   private Rigidbody2D rb;
+  private SpriteRenderer spriteRenderer;
   private float attackCountDownTimer = 0f;
   private float despawnTimer = 0f;
   private bool hasAttacked = false;
@@ -73,6 +83,7 @@ public class Seeker : ChunkObject
     timerFlash = GetComponent<TimerFlash>();
     healthComponent = GetComponent<HealthComponent>();
     rb = GetComponent<Rigidbody2D>();
+    spriteRenderer = GetComponent<SpriteRenderer>();
 
     healthComponent.OnNoHealth = () =>
     {
@@ -89,12 +100,8 @@ public class Seeker : ChunkObject
     healthComponent.OnLoseHealth = (source) =>
     {
       if (!gameObject.activeSelf) return;
-      damageFlash.CallDamageFlash(); 
+      damageFlash.CallDamageFlash();
     };
-
-    // Debugging
-    string uniqueID = System.Guid.NewGuid().ToString().Split('-')[0];
-    idText.text = uniqueID; 
   }
 
   // Update is called once per frame
@@ -103,8 +110,12 @@ public class Seeker : ChunkObject
     UpdateChunkPosition();
     UpdateDespawnTimer();
 
-    // Debugging
-    healthText.text = healthComponent.GetHealth().ToString();
+    if (enableDebugger)
+    {
+      healthText.text = healthComponent.GetHealth().ToString();
+      attackTimeText.text = (attackCountDown - attackCountDownTimer).ToString();
+      idText.text = gameObject.GetEntityId().ToString(); 
+    }
   }
 
   void FixedUpdate()
@@ -135,9 +146,6 @@ public class Seeker : ChunkObject
   {
     attackCountDownTimer = 0f;
     hasAttacked = false;
-
-    // Debugging
-    attackTimeText.text = attackCountDown.ToString();
   }
 
   public void Attack(GameObject target)
@@ -155,15 +163,18 @@ public class Seeker : ChunkObject
 
     rb.bodyType = RigidbodyType2D.Static;
     healthComponent.ResetHealth();
+    spriteRenderer.color = Color.white;
     damageFlash.ResetFlash();
     timerFlash.ResetFlash();
 
+    if (smokeTrailingParticlesInstance)
+      Destroy(smokeTrailingParticlesInstance.gameObject);
+
     detectionOutline.gameObject.SetActive(true);
+
+    transform.rotation = Quaternion.identity;
     
     ResetAttack();
-
-    // Debugging
-    attackTimeText.text = attackCountDown.ToString();
   }
 
   private void UpdateDespawnTimer()
@@ -174,7 +185,6 @@ public class Seeker : ChunkObject
     if (despawnTimer > despawnTimeAfterDisabled)
     {
       RemoveFromPool();
-      RemoveFromChunk();
     }
   }
 
@@ -196,6 +206,11 @@ public class Seeker : ChunkObject
     }
   }
 
+  private void SpawnElectricSparkParticles()
+  {
+    electricSparkParticlesInstance = Instantiate(electricSparkParticles, transform.position, Quaternion.identity);
+  }
+
   private void SpawnExplosionParticles()
   {
     explosionParticlesInstance = Instantiate(explosionParticles, transform.position, Quaternion.identity);
@@ -203,16 +218,36 @@ public class Seeker : ChunkObject
 
   private void SpawnDebisParticles()
   {
-    debrisParticlesInstance = Instantiate(DebrisParticles, transform.position, Quaternion.identity);
+    debrisParticlesInstance = Instantiate(debrisParticles, transform.position, Quaternion.identity);
+  }
+
+  private void SpawnSmokeTrailingParticles()
+  {
+    smokeTrailingParticlesInstance = Instantiate(smokeTrailingParticles, transform.position, Quaternion.identity);
+    smokeTrailingParticlesInstance.transform.SetParent(gameObject.transform);
+
+    if (smokeTrailingParticlesInstance.TryGetComponent(out ParticleAddedScript particleAddedScript))
+    {
+      float angle = Vector2.SignedAngle(smokeTrailingParticlesInstance.transform.right, Vector2.up);
+  
+      particleAddedScript.noRotation = true;
+      particleAddedScript.defaultRotation = Quaternion.Euler(new Vector3(0, 0, angle));
+    }
   }
 
   private void DisableAfterAttack()
   {
-    rb.bodyType = RigidbodyType2D.Dynamic;
+    isDisabled = true;
 
     healthComponent.SetHealth(0);
+    spriteRenderer.color = Color.gray;
     detectionOutline.gameObject.SetActive(false);
-    isDisabled = true;
+
+    SpawnSmokeTrailingParticles();
+    SpawnElectricSparkParticles();
+    RagdollSimulate();
+    //  Remove from chunk so when chunk is deloaded, obj is not destroyed
+    RemoveFromChunk();
   }
 
   void AttackCountDownUpdate()
@@ -231,13 +266,12 @@ public class Seeker : ChunkObject
         DisableAfterAttack();
       });
     }
-
-    // Debugging
-    attackTimeText.text = (attackCountDown - attackCountDownTimer).ToString();
   }
 
   void RagdollSimulate()
   {
-    
+    rb.bodyType = RigidbodyType2D.Dynamic;
+    rb.AddForce(new Vector2(0, UnityEngine.Random.Range(100, 200)));
+    rb.AddTorque((UnityEngine.Random.Range(-1, 2) > 0 ? 1 : -1) * UnityEngine.Random.Range(100f, 200f));
   }
 }

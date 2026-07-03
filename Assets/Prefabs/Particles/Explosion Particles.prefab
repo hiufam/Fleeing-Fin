@@ -4906,7 +4906,7 @@ GameObject:
   - component: {fileID: 3778959539378612673}
   - component: {fileID: 5712448469554894200}
   m_Layer: 0
-  m_Name: Pixel Explosion Particles
+  m_Name: Explosion Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
