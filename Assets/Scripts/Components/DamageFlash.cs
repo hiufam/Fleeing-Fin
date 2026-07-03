@@ -66,7 +66,8 @@ public class DamageFlash : MonoBehaviour
 
     for (int i = 0; i < spriteRenderers.Length; i++)
     {
-      materials[i] = spriteRenderers[i].material;
+      Material material = spriteRenderers[i].material;
+      materials[i] = material;
     }
   }
 
@@ -115,17 +116,27 @@ public class DamageFlash : MonoBehaviour
 
   private void SetFlashColor()
   {
+    if (materials == null) return;
+
     for (int i = 0; i < materials.Length; i++)
     {
-      materials[i].SetColor("_FlashColor", flashColor);
+      Material material = materials[i];
+      
+      if (material != null)
+        materials[i].SetColor("_FlashColor", flashColor);
     }
   }
 
   private void SetFlashAmount(float amount)
   {
+    if (materials == null) return;
+    
     for (int i = 0; i < materials.Length; i++)
     {
-      materials[i].SetFloat("_FlashAmount", amount);
+      Material material = materials[i];
+      
+      if (material != null)
+        materials[i].SetFloat("_FlashAmount", amount);
     }
   }
 }

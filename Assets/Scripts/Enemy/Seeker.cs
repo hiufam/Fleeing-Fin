@@ -24,7 +24,8 @@ public class Seeker : ChunkObject
   public CircleOutline detectionOutline;
   public Player player;
   public DamageFlash damageFlash;
-  
+  public TimerFlash timerFlash;
+
   // State Machine
   public StateContext stateContext;
   public SeekerIdleState idleState;
@@ -36,6 +37,7 @@ public class Seeker : ChunkObject
   [Header("Debugging")]
   public TextMeshPro healthText;
   public TextMeshPro idText;
+  public TextMeshPro attackTimeText;
 
   private Vector2 direction;
   private HealthComponent healthComponent;
@@ -48,14 +50,7 @@ public class Seeker : ChunkObject
 
   void OnEnable()
   {
-    // Reset some values when get from pools
-    despawnTimer = 0f;
-    isDisabled = false;
-
-    rb.bodyType = RigidbodyType2D.Static;
-    healthComponent.SetHealth(healthComponent.maxHealth);
-    
-    detectionOutline.gameObject.SetActive(true);
+    Init();
   }
 
   // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -75,6 +70,7 @@ public class Seeker : ChunkObject
 
     // Components
     damageFlash = GetComponent<DamageFlash>();
+    timerFlash = GetComponent<TimerFlash>();
     healthComponent = GetComponent<HealthComponent>();
     rb = GetComponent<Rigidbody2D>();
 
@@ -87,6 +83,7 @@ public class Seeker : ChunkObject
       SpawnDebisParticles();
 
       damageFlash.ResetFlash();
+      timerFlash.ResetFlash();
     };
 
     healthComponent.OnLoseHealth = (source) =>
@@ -138,6 +135,9 @@ public class Seeker : ChunkObject
   {
     attackCountDownTimer = 0f;
     hasAttacked = false;
+
+    // Debugging
+    attackTimeText.text = attackCountDown.ToString();
   }
 
   public void Attack(GameObject target)
@@ -146,6 +146,24 @@ public class Seeker : ChunkObject
     transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
 
     AttackCountDownUpdate();
+  }
+
+  private void Init()
+  {
+    despawnTimer = 0f;
+    isDisabled = false;
+
+    rb.bodyType = RigidbodyType2D.Static;
+    healthComponent.ResetHealth();
+    damageFlash.ResetFlash();
+    timerFlash.ResetFlash();
+
+    detectionOutline.gameObject.SetActive(true);
+    
+    ResetAttack();
+
+    // Debugging
+    attackTimeText.text = attackCountDown.ToString();
   }
 
   private void UpdateDespawnTimer()
@@ -204,7 +222,8 @@ public class Seeker : ChunkObject
     attackCountDownTimer += Time.deltaTime;
     if (attackCountDownTimer > attackCountDown)
     {
-      damageFlash.StopDamageFlash();
+
+      timerFlash.StopTimerFlash();
 
       hasAttacked = true;
       seekerElectricWave.ActivateAttack(onAttackEnd: () =>
@@ -212,6 +231,9 @@ public class Seeker : ChunkObject
         DisableAfterAttack();
       });
     }
+
+    // Debugging
+    attackTimeText.text = (attackCountDown - attackCountDownTimer).ToString();
   }
 
   void RagdollSimulate()

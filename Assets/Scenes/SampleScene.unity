@@ -1861,7 +1861,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 1
   m_AngularDamping: 1
-  m_GravityScale: 0
+  m_GravityScale: 1
   m_Material: {fileID: 6200000, guid: 6251d788d9271944f87015d51969d8e3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -1953,6 +1953,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 3
   isInvulnerable: 0
+  isDead: 0
 --- !u!114 &1463458033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2704,6 +2705,10 @@ PrefabInstance:
       propertyPath: holder
       value: 
       objectReference: {fileID: 2110144678}
+    - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
+      propertyPath: reloadTime
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
       propertyPath: reloadCooldown
       value: 
