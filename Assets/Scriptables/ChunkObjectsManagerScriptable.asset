@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChunkObjectsManagerScriptable
   items:
   - objectType: 1
-    spawnWeight: 0
+    spawnWeight: 50
     prefab: {fileID: 4818632159588974413, guid: 62f57a44a438b8542a4ab3924528ac33, type: 3}
   - objectType: 2
-    spawnWeight: 0
+    spawnWeight: 10
     prefab: {fileID: 694135415394022693, guid: 63db9e1fa8842294a90c99b8cd3d9621, type: 3}
   - objectType: 2
-    spawnWeight: 0
-    prefab: {fileID: 1696334367217054569, guid: 47d9c12b40e29264b9e7a9e2bdf55af8, type: 3}
+    spawnWeight: 10
+    prefab: {fileID: 694135415394022693, guid: 05704b92146bc6b49b986bdfeaa98656, type: 3}
   - objectType: 0
     spawnWeight: 10
     prefab: {fileID: 880776740800990846, guid: 3766a5ff1f9608b449f8c1bca4f161f1, type: 3}

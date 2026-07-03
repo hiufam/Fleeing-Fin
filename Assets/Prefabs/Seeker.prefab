@@ -1074,7 +1074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72c66f85253dfa64baca8c20a9a63ea3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimerFlash
-  flashColor: {r: 1, g: 0.9682009, b: 0.1716981, a: 0}
+  flashColor: {r: 1, g: 0.97889656, b: 0.4433962, a: 0}
   flashTime: 0.25
   flashSpeedCurve:
     serializedVersion: 2

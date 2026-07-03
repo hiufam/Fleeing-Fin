@@ -17,13 +17,17 @@ public struct SweeperData
 
 public class Sweeper : ChunkObject
 {
+  [SerializeField] private bool isClockwise = true;
+  
+
+  [Header("Components")]
   public GameObject plasmaBeam;
   public PlasmaBox leftPlasmaBox;
   public PlasmaBox rightPlasmaBox;
 
+  [Header("Object")]
   public AnimationCurve finalRotateCurve;
   public bool isSpin = false;
-  public bool isClockwise = true;
   public int minLength = 5;
   public int maxLength = 7;
 
@@ -78,6 +82,7 @@ public class Sweeper : ChunkObject
  
   void OnEnable()
   {
+    Debug.Log(isClockwise);
     Init(); 
   }
 
