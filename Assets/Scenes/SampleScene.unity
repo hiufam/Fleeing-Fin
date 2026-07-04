@@ -1861,7 +1861,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 1
   m_AngularDamping: 1
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 6200000, guid: 6251d788d9271944f87015d51969d8e3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -2120,8 +2120,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Terrain
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   player: {fileID: 1463458026}
-  chunkWidth: 3
-  chunkHeight: 3
+  chunkWidth: 5
+  chunkHeight: 5
   objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
 --- !u!4 &1523851170
 Transform:

@@ -82,7 +82,6 @@ public class Sweeper : ChunkObject
  
   void OnEnable()
   {
-    Debug.Log(isClockwise);
     Init(); 
   }
 

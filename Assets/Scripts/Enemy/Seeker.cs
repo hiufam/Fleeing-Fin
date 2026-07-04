@@ -44,6 +44,7 @@ public class Seeker : ChunkObject
   public TextMeshPro healthText;
   public TextMeshPro idText;
   public TextMeshPro attackTimeText;
+  public TextMeshPro despawningText;
 
   private Vector2 direction;
   private HealthComponent healthComponent;
@@ -115,6 +116,7 @@ public class Seeker : ChunkObject
       healthText.text = healthComponent.GetHealth().ToString();
       attackTimeText.text = (attackCountDown - attackCountDownTimer).ToString();
       idText.text = gameObject.GetEntityId().ToString(); 
+      despawningText.text = despawnTimer > 0 ? "Despawning: True" : "Despawning: False";
     }
   }
 
@@ -191,6 +193,8 @@ public class Seeker : ChunkObject
   // If entity move to different CACHED chunk, update its chunk and itself
   private void UpdateChunkPosition()
   {
+    if (hasAttacked || isDisabled) return;
+
     int2 indices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
     if (Chunk != null && (indices.x != Chunk.x || indices.y != Chunk.y))
     {
@@ -246,8 +250,6 @@ public class Seeker : ChunkObject
     SpawnSmokeTrailingParticles();
     SpawnElectricSparkParticles();
     RagdollSimulate();
-    //  Remove from chunk so when chunk is deloaded, obj is not destroyed
-    RemoveFromChunk();
   }
 
   void AttackCountDownUpdate()
@@ -257,10 +259,12 @@ public class Seeker : ChunkObject
     attackCountDownTimer += Time.deltaTime;
     if (attackCountDownTimer > attackCountDown)
     {
-
-      timerFlash.StopTimerFlash();
+      // Remove from chunk so when chunk is deloaded, obj is not destroyed
+      RemoveFromChunk();
 
       hasAttacked = true;
+      timerFlash.StopTimerFlash();
+
       seekerElectricWave.ActivateAttack(onAttackEnd: () =>
       {
         DisableAfterAttack();
