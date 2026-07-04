@@ -8,11 +8,13 @@ public struct ChunkItem
 {
   public int weight;
   public ChunkObject prefab;
+  public object initScriptableData;
 
-  public ChunkItem(int weight, ChunkObject prefab)
+  public ChunkItem(int weight, ChunkObject prefab, object initScriptableData = null)
   {
     this.weight = weight;
     this.prefab = prefab;
+    this.initScriptableData = initScriptableData;
   }
 }
 
@@ -97,7 +99,7 @@ public class Chunk : MonoBehaviour
     {
       objectsManager.items.ForEach((o) =>
       {
-        items.Add(new ChunkItem(o.spawnWeight, o.prefab));
+        items.Add(new ChunkItem(o.spawnWeight, o.prefab, o.variantData));
       });
     }
 
@@ -184,6 +186,8 @@ public class Chunk : MonoBehaviour
 
       o.gameObject.transform.position = spawnPosition;
       o.Chunk = this;
+      o.LoadInitScriptableData(ChunkItem.Value.initScriptableData);
+
       chunkObjects.Add(o);
     });
 

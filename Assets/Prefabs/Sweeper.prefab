@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &148445549206318155
 RectTransform:
   m_ObjectHideFlags: 0
@@ -231,6 +231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5bdbf1a9becba84c9b2b1347be59186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sweeper
+  isClockwise: 0
   plasmaBeam: {fileID: 3974906576765794820}
   leftPlasmaBox: {fileID: 2499254992024254324}
   rightPlasmaBox: {fileID: 5675850076491244441}
@@ -259,7 +260,6 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   isSpin: 1
-  isClockwise: 0
   minLength: 5
   maxLength: 7
   minSpinSpeed: 10
@@ -298,7 +298,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3462108055645701835
 RectTransform:
   m_ObjectHideFlags: 0

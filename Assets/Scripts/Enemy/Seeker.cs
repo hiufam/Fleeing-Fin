@@ -144,6 +144,10 @@ public class Seeker : ChunkObject
     speed = seekerData.speed;
   }
 
+  public override void LoadInitScriptableData(object data)
+  {
+  }
+
   public void ResetAttack()
   {
     attackCountDownTimer = 0f;

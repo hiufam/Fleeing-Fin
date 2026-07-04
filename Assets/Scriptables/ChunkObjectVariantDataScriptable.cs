@@ -1,0 +1,15 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+
+[CreateAssetMenu(fileName = "ChunkObjectVariantDataScriptable", menuName = "Scriptable Objects/ChunkObjectVariantDataScriptable")]
+public class ChunkObjectVariantDataScriptable : ScriptableObject
+{
+}
+
+[CreateAssetMenu(fileName = "SweeperVariantDataScriptable", menuName = "Scriptable Objects/SweeperVariantDataScriptable")]
+public class SweeperVariantDataScriptable : ChunkObjectVariantDataScriptable
+{
+  public bool isClockwise;
+}

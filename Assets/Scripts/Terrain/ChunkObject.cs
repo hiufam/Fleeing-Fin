@@ -20,6 +20,7 @@ public abstract class ChunkObject : MonoBehaviour
   public abstract ObjectType Type { get; } 
   public abstract object GetData();
   public abstract void LoadData(object data);
+  public abstract void LoadInitScriptableData(object data);
 
   protected TerrainView terrainView;
   protected ObjectPool<ChunkObject> chunkObjectsPool;

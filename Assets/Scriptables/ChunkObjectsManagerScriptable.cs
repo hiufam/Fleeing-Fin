@@ -7,6 +7,7 @@ public class Items {
   public ObjectType objectType;
   public int spawnWeight;
   public ChunkObject prefab;
+  public ChunkObjectVariantDataScriptable variantData;
 }
 
 [CreateAssetMenu(fileName = "ChunkObjectsManagerScriptable", menuName = "Scriptable Objects/ChunkObjectsManagerScriptable")]

@@ -18,7 +18,10 @@ public class Spike : ChunkObject
   }
   public override void LoadData(object data)
   {
-    
+  }
+
+  public override void LoadInitScriptableData(object data)
+  {
   }
 
   private void Hit(GameObject gameObject)

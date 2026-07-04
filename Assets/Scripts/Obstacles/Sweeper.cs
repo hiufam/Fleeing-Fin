@@ -9,6 +9,9 @@ public struct SweeperData
   public bool isClockwise;
   public bool leftPlasmaoBoxDisable;
   public bool rightPlasmaBoxtDisable;
+  public float leftPlasmaBoxHealth;
+  public float rightPlasmaBoxHealth;
+
   public float rotationZ;
   public float rotationW;
 
@@ -17,7 +20,7 @@ public struct SweeperData
 
 public class Sweeper : ChunkObject
 {
-  [SerializeField] private bool isClockwise = true;
+  public bool isClockwise = true;
   
 
   [Header("Components")]
@@ -54,6 +57,8 @@ public class Sweeper : ChunkObject
       rightPlasmaBoxtDisable = rightPlasmaBox.isDisabled,
       rotationZ = transform.rotation.z,
       rotationW = transform.rotation.w,
+      leftPlasmaBoxHealth = leftPlasmaBox.GetHealth(),
+      rightPlasmaBoxHealth = rightPlasmaBox.GetHealth(),
     };
   }
 
@@ -61,6 +66,9 @@ public class Sweeper : ChunkObject
   {
     SweeperData sweeperData = (SweeperData)data;
     isClockwise = sweeperData.isClockwise;
+    
+    leftPlasmaBox.SetHealth(sweeperData.leftPlasmaBoxHealth);
+    rightPlasmaBox.SetHealth(sweeperData.rightPlasmaBoxHealth);
 
     if (sweeperData.leftPlasmaoBoxDisable || sweeperData.rightPlasmaBoxtDisable)
     {
@@ -70,12 +78,23 @@ public class Sweeper : ChunkObject
     transform.rotation = new Quaternion(0, 0, sweeperData.rotationZ, sweeperData.rotationW);
   }
 
+  public override void LoadInitScriptableData(object data)
+  {
+    if (data == null) return;
+    SweeperVariantDataScriptable dataScriptable = (SweeperVariantDataScriptable)data;
+
+    isClockwise = dataScriptable.isClockwise;
+
+    // Init from given data
+    spinDirection = !isClockwise ? -1 : 1;
+  }
+
   public void Init()
   {
     isSpin = true;
+    spinDirection = !isClockwise ? -1 : 1;
 
     plasmaBeam.SetActive(true);
-
     leftPlasmaBox.gameObject.SetActive(true);
     rightPlasmaBox.gameObject.SetActive(true);
   }
@@ -114,18 +133,15 @@ public class Sweeper : ChunkObject
       if (!gameObject.activeSelf) return;
       RemoveFromPool();
     };
-
-    // Debugging
-    idText.text = gameObject.GetEntityId().ToString();
   }
 
 
   void Start()
   { 
-    if (!isClockwise)
-    {
-      spinDirection = -1;
-    }
+    // if (!isClockwise)
+    // {
+    //   spinDirection = -1;
+    // }
     spinSpeed = UnityEngine.Random.Range(minSpinSpeed, maxSpinSpeed);
 
     // Setting sprites positions
@@ -178,6 +194,7 @@ public class Sweeper : ChunkObject
   
     // Debugging
     healthText.text = string.Format("{0}/{1}", leftPlasmaBox.GetHealth(), rightPlasmaBox.GetHealth());
+    idText.text = gameObject.GetEntityId().ToString();
   }
 
     private void Disable()

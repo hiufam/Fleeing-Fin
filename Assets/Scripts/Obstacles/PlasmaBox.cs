@@ -79,6 +79,11 @@ public class PlasmaBox : MonoBehaviour
     return healthComponent.GetHealth();
   }
 
+  public void SetHealth(float value)
+  {
+    healthComponent.SetHealth(value);
+  }
+
   public void Init()
   {
     isDisabled = false;
@@ -88,6 +93,7 @@ public class PlasmaBox : MonoBehaviour
     rb.bodyType = RigidbodyType2D.Static;
     spriteRenderer.color = Color.white;
     healthComponent.ResetHealth();
+    damageFlash.ResetFlash();
 
     if (smokeTrailingParticlesInstance)
       Destroy(smokeTrailingParticlesInstance.gameObject);

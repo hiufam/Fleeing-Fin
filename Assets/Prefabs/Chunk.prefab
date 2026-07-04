@@ -78,7 +78,7 @@ MonoBehaviour:
   chunkObjects: []
   chunkWidth: 12
   chunkHeight: 12
-  minimumDistanceBetweenObjects: 10
+  minimumDistanceBetweenObjects: 4.5
   randomSampling: 20
   chunksPerSaveZone: 21
 --- !u!1 &4522600078863707930
