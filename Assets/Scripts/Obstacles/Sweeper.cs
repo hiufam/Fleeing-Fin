@@ -101,7 +101,7 @@ public class Sweeper : ChunkObject
  
   void OnEnable()
   {
-    Init(); 
+    Init();
   }
 
   void Awake()
@@ -137,11 +137,7 @@ public class Sweeper : ChunkObject
 
 
   void Start()
-  { 
-    // if (!isClockwise)
-    // {
-    //   spinDirection = -1;
-    // }
+  {
     spinSpeed = UnityEngine.Random.Range(minSpinSpeed, maxSpinSpeed);
 
     // Setting sprites positions
