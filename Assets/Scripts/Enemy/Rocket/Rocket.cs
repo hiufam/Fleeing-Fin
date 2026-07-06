@@ -2,11 +2,87 @@ using UnityEngine;
 
 public class Rocket : MonoBehaviour
 {
+  [Header("Particles")]
+  [SerializeField] private ParticleSystem explosionParticles;
+  [SerializeField] private ParticleSystem debrisParticles;
+  [SerializeField] private ParticleSystem trailsParticles;
+
+
+  [Header("Object")]
+  [SerializeField] private SpriteRenderer dischargeSprite;
+  [SerializeField] private Animator animator;
+
   public float speed = 2f;
+  public float lifeDuration = 2f;
   public Vector2 direction = Vector2.right;
+  public bool IsActivate = false;
+
+  private ParticleSystem debrisParticlesInstance;
+  private ParticleSystem explosionParticlesInstance;
+
+  private float lifeTimer = 0f;
+
+  void OnEnable()
+  {
+    Init();    
+  }
+
+  void Update()
+  {
+    if (!IsActivate) return;
+
+    lifeTimer += Time.deltaTime;
+    if (lifeTimer > lifeDuration)
+    {
+      Destruct();
+    }
+  }
 
   void FixedUpdate()
   {
+    if (!IsActivate) return;
+
     transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
+  }
+
+  void OnTriggerEnter2D(Collider2D collision)
+  {
+    Destruct();
+  }
+  public void Activate()
+  {
+    IsActivate = true;
+
+    animator.enabled = true;
+    dischargeSprite.gameObject.SetActive(true);
+    trailsParticles.Play();
+  }
+
+  private void Init()
+  {
+    IsActivate = false;
+
+    animator.enabled = false;
+    dischargeSprite.gameObject.SetActive(false);
+    trailsParticles.Stop();
+  }
+
+  private void Destruct()
+  {
+    IsActivate = false;
+
+    Destroy(gameObject);
+    SpawnExplosionParticles();
+    SpawnDebisParticles();
+  }
+
+  private void SpawnExplosionParticles()
+  {
+    explosionParticlesInstance = Instantiate(explosionParticles, transform.position, Quaternion.identity);
+  }
+
+  private void SpawnDebisParticles()
+  {
+    debrisParticlesInstance = Instantiate(debrisParticles, transform.position, Quaternion.identity);
   }
 } 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
@@ -42,6 +43,17 @@ public class Player : MonoBehaviour
   private HealthComponent healthComponent;
   private DamageFlash damageFlash;
   private float damageInvulnerabilityTimer = 0f;
+
+  static private Player[] players = new Player[1];
+  static public Player[] GetPlayers()
+  {
+    return players;
+  }
+
+  void Awake()
+  {
+    players[0] = this;
+  }
 
   void Start()
   {
@@ -88,6 +100,12 @@ public class Player : MonoBehaviour
     }
 
     UpdateSpriteAndRotation();
+  }
+
+  public Vector2 GetFuturePosition()
+  {
+    Vector2 pos = rb.linearVelocity + (Vector2)transform.position;
+    return pos;
   }
 
   private void EquipWeapon(Weapon weapon)
