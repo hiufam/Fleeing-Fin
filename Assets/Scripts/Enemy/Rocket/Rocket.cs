@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Rocket : MonoBehaviour
@@ -14,8 +15,9 @@ public class Rocket : MonoBehaviour
 
   public float speed = 2f;
   public float lifeDuration = 2f;
-  public Vector2 direction = Vector2.right;
   public bool IsActivate = false;
+  public Vector2 direction = Vector2.right;
+  public Action onDestruct;
 
   private ParticleSystem debrisParticlesInstance;
   private ParticleSystem explosionParticlesInstance;
@@ -62,7 +64,10 @@ public class Rocket : MonoBehaviour
   {
     IsActivate = false;
 
+    lifeTimer = 0f; 
+
     animator.enabled = false;
+    transform.rotation = Quaternion.identity;
     dischargeSprite.gameObject.SetActive(false);
     trailsParticles.Stop();
   }
@@ -71,7 +76,7 @@ public class Rocket : MonoBehaviour
   {
     IsActivate = false;
 
-    Destroy(gameObject);
+    onDestruct?.Invoke();
     SpawnExplosionParticles();
     SpawnDebisParticles();
   }

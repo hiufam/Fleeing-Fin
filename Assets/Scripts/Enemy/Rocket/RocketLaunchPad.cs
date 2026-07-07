@@ -22,6 +22,7 @@ public class RocketLaunchPad : MonoBehaviour
   private Vector2 origin;
   private Transform playerTransform;
   private Player player;
+  private RocketPool rocketPool;
   private bool isActivated = false;
   private bool destinationReached = false;
   private bool attacked = false;
@@ -34,11 +35,13 @@ public class RocketLaunchPad : MonoBehaviour
   {
     player =  Player.GetPlayers()[0];
     playerTransform = player.transform;
+
+    rocketPool = EnemeyObjectPool.Instance.rocketPool;
   }
 
   void OnEnable()
   {
-    Activate(); 
+    Init(); 
   }
 
   void OnDisable()
@@ -87,7 +90,7 @@ public class RocketLaunchPad : MonoBehaviour
     holder.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle));
   }
 
-  private void Activate()
+  private void Init()
   {
     isActivated = true;
     destinationReached = false;
@@ -110,9 +113,15 @@ public class RocketLaunchPad : MonoBehaviour
   private void InitRocket()
   {
     if (rocket) return;
-    rocket = Instantiate(rocketPrefab, rocketInitPosition, Quaternion.identity);
+    Rocket poolRocket = rocketPool.pool.Get();
+
+    rocket = poolRocket;
     rocket.transform.SetParent(holder.transform);
     rocket.transform.localPosition = rocketInitPosition; 
+    rocket.onDestruct = () =>
+    {
+      rocketPool.pool.Release(poolRocket);
+    };
   }
 
   private void UpdateHolderRotation()

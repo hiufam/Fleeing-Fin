@@ -7,7 +7,6 @@ public class RocketLaunchPadSpawner : MonoBehaviour
   public float spawnOffsetY = 100f; 
   public float spawnInternal = 1f;
   public RectTransform destinationArea;
-  public RocketLaunchPad launchPadPrefab;
   public RocketLaunchPadPool rocketLaunchPadPool;
 
   private float verticalRange;
@@ -17,7 +16,7 @@ public class RocketLaunchPadSpawner : MonoBehaviour
 
   void Start()
   {
-    rocketLaunchPadPool = new(launchPadPrefab);
+    rocketLaunchPadPool = EnemeyObjectPool.Instance.rocketLaunchPadPool;
 
     verticalRange =  destinationArea.rect.height / 2;
     horizontalRange = destinationArea.rect.width / 2;

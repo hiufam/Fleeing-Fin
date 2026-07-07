@@ -608,7 +608,7 @@ GameObject:
   m_Component:
   - component: {fileID: 507000070}
   m_Layer: 0
-  m_Name: Spawn Destination
+  m_Name: Launch Pad Destination
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1067,9 +1067,8 @@ MonoBehaviour:
   player: {fileID: 1463458026}
   spawnOffsetX: 20
   spawnOffsetY: 10
-  destinationArea: {fileID: 507000070}
-  launchPadPrefab: {fileID: 5456342373918983454, guid: b190cc2bcdac2774e82cc45bb102490d, type: 3}
   spawnInternal: 1
+  destinationArea: {fileID: 507000070}
 --- !u!224 &649070966
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1588,6 +1587,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1022518155}
   m_CullTransparentMesh: 1
+--- !u!1 &1055731194
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1055731196}
+  - component: {fileID: 1055731195}
+  m_Layer: 0
+  m_Name: Enemy Objects Pools
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1055731195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055731194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c3efe0cefb9a9d4db22c902a61cdab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemeyObjectPool
+  launchPadPrefab: {fileID: 5456342373918983454, guid: b190cc2bcdac2774e82cc45bb102490d, type: 3}
+  rocketPrefab: {fileID: 7135048436907137079, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
+--- !u!4 &1055731196
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055731194}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10, y: 14, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1279612231
 GameObject:
   m_ObjectHideFlags: 0
@@ -2944,3 +2989,4 @@ SceneRoots:
   - {fileID: 1594813282519755438}
   - {fileID: 3211355086471699403}
   - {fileID: 649070966}
+  - {fileID: 1055731196}
