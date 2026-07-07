@@ -106,8 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b481599f557f5240acbccc021dbeee7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketLauncher
-  rocket: {fileID: 90239868500637953}
   holder: {fileID: 8502271776478240374}
+  rocketPrefab: {fileID: 7135048436907137079, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
   destination: {x: 0, y: 0}
   animationCurve:
     serializedVersion: 2
@@ -142,7 +142,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  speed: 1
+  speed: 10
   speedModifier: 30
   attackTime: 1
   despawnTime: 4
@@ -174,8 +174,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8452318711648335415}
+  m_Children: []
   m_Father: {fileID: 2614752342061198798}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4531976919504189415
@@ -285,84 +284,3 @@ MonoBehaviour:
   height: 0.5
   parentTransform: {fileID: 2614752342061198798}
   castedDirection: {x: 0.70710677, y: -0.70710677}
---- !u!1001 &7080872950655656246
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8502271776478240374}
-    m_Modifications:
-    - target: {fileID: 1554679351708618322, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: stopAction
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5539284670103071490, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_Name
-      value: Rocket
-      objectReference: {fileID: 0}
-    - target: {fileID: 6490596718132536159, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
---- !u!114 &90239868500637953 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7135048436907137079, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-  m_PrefabInstance: {fileID: 7080872950655656246}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70c6ce1002b904740b5235897379eeeb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Rocket
---- !u!4 &8452318711648335415 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1659852958649489153, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
-  m_PrefabInstance: {fileID: 7080872950655656246}
-  m_PrefabAsset: {fileID: 0}

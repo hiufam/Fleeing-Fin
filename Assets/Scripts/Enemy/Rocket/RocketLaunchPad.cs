@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
 
 public class RocketLaunchPad : MonoBehaviour
 {
-  [SerializeField] private Rocket rocket;
   [SerializeField] private Transform holder;
+  [SerializeField] private Rocket rocketPrefab;
 
   public Vector2 destination;
   public AnimationCurve animationCurve;
@@ -12,12 +13,16 @@ public class RocketLaunchPad : MonoBehaviour
   public float speedModifier = 50f;
   public float attackTime = 1f;
   public float despawnTime = 4f;
+  public Action onDespawn;
 
+  private Vector2 rocketInitPosition = new Vector2(-1, -1);
+  private Rocket rocket;
   private Vector2 direction;
   private Vector2 lookDirection;
   private Vector2 origin;
   private Transform playerTransform;
   private Player player;
+  private bool isActivated = false;
   private bool destinationReached = false;
   private bool attacked = false;
   private float distanceTotal;
@@ -25,18 +30,24 @@ public class RocketLaunchPad : MonoBehaviour
   private float attackTimer = 0f;
   private float despawnTimer = 0f;
 
-  void Start()
+  void Awake()
   {
     player =  Player.GetPlayers()[0];
     playerTransform = player.transform;
+  }
 
-    currentSpeed = speed;
+  void OnEnable()
+  {
+    Activate(); 
+  }
 
-    origin = new Vector2(transform.localPosition.x, transform.localPosition.y);
-    distanceTotal = Vector2.Distance(transform.localPosition, destination);
-    direction = (destination- (Vector2)transform.localPosition).normalized;
+  void OnDisable()
+  {
+    Deactivate();
+  }
 
-    InitHolderRotation();
+  void Start()
+  {
   }
 
   void FixedUpdate()
@@ -63,11 +74,45 @@ public class RocketLaunchPad : MonoBehaviour
     }
   }
 
-  private void InitHolderRotation()
+  public void SetDestination(Vector2 des)
   {
+    destination = des;
+
+    origin = new Vector2(transform.localPosition.x, transform.localPosition.y);
+    distanceTotal = Vector2.Distance(transform.localPosition, des);
+    direction = (des - (Vector2)transform.localPosition).normalized;
+
     lookDirection = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
     var weaponAngle = Mathf.Atan2(lookDirection.y, lookDirection.x) * Mathf.Rad2Deg;
     holder.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle));
+  }
+
+  private void Activate()
+  {
+    isActivated = true;
+    destinationReached = false;
+    attacked = false;
+    distanceTotal = 0f;
+    attackTimer = 0f;
+    despawnTimer = 0f;
+
+    currentSpeed = speed;
+    
+    InitRocket();
+  }
+
+  private void Deactivate()
+  {
+    isActivated = false;
+    holder.rotation = Quaternion.identity;
+  }
+
+  private void InitRocket()
+  {
+    if (rocket) return;
+    rocket = Instantiate(rocketPrefab, rocketInitPosition, Quaternion.identity);
+    rocket.transform.SetParent(holder.transform);
+    rocket.transform.localPosition = rocketInitPosition; 
   }
 
   private void UpdateHolderRotation()
@@ -83,7 +128,7 @@ public class RocketLaunchPad : MonoBehaviour
 
   private void UpdateAttackTimer()
   {
-    if (attacked) return;
+    if (attacked || !rocket) return;
     attackTimer += Time.deltaTime;
 
     if (attackTimer > attackTime)
@@ -93,6 +138,7 @@ public class RocketLaunchPad : MonoBehaviour
       rocket.direction = lookDirection;
       rocket.transform.SetParent(null);
       rocket.Activate();
+      rocket = null;
 
       // Set variables values for returning
       direction = (origin - (Vector2)transform.localPosition).normalized;
@@ -112,7 +158,7 @@ public class RocketLaunchPad : MonoBehaviour
     despawnTimer += Time.deltaTime;
     if (despawnTimer > despawnTime)
     {
-      Destroy(gameObject);
+      onDespawn?.Invoke();
     }
   }
 }

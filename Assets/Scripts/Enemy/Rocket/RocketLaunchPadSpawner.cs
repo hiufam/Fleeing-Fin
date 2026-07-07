@@ -5,17 +5,20 @@ public class RocketLaunchPadSpawner : MonoBehaviour
   public Player player;
   public float spawnOffsetX = 100f;
   public float spawnOffsetY = 100f; 
+  public float spawnInternal = 1f;
   public RectTransform destinationArea;
   public RocketLaunchPad launchPadPrefab;
-  public float spawnInternal = 1f;
+  public RocketLaunchPadPool rocketLaunchPadPool;
 
   private float verticalRange;
   private float horizontalRange;
-
   private float spawnTimer = 0f;
+
 
   void Start()
   {
+    rocketLaunchPadPool = new(launchPadPrefab);
+
     verticalRange =  destinationArea.rect.height / 2;
     horizontalRange = destinationArea.rect.width / 2;
   }
@@ -40,10 +43,15 @@ public class RocketLaunchPadSpawner : MonoBehaviour
       
       if (des != null && spawnPos != null)
       {
+        RocketLaunchPad go = rocketLaunchPadPool.pool.Get();
 
-        RocketLaunchPad go = Instantiate(launchPadPrefab, spawnPos, Quaternion.identity);
+        go.transform.position = spawnPos;
         go.transform.SetParent(gameObject.transform);
-        go.destination = des;
+        go.SetDestination(des);
+        go.onDespawn = () =>
+        {
+          rocketLaunchPadPool.pool.Release(go);
+        };
       }
       
       spawnTimer = 0f;
