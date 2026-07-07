@@ -1,8 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.Data.Common;
 using System.Linq;
 using UnityEngine;
+
+[Serializable]
+public struct ChunkDifficulty
+{
+  [Range(1, 100)] 
+  [Tooltip("DO NOT set it to above 90.")]
+  public float objectsDensityScale;  
+}
 
 public struct ChunkItem
 {
@@ -62,6 +69,7 @@ public class Chunk : MonoBehaviour
   public List<ChunkObject> chunkObjects = new List<ChunkObject>();
   public List<ChunkItem> items = new List<ChunkItem>();
   public List<ChunkSpriteItem> spriteItems = new List<ChunkSpriteItem>();
+  public ChunkDifficulty[] chunkDifficulties;
 
   public float chunkWidth = 20f;
   public float chunkHeight = 20f;
@@ -70,6 +78,7 @@ public class Chunk : MonoBehaviour
   public int chunksPerSaveZone = 21;
 
   private TerrainView terrainView;
+  private GameManager gameManager;
 
   public void OnDestroy()
   {
@@ -88,6 +97,9 @@ public class Chunk : MonoBehaviour
   void Awake()
   {
     terrainView = TerrainView.Instance;
+    gameManager = GameManager.Instance;
+
+    SetupDifficulty();
 
     // For every n - 1 chunks there is a safe zone (Some objects might get despawned)
     if ((int)(transform.position.y / chunkHeight) % chunksPerSaveZone == 0)
@@ -165,6 +177,16 @@ public class Chunk : MonoBehaviour
         spriteRenderer.sprite = spriteItem.Value.sprite;
       }
     }
+  }
+
+private void SetupDifficulty()
+  {
+    if (!gameManager || chunkDifficulties.Length == 0) return;
+
+    int difficultyIndex = Mathf.Min(gameManager.difficulty, chunkDifficulties.Length - 1);
+    ChunkDifficulty chunkDifficulty = chunkDifficulties[difficultyIndex];
+
+    minimumDistanceBetweenObjects = Mathf.Max(20f * (1f - chunkDifficulty.objectsDensityScale / 100f), 0.1f);
   }
 
   private void SpawnNewObjects()

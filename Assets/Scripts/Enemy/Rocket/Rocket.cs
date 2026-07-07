@@ -74,6 +74,8 @@ public class Rocket : MonoBehaviour
 
   private void Destruct()
   {
+    if (!gameObject.activeSelf) return;
+
     IsActivate = false;
 
     onDestruct?.Invoke();

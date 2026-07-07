@@ -76,6 +76,12 @@ MonoBehaviour:
   pointPrefab: {fileID: 5414057466656140589, guid: 5af3ad76395d3e04aac0cf9e21f535f2, type: 3}
   spriteRenderer: {fileID: 8574554792719719528}
   chunkObjects: []
+  chunkDifficulties:
+  - objectsDensityScale: 50
+  - objectsDensityScale: 60
+  - objectsDensityScale: 70
+  - objectsDensityScale: 75
+  - objectsDensityScale: 80
   chunkWidth: 12
   chunkHeight: 12
   minimumDistanceBetweenObjects: 4.5
