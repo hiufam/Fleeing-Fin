@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.Pool;
 
 // Do this so cached chunk can be linked with buffered chunk data (Why am I doing this ?)
 public class ChunkCache
@@ -14,9 +13,8 @@ public class ChunkCache
 
 public class TerrainView : MonoBehaviour
 {
-  [Header("Chunk Data")]
+  [Header("Default Chunk Data")]
   [SerializeField] private Chunk chunkPrefab;
-  [SerializeField] private Player player;
   // Odd number only
   // [SerializeField] private int chunkSize = 5; 
   [SerializeField] private int chunkWidth = 5; 
@@ -33,6 +31,8 @@ public class TerrainView : MonoBehaviour
   [Header("Miscs")]
   public int2 playerChunkIndex;
   public ChunkObjectsManagerScriptable objectsManager;
+  public Shredder removalShredder;
+  public Shredder challengeShredder;
   public List<ChunkData> chunksBuffer = new List<ChunkData>();
   // Default to caching 3x3 chunks
   public ChunkCache[] chunksCache = new ChunkCache[9];
@@ -45,6 +45,7 @@ public class TerrainView : MonoBehaviour
   private int lastestChallengeCompleted = 0; // for safe gate
   private float challengeGenerateTimer = 0f;
   private int2 currentChallengeChunkIndicesRange = int2.zero;
+  private Player player;
 
   // Singleton
   private static TerrainView instance;
@@ -70,6 +71,8 @@ public class TerrainView : MonoBehaviour
 
   void Start()
   {
+    player = Player.GetPlayers()[0];
+
     // chunksCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
     chunksCache = new ChunkCache[chunkWidth * chunkHeight];
 
@@ -90,6 +93,8 @@ public class TerrainView : MonoBehaviour
   {
     UpdateChunks();
     UpdateChallengeGenerateTimer();
+
+    Debug.Log(chunksCache.Count());
   }
 
   public int2 GetPositionChunkIndices(Vector2 pos)
@@ -201,7 +206,7 @@ public class TerrainView : MonoBehaviour
   /// <summary>
   /// Generate surrounding chunks 
   /// </summary>
-  private void GenerateChunks(int xn, int yn, Vector2 pos)
+  private void GenerateChunks(int xn, int yn, Vector2 pos, bool ignoreRemovalShredder = false)
   {
     int2 indices = GetPositionChunkIndices(pos);
     int indexX = indices.x;
@@ -216,6 +221,13 @@ public class TerrainView : MonoBehaviour
       if (prevChunkCache == null) continue;
       Chunk prevChunk = prevChunkCache.chunk;
 
+      // WARNING: Potential bugs, need to look into this
+      if (!ignoreRemovalShredder && prevChunk.y < (removalShredder.chunkIndex.y - removalShredder.deleteThreshold))
+      {
+        Destroy(prevChunk.gameObject);
+        continue;
+      }
+
       if (prevChunk.x < indexX - xRange || prevChunk.x > indexX + xRange || prevChunk.y < indexY - yRange || prevChunk.y > indexY + yRange)
       {
         // Update buffered data before deleting chunk (Have to do it one-by-one for each attribute for some reason)
@@ -228,7 +240,6 @@ public class TerrainView : MonoBehaviour
       }
     }
 
-    // ChunkCache[] newCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
     ChunkCache[] newCache = new ChunkCache[chunkWidth * chunkHeight];
 
     for (int i = -xRange; i <= xRange; i++)
@@ -238,6 +249,11 @@ public class TerrainView : MonoBehaviour
         int newChunkIndexX = indexX + i;
         int newChunkIndexY = indexY + j;
         int chunkCacheIndex = i + xRange + (j + yRange) * xn;
+
+        // WARNING: Potential bugs, need to look into this
+        // If generated chunk is in deleted region below shredder -> skip that chunk
+        if (!ignoreRemovalShredder && newChunkIndexY < (removalShredder.chunkIndex.y - removalShredder.deleteThreshold))
+          continue;
 
         ChunkData existingChunkBufferedData = FindBufferChunk(newChunkIndexX, newChunkIndexY, chunksBuffer);
 
