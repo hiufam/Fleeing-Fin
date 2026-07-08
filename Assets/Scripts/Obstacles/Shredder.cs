@@ -5,17 +5,26 @@ using UnityEngine;
 public class Shredder : MonoBehaviour
 {
   public Player player;
+  public AnimationCurve animationCurve;
   public int2 chunkIndex;
   public float speed = 1f;
+  public float speedModifier = 50f;
   public int deleteThreshold = 3;
   public bool removeChunks = false;
 
   private TerrainView terrainView;
   private int2? previousChunkIndex;
+  private float distanceTotal;
+  private float currentSpeed = 0f;
+  private bool destinationReached = false;
+  private Vector2? destination = null;
+  private Vector2 origin;
+  private Transform playerTransform;
 
   void Start()
   {
     terrainView = TerrainView.Instance;
+    playerTransform = player.transform;
   }
 
   // Update is called once per frame
@@ -31,7 +40,46 @@ public class Shredder : MonoBehaviour
 
   void FixedUpdate()
   {
+    transform.position = new Vector2(playerTransform.position.x, transform.position.y);
+
+    if (destination != null)
+    {
+      if (destinationReached) return;
+
+      Move(origin, Vector2.up);
+
+      if (Mathf.Abs(transform.localPosition.y - destination.Value.y) < 1)
+      {
+        destinationReached = true;
+        RemoveDestination();
+      }
+
+      return;
+    }
+
     UpdateMovement();
+
+  }
+
+  public void SetDestination(Vector2 des)
+  {
+    destinationReached = false;
+    destination = des;
+    distanceTotal = Vector2.Distance(transform.localPosition, des);
+    origin = new Vector2(transform.localPosition.x, transform.localPosition.y);
+  }
+
+  public void RemoveDestination()
+  {
+    destination = null;
+  }
+
+  private void Move(Vector2 origin, Vector2 dir)
+  {
+    float distanceTraveled = Vector2.Distance(transform.localPosition, origin);
+
+    currentSpeed = speed + speedModifier * animationCurve.Evaluate(distanceTraveled / distanceTotal);
+    transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.deltaTime * dir;
   }
 
   private void UpdateChunkRemoval()
@@ -45,8 +93,6 @@ public class Shredder : MonoBehaviour
 
   private void UpdateMovement()
   {
-    transform.position = new Vector2(player.transform.position.x, transform.position.y);
-
     Vector3 movement = new Vector3(0, 1);
     transform.position += speed * Time.deltaTime * movement;
   }

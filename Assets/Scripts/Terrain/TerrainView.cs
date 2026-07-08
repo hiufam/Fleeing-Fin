@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -30,6 +31,8 @@ public class TerrainView : MonoBehaviour
 
   [Header("Miscs")]
   public int2 playerChunkIndex;
+  public int nextCheckPointIndex;
+  public int prevCheckPointIndex = 0;
   public ChunkObjectsManagerScriptable objectsManager;
   public Shredder removalShredder;
   public Shredder challengeShredder;
@@ -46,6 +49,7 @@ public class TerrainView : MonoBehaviour
   private float challengeGenerateTimer = 0f;
   private int2 currentChallengeChunkIndicesRange = int2.zero;
   private Player player;
+  private Vector2 playerPos;
 
   // Singleton
   private static TerrainView instance;
@@ -79,6 +83,9 @@ public class TerrainView : MonoBehaviour
     // Start from 1 because 0 index is reserved for safe zone
     challengeZoneYLocalMaxStartIndex = saveZonePerChunks - challengeZoneSize - 1;
 
+    // Check point is above save zone
+    nextCheckPointIndex = saveZonePerChunks + 1;
+
     // Initialize pools of chunk objects
     foreach (var item in objectsManager.items)
     {
@@ -91,10 +98,14 @@ public class TerrainView : MonoBehaviour
 
   void Update()
   {
+    playerPos = player.transform.position;
+    playerChunkIndex = GetPositionChunkIndices(playerPos);
+
     UpdateChunks();
     UpdateChallengeGenerateTimer();
+    UpdateShredderPosition();
 
-    Debug.Log(chunksCache.Count());
+    prevPlayerChunkIndex = playerChunkIndex;
   }
 
   public int2 GetPositionChunkIndices(Vector2 pos)
@@ -156,11 +167,24 @@ public class TerrainView : MonoBehaviour
     allowChallenge = true;
   }
 
+  private void UpdateShredderPosition()
+  {
+    if (playerChunkIndex.y >= nextCheckPointIndex) {
+      prevCheckPointIndex = nextCheckPointIndex;
+
+      if (removalShredder != null)
+      {
+        // WARNING: Magic number here is chunk height
+        // Set destination to save zone
+        removalShredder.SetDestination(new Vector2(0, (nextCheckPointIndex - 1) * 12));
+      }
+
+      nextCheckPointIndex += saveZonePerChunks;
+    }
+  }
+
   private void UpdateChunks()
   {
-    Vector2 playerPos = player.transform.position;
-    playerChunkIndex = GetPositionChunkIndices(playerPos);
-
     if (prevPlayerChunkIndex == null || 
         playerChunkIndex.x != prevPlayerChunkIndex.Value.x || 
         playerChunkIndex.y != prevPlayerChunkIndex.Value.y)
@@ -174,8 +198,6 @@ public class TerrainView : MonoBehaviour
     {
       CompleteChallenge();
     }
-
-    prevPlayerChunkIndex = playerChunkIndex;
   }
 
   private void UpdateChallengeGenerateTimer()
