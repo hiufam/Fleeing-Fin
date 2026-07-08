@@ -50,35 +50,36 @@ public class ChunkData
 
 public class Chunk : MonoBehaviour
 {
-  public int x;
-  public int y;
-  // Use height multipler to adjust chunk height for terrain loop
-  public float heightMultipler = 1f;
-  public bool isSafeZone = false;
-
-  public Color color;
-  public float padding = 0f;
-  
+  [Header("Misc")]
   public ChunkObjectsManagerScriptable objectsManager;
   public ChunkSpritesManagerScriptable spritesManager;
-
-  public RectTransform rectTransform;
-  public GameObject pointPrefab;
-
   public SpriteRenderer spriteRenderer;
   public List<ChunkObject> chunkObjects = new List<ChunkObject>();
   public List<ChunkItem> items = new List<ChunkItem>();
   public List<ChunkSpriteItem> spriteItems = new List<ChunkSpriteItem>();
   public ChunkDifficulty[] chunkDifficulties;
 
+  [Header("Object")]
+  public int x;
+  public int y;
+  public bool isSafeZone = false;
+  public float padding = 0f;
   public float chunkWidth = 20f;
   public float chunkHeight = 20f;
   public float minimumDistanceBetweenObjects = 5f;
   public int randomSampling = 20;
-  public int chunksPerSaveZone = 21;
+  public RectTransform rectTransform;
+
+  [Header("Shader")]
+  [SerializeField] private Renderer wallRenderer;
+  [SerializeField] Color[] wallColors;
+
+  [Header("Debugging")]
+  public Color color;
 
   private TerrainView terrainView;
   private GameManager gameManager;
+  private int saveZonePerChunks = 21; // Default value of 21
 
   public void OnDestroy()
   {
@@ -99,10 +100,15 @@ public class Chunk : MonoBehaviour
     terrainView = TerrainView.Instance;
     gameManager = GameManager.Instance;
 
-    SetupDifficulty();
+    saveZonePerChunks = terrainView.saveZonePerChunks;
 
+    int chunkIndex = (int)(transform.position.y / chunkHeight);
+    
+    SetupDifficulty();
+    DecorateWall(chunkIndex);
+    
     // For every n - 1 chunks there is a safe zone (Some objects might get despawned)
-    if ((int)(transform.position.y / chunkHeight) % chunksPerSaveZone == 0)
+    if (chunkIndex % saveZonePerChunks == 0)
     {
       isSafeZone = true;
     }
@@ -139,7 +145,6 @@ public class Chunk : MonoBehaviour
       x = x,
       y = y,
       color = color,
-      heightMultipler = heightMultipler,
       isSafeZone = isSafeZone,
       sprite = spriteRenderer.sprite,
     };
@@ -179,7 +184,15 @@ public class Chunk : MonoBehaviour
     }
   }
 
-private void SetupDifficulty()
+  private void DecorateWall(int chunkIndex)
+  {
+    int chunkColorIndex = Mathf.Abs(chunkIndex / 21) % 5;
+
+    wallRenderer.material.SetVector("_TargetColor", wallColors[chunkColorIndex]);
+    wallRenderer.material.SetVector("_TargetColor2", wallColors[chunkColorIndex]);
+  }
+
+  private void SetupDifficulty()
   {
     if (!gameManager || chunkDifficulties.Length == 0) return;
 

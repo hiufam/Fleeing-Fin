@@ -20,13 +20,13 @@ public class TerrainView : MonoBehaviour
   [SerializeField] private int chunkWidth = 5; 
   [SerializeField] private int chunkHeight = 3; 
   
+  public int saveZonePerChunks = 21;
   public ChunkObjectsManagerScriptable objectsManager;
-  private Dictionary<string, Chunk> chunks = new Dictionary<string, Chunk>();
   public List<ChunkData> chunksBuffer = new List<ChunkData>();
   // Default to caching 3x3 chunks
   public ChunkCache[] chunksCache = new ChunkCache[9];
   public Dictionary<ObjectType, ChunkObjectsPool> chunkObjectsPools = new();
-
+  private Dictionary<string, Chunk> chunks = new Dictionary<string, Chunk>();
   private int2? prevPlayerChunkIndex = null;
   // Singleton
   private static TerrainView instance;

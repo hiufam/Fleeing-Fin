@@ -87,6 +87,13 @@ MonoBehaviour:
   minimumDistanceBetweenObjects: 4.5
   randomSampling: 20
   chunksPerSaveZone: 21
+  wallRenderer: {fileID: 8574554792719719528}
+  wallColors:
+  - {r: 0.37254903, g: 0.80392164, b: 0.8941177, a: 0}
+  - {r: 1, g: 0.3075471, b: 0.3075471, a: 0}
+  - {r: 0.48006216, g: 1, b: 0.30588233, a: 0}
+  - {r: 0.983571, g: 1, b: 0.30588233, a: 0}
+  - {r: 0.65504223, g: 0.30588233, b: 1, a: 0}
 --- !u!1 &4522600078863707930
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,7 +104,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4101085729031720613}
   - component: {fileID: 6501839525270025019}
-  - component: {fileID: 7859704801907594750}
   - component: {fileID: 8574554792719719528}
   m_Layer: 0
   m_Name: Image
@@ -139,14 +145,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
---- !u!222 &7859704801907594750
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4522600078863707930}
-  m_CullTransparentMesh: 1
 --- !u!212 &8574554792719719528
 SpriteRenderer:
   serializedVersion: 2
