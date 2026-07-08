@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -13,6 +14,7 @@ public class ChunkCache
 
 public class TerrainView : MonoBehaviour
 {
+  [Header("Chunk Data")]
   [SerializeField] private Chunk chunkPrefab;
   [SerializeField] private Player player;
   // Odd number only
@@ -20,14 +22,30 @@ public class TerrainView : MonoBehaviour
   [SerializeField] private int chunkWidth = 5; 
   [SerializeField] private int chunkHeight = 3; 
   
-  public int saveZonePerChunks = 21;
+  public int saveZonePerChunks = 20;
+
+  [Header("Challenge Chunk")]
+  public int challengeZoneSize = 10;
+  public float challengeInterval = 1f;
+  public bool allowChallenge = false;
+  public bool challengeCompleted = true;
+
+  [Header("Miscs")]
+  public int2 playerChunkIndex;
   public ChunkObjectsManagerScriptable objectsManager;
   public List<ChunkData> chunksBuffer = new List<ChunkData>();
   // Default to caching 3x3 chunks
   public ChunkCache[] chunksCache = new ChunkCache[9];
   public Dictionary<ObjectType, ChunkObjectsPool> chunkObjectsPools = new();
+  
   private Dictionary<string, Chunk> chunks = new Dictionary<string, Chunk>();
   private int2? prevPlayerChunkIndex = null;
+  private int challengeZoneYLocalMaxStartIndex;
+  private int challengeZoneYStartIndex;
+  private int lastestChallengeCompleted = 0; // for safe gate
+  private float challengeGenerateTimer = 0f;
+  private int2 currentChallengeChunkIndicesRange = int2.zero;
+
   // Singleton
   private static TerrainView instance;
   
@@ -55,6 +73,9 @@ public class TerrainView : MonoBehaviour
     // chunksCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
     chunksCache = new ChunkCache[chunkWidth * chunkHeight];
 
+    // Start from 1 because 0 index is reserved for safe zone
+    challengeZoneYLocalMaxStartIndex = saveZonePerChunks - challengeZoneSize - 1;
+
     // Initialize pools of chunk objects
     foreach (var item in objectsManager.items)
     {
@@ -67,16 +88,8 @@ public class TerrainView : MonoBehaviour
 
   void Update()
   {
-    Vector2 playerPos = player.transform.position;
-    int2 indices = GetPositionChunkIndices(playerPos);
-
-    if (prevPlayerChunkIndex == null || indices.x != prevPlayerChunkIndex.Value.x || indices.y != prevPlayerChunkIndex.Value.y)
-    {
-      // chunksBuffer.RemoveAll((data) => indices.y - data.y > 2);
-      // Note: Odd number only
-      GenerateChunks(chunkWidth, chunkHeight, playerPos);
-    }
-    prevPlayerChunkIndex = indices;
+    UpdateChunks();
+    UpdateChallengeGenerateTimer();
   }
 
   public int2 GetPositionChunkIndices(Vector2 pos)
@@ -131,6 +144,59 @@ public class TerrainView : MonoBehaviour
     return null;
   }
 
+  public void CompleteChallenge()
+  {
+    lastestChallengeCompleted = currentChallengeChunkIndicesRange[1];
+    challengeCompleted = true;
+    allowChallenge = true;
+  }
+
+  private void UpdateChunks()
+  {
+    Vector2 playerPos = player.transform.position;
+    playerChunkIndex = GetPositionChunkIndices(playerPos);
+
+    if (prevPlayerChunkIndex == null || 
+        playerChunkIndex.x != prevPlayerChunkIndex.Value.x || 
+        playerChunkIndex.y != prevPlayerChunkIndex.Value.y)
+    {
+      // Note: Odd number only
+      GenerateChunks(chunkWidth, chunkHeight, playerPos);
+      // chunksBuffer.RemoveAll((data) => indices.y - data.y > 2);
+    }
+
+    if (playerChunkIndex.y > currentChallengeChunkIndicesRange[1])
+    {
+      CompleteChallenge();
+    }
+
+    prevPlayerChunkIndex = playerChunkIndex;
+  }
+
+  private void UpdateChallengeGenerateTimer()
+  {
+    if (!allowChallenge || !challengeCompleted) return;
+    if (playerChunkIndex.y < lastestChallengeCompleted) return;
+
+    challengeGenerateTimer += Time.deltaTime;
+    if (challengeGenerateTimer > challengeInterval)
+    {
+      allowChallenge = false;
+      challengeCompleted = false;
+      challengeGenerateTimer = 0f;
+
+      // Start with 1 because 0 is reserved for safe zone
+      challengeZoneYStartIndex = UnityEngine.Random.Range(1, challengeZoneYLocalMaxStartIndex + 1);
+      
+      int nextChallengeChunkIndex = (playerChunkIndex.y / saveZonePerChunks + 1) * saveZonePerChunks;
+      int nextChallengeStartIndex = nextChallengeChunkIndex + challengeZoneYStartIndex;
+
+      currentChallengeChunkIndicesRange[0] = nextChallengeStartIndex;
+      currentChallengeChunkIndicesRange[1] = nextChallengeStartIndex + challengeZoneSize;
+    
+      // Debug.Log(string.Format("Challenge start at: {0} and {1}", currentChallengeChunkIndicesRange[0], currentChallengeChunkIndicesRange[1]));
+    }
+  }
 
   /// <summary>
   /// Generate surrounding chunks 
@@ -175,16 +241,14 @@ public class TerrainView : MonoBehaviour
 
         ChunkData existingChunkBufferedData = FindBufferChunk(newChunkIndexX, newChunkIndexY, chunksBuffer);
 
+        // New Chunks
         if (existingChunkBufferedData == null)
         {
           Vector2 chunkPos = new Vector2(newChunkIndexX * chunkPrefab.rectTransform.rect.width, newChunkIndexY * chunkPrefab.rectTransform.rect.height);
-          Chunk chunk = Instantiate(chunkPrefab, chunkPos, Quaternion.identity);
-
-          chunk.x = newChunkIndexX;
-          chunk.y = newChunkIndexY;
-          chunk.CreateObjects();
+          Chunk chunk = CreateChunk(newChunkIndexX, newChunkIndexY, chunkPos);
 
           ChunkData chunkData = chunk.GetData();
+
           chunksBuffer.Add(chunkData);
 
           newCache[chunkCacheIndex] = new()
@@ -204,11 +268,7 @@ public class TerrainView : MonoBehaviour
           else // Create a new one with buffered data
           {
             Vector2 chunkPos = new Vector2(newChunkIndexX * chunkPrefab.rectTransform.rect.width, newChunkIndexY * chunkPrefab.rectTransform.rect.height);
-            Chunk chunk = Instantiate(chunkPrefab, chunkPos, Quaternion.identity);
-
-            chunk.x = newChunkIndexX;
-            chunk.y = newChunkIndexY;
-            chunk.CreateObjects(existingChunkBufferedData);
+            Chunk chunk = CreateChunk(newChunkIndexX, newChunkIndexY, chunkPos, existingChunkBufferedData);
 
             newCache[chunkCacheIndex] = new()
             {
@@ -222,5 +282,29 @@ public class TerrainView : MonoBehaviour
 
     // Update with new cache
     chunksCache = newCache;
+  }
+
+  private Chunk CreateChunk(int indexX, int indexY, Vector2 chunkPos, ChunkData chunkData = null)
+  {
+    Chunk chunk = Instantiate(chunkPrefab, chunkPos, Quaternion.identity);
+
+    if (chunkData == null)
+    {
+      // For every n - 1 chunks there is a safe zone 
+      // NOTE: Some objects might get despawned if they go to safe zone
+      if (indexY % saveZonePerChunks == 0) 
+        chunk.isSafeZone = true;
+
+      if (!allowChallenge &&
+          indexY >= currentChallengeChunkIndicesRange[0] && 
+          indexY <= currentChallengeChunkIndicesRange[1]
+      ) chunk.isChallenge = true;    
+    }
+    
+    chunk.x = indexX;
+    chunk.y = indexY;
+    chunk.CreateObjects(chunkData);
+  
+    return chunk;
   }
 }

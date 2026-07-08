@@ -2235,7 +2235,7 @@ GameObject:
   - component: {fileID: 1523851170}
   - component: {fileID: 1523851169}
   m_Layer: 0
-  m_Name: Terrain
+  m_Name: Terrain View
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2257,6 +2257,14 @@ MonoBehaviour:
   player: {fileID: 1463458026}
   chunkWidth: 5
   chunkHeight: 5
+  saveZonePerChunks: 20
+  challengeZoneSize: 10
+  challengeInterval: 1
+  allowChallenge: 0
+  challengeCompleted: 1
+  playerChunkIndex:
+    x: 0
+    y: 0
   objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
 --- !u!4 &1523851170
 Transform:
@@ -3022,17 +3030,17 @@ SceneRoots:
   - {fileID: 2078997411}
   - {fileID: 477845283}
   - {fileID: 1279612233}
+  - {fileID: 765760322}
+  - {fileID: 619394802}
   - {fileID: 374271067}
+  - {fileID: 1523851170}
   - {fileID: 1718973858}
   - {fileID: 1409241824}
-  - {fileID: 1523851170}
   - {fileID: 1463458027}
   - {fileID: 519420032}
   - {fileID: 1954517578}
-  - {fileID: 765760322}
-  - {fileID: 619394802}
-  - {fileID: 877995719}
   - {fileID: 1594813282519755438}
   - {fileID: 3211355086471699403}
   - {fileID: 649070966}
   - {fileID: 1055731196}
+  - {fileID: 877995719}

@@ -43,6 +43,7 @@ public class ChunkData
   public int y;
   public float heightMultipler;
   public bool isSafeZone;
+  public bool isChallenge;
   public Color color;
   public ChunkObjectData[] chunkObjects;
   public Sprite sprite;
@@ -63,6 +64,7 @@ public class Chunk : MonoBehaviour
   public int x;
   public int y;
   public bool isSafeZone = false;
+  public bool isChallenge = false;
   public float padding = 0f;
   public float chunkWidth = 20f;
   public float chunkHeight = 20f;
@@ -80,6 +82,7 @@ public class Chunk : MonoBehaviour
   private TerrainView terrainView;
   private GameManager gameManager;
   private int saveZonePerChunks = 21; // Default value of 21
+  private int chunkIndex;
 
   public void OnDestroy()
   {
@@ -101,33 +104,11 @@ public class Chunk : MonoBehaviour
     gameManager = GameManager.Instance;
 
     saveZonePerChunks = terrainView.saveZonePerChunks;
+    chunkIndex = (int)(transform.position.y / chunkHeight);
 
-    int chunkIndex = (int)(transform.position.y / chunkHeight);
-    
     SetupDifficulty();
-    DecorateWall(chunkIndex);
-    
-    // For every n - 1 chunks there is a safe zone (Some objects might get despawned)
-    if (chunkIndex % saveZonePerChunks == 0)
-    {
-      isSafeZone = true;
-    }
-
-    if (objectsManager)
-    {
-      objectsManager.items.ForEach((o) =>
-      {
-        items.Add(new ChunkItem(o.spawnWeight, o.prefab, o.variantData));
-      });
-    }
-
-    if (spritesManager)
-    {
-      spritesManager.chunkSprites.ForEach((o) =>
-      {
-        spriteItems.Add(new ChunkSpriteItem(o.spawnWeight, o.sprite));
-      });
-    }
+    InitWall();
+    InitObjects();
   }
 
   public ChunkData GetData()
@@ -146,16 +127,14 @@ public class Chunk : MonoBehaviour
       y = y,
       color = color,
       isSafeZone = isSafeZone,
+      isChallenge = isChallenge,
       sprite = spriteRenderer.sprite,
     };
   }
 
   public void CreateObjects(ChunkData data = null)
   {
-    if (isSafeZone)
-    {
-      return;
-    }
+    if (isSafeZone || isChallenge) return;
 
     chunkWidth += padding;
     chunkHeight += padding;
@@ -184,12 +163,31 @@ public class Chunk : MonoBehaviour
     }
   }
 
-  private void DecorateWall(int chunkIndex)
+  private void InitObjects()
   {
-    int chunkColorIndex = Mathf.Abs(chunkIndex / 21) % 5;
+    if (objectsManager)
+    {
+      objectsManager.items.ForEach((o) =>
+      {
+        items.Add(new ChunkItem(o.spawnWeight, o.prefab, o.variantData));
+      });
+    }
+  }
+
+  private void InitWall()
+  {
+    int chunkColorIndex = Mathf.Abs(chunkIndex / saveZonePerChunks) % 5;
 
     wallRenderer.material.SetVector("_TargetColor", wallColors[chunkColorIndex]);
     wallRenderer.material.SetVector("_TargetColor2", wallColors[chunkColorIndex]);
+
+    if (spritesManager)
+    {
+      spritesManager.chunkSprites.ForEach((o) =>
+      {
+        spriteItems.Add(new ChunkSpriteItem(o.spawnWeight, o.sprite));
+      });
+    }
   }
 
   private void SetupDifficulty()
