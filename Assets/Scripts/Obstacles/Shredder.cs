@@ -66,6 +66,12 @@ public class Shredder : MonoBehaviour
     Hit(gameObject);
   }
 
+  void OnCollisionStay2D(Collision2D collision)
+  {
+    GameObject gameObject = collision.gameObject;
+    Hit(gameObject);
+  }
+
   public void SetDestination(Vector2 des)
   {
     destinationReached = false;

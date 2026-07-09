@@ -28,7 +28,7 @@ public class EnemeyObjectPool : MonoBehaviour
     }
   }
 
-  void Start()
+  void Awake()
   {
     rocketLaunchPadPool = new(launchPadPrefab);
     rocketPool = new(rocketPrefab);
