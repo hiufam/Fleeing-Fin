@@ -172,7 +172,8 @@ public class TerrainView : MonoBehaviour
     if (playerChunkIndex.y >= nextCheckPointIndex) {
       prevCheckPointIndex = nextCheckPointIndex;
 
-      if (removalShredder != null)
+      // Assure removal is below save zone 
+      if (removalShredder != null && removalShredder.chunkIndex.y < nextCheckPointIndex - 1)
       {
         // WARNING: Magic number here is chunk height
         // Set destination to save zone

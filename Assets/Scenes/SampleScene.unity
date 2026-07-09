@@ -733,10 +733,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: -0.33333334
     y: 0
     width: 1
-    height: 1
+    height: 0.44444445
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -2285,8 +2285,8 @@ MonoBehaviour:
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   chunkWidth: 5
   chunkHeight: 5
-  saveZonePerChunks: 20
-  challengeZoneSize: 10
+  saveZonePerChunks: 15
+  challengeZoneSize: 6
   challengeInterval: 10
   allowChallenge: 1
   challengeCompleted: 1
