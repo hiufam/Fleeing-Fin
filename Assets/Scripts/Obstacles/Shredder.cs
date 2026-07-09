@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -8,6 +7,7 @@ public class Shredder : MonoBehaviour
   public AnimationCurve animationCurve;
   public int2 chunkIndex;
   public float speed = 1f;
+  public float damage = 1f;
   public float speedModifier = 50f;
   public int deleteThreshold = 3;
   public bool removeChunks = false;
@@ -58,7 +58,12 @@ public class Shredder : MonoBehaviour
     }
 
     UpdateMovement();
+  }
 
+  void OnCollisionEnter2D(Collision2D collision)
+  {
+    GameObject gameObject = collision.gameObject;
+    Hit(gameObject);
   }
 
   public void SetDestination(Vector2 des)
@@ -95,5 +100,12 @@ public class Shredder : MonoBehaviour
   {
     Vector3 movement = new Vector3(0, 1);
     transform.position += speed * Time.deltaTime * movement;
+  }
+  private void Hit(GameObject gameObject)
+  {
+    if (gameObject.TryGetComponent(out HealthComponent healthComponent))
+    {
+      healthComponent.AffectHealth(-damage, this.gameObject);
+    }
   }
 }

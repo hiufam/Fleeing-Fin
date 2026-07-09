@@ -250,6 +250,11 @@ public class Player : MonoBehaviour
       }
     }
 
+    if (source.TryGetComponent(out Shredder shredder))
+    {
+      stateContext.TransitionTo(shockedState);
+    }
+
     StartCoroutine(FreezeTime(onUnfreeze: () =>
     {
       stateContext.TransitionTo(moveState);
