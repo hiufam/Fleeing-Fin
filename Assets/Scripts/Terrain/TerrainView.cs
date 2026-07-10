@@ -154,7 +154,7 @@ public class TerrainView : MonoBehaviour
 
       // Assure removal is below save zone 
       if (removalShredder != null && removalShredder.chunkIndex.y < nextCheckPointIndex - 1)
-        removalShredder.SetDestination(new Vector2(0, (nextCheckPointIndex - 1) * chunkHeight));
+        removalShredder.SetDestination(new Vector2(0, (nextCheckPointIndex - 1) * chunkPrefab.chunkHeight));
 
       nextCheckPointIndex += saveZonePerChunks;
     }
