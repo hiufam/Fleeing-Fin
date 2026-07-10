@@ -2154,7 +2154,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!50 &1409241822
 Rigidbody2D:
   serializedVersion: 5
@@ -3790,7 +3790,7 @@ MonoBehaviour:
   currentChallengeChunkIndicesRange:
     x: 0
     y: 0
-  challengeTime: 5
+  challengeTime: 10
   challengeArea: {fileID: 1387932681}
   challenges:
   - {fileID: 11400000, guid: c68448353c1695b4fb59e48c7b65dcc8, type: 2}

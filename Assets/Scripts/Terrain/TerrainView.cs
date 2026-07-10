@@ -276,10 +276,10 @@ public class TerrainView : MonoBehaviour
       if (indexY % saveZonePerChunks == 0) 
         chunk.isSafeZone = true;
 
-      if (!challengeManager.allowChallenge &&
+      if (challengeManager.isDoingChallenge || (!challengeManager.allowChallenge &&
           indexY >= challengeManager.currentChallengeChunkIndicesRange[0] && 
-          indexY <= challengeManager.currentChallengeChunkIndicesRange[1]
-      ) chunk.isChallenge = true;    
+          indexY <= challengeManager.currentChallengeChunkIndicesRange[1])
+      ) chunk.isChallenge = true;
     }
     
     chunk.x = indexX;
