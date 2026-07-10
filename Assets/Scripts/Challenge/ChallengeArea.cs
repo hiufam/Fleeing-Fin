@@ -5,6 +5,8 @@ public class ChallengeArea : MonoBehaviour
 {
   [SerializeField] private Shredder shredderLeft;
   [SerializeField] private Shredder shredderRight;
+  [SerializeField] private Vector2 shredderPlacement;
+
   public bool isContaining = false;
 
   private Player player;
@@ -21,16 +23,15 @@ public class ChallengeArea : MonoBehaviour
 
   public void EnableContainment()
   {
-    Vector2 placement = new Vector2(4, 0);
     isContaining = true;
 
     shredderLeft.direction = Vector2.right;
     shredderLeft.gameObject.SetActive(true);
-    shredderLeft.SetDestination(placement * -1);
+    shredderLeft.SetDestination(shredderPlacement * -1);
 
     shredderRight.gameObject.SetActive(true);
     shredderRight.direction = Vector2.left;
-    shredderRight.SetDestination(placement);
+    shredderRight.SetDestination(shredderPlacement);
   }
 
   public void RemoveContainment()

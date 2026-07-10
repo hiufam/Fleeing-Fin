@@ -2135,6 +2135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeArea
   shredderLeft: {fileID: 1635503818}
   shredderRight: {fileID: 751756423}
+  shredderPlacement: {x: 0, y: 0}
   isContaining: 0
 --- !u!1 &1409241821
 GameObject:
