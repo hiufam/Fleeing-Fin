@@ -24,9 +24,13 @@ public class RocketLaunchPadSpawner : MonoBehaviour
 
   void Update()
   {
-    transform.position = player.transform.position;
-
+    UpdatePosition();
     UpdateSpawnTimer();
+  }
+
+  private void UpdatePosition()
+  {
+    transform.position = player.transform.position;
   }
 
   private void UpdateSpawnTimer()
@@ -42,7 +46,7 @@ public class RocketLaunchPadSpawner : MonoBehaviour
       
       if (des != null && spawnPos != null)
       {
-        RocketLaunchPad go = rocketLaunchPadPool.pool.Get();
+        RocketLaunchPad go = (RocketLaunchPad)rocketLaunchPadPool.pool.Get();
 
         go.transform.position = spawnPos;
         go.transform.SetParent(gameObject.transform);

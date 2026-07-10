@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class Rocket : MonoBehaviour
+public class Rocket : Enemy
 {
   [Header("Particles")]
   [SerializeField] private ParticleSystem explosionParticles;
@@ -23,6 +23,8 @@ public class Rocket : MonoBehaviour
   private ParticleSystem explosionParticlesInstance;
 
   private float lifeTimer = 0f;
+  
+  public override EnemyType Type => EnemyType.Rocket;
 
   void OnEnable()
   {

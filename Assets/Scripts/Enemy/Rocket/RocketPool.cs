@@ -4,14 +4,14 @@ using UnityEngine.Pool;
 // Source: https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Pool.ObjectPool_1.html
 public class RocketPool
 {
-  public ObjectPool<Rocket> pool;
-  private Rocket prefab;
+  public ObjectPool<Enemy> pool;
+  private Enemy prefab;
 
-  public RocketPool(Rocket prefab, int maxSize = 150, int defaultCapacity = 10)
+  public RocketPool(Enemy prefab, int maxSize = 150, int defaultCapacity = 10)
   {
     this.prefab = prefab;
 
-    pool = new ObjectPool<Rocket>(
+    pool = new ObjectPool<Enemy>(
       createFunc: CreateItem,
       actionOnGet: OnGet,
       actionOnRelease: OnRelease,
@@ -22,28 +22,28 @@ public class RocketPool
     );
   }
 
-  private Rocket CreateItem()
+  private Enemy CreateItem()
   {
-    Rocket pooledObject = GameObject.Instantiate(prefab, Vector3.zero, Quaternion.identity);
+    Enemy pooledObject = GameObject.Instantiate(prefab, Vector3.zero, Quaternion.identity);
 
     pooledObject.gameObject.SetActive(false);
     return pooledObject;
   }
 
   // Called when an item is taken from the pool.
-  private void OnGet(Rocket pooledObject)
+  private void OnGet(Enemy pooledObject)
   {
     pooledObject.gameObject.SetActive(true);
   }
 
   // Called when an item is returned to the pool.
-  private void OnRelease(Rocket pooledObject)
+  private void OnRelease(Enemy pooledObject)
   {
     pooledObject.gameObject.SetActive(false);
   }
 
   // Called when the pool decides to destroy an item (e.g., above max size).
-  private void OnDestroyItem(Rocket pooledObject)
+  private void OnDestroyItem(Enemy pooledObject)
   {
     GameObject.Destroy(pooledObject);
   }

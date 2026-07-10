@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class RocketLaunchPad : MonoBehaviour
+public class RocketLaunchPad : Enemy
 {
   [SerializeField] private Transform holder;
   [SerializeField] private Rocket rocketPrefab;
@@ -9,6 +9,7 @@ public class RocketLaunchPad : MonoBehaviour
   public Vector2 destination;
   public AnimationCurve animationCurve;
 
+  public bool enableAim = true;
   public float speed = 10f;
   public float speedModifier = 50f;
   public float attackTime = 1f;
@@ -30,6 +31,8 @@ public class RocketLaunchPad : MonoBehaviour
   private float currentSpeed = 0f;
   private float attackTimer = 0f;
   private float despawnTimer = 0f;
+
+  public override EnemyType Type => EnemyType.RocketLaunchPad;
 
   void Awake()
   {
@@ -67,7 +70,7 @@ public class RocketLaunchPad : MonoBehaviour
       UpdateDespawnTimer();
     }
 
-    if (direction == null || destinationReached) return;
+    if (distanceTotal == 0 || direction == null || origin == null || destinationReached) return;
 
     Move(origin, direction);
 
@@ -77,7 +80,7 @@ public class RocketLaunchPad : MonoBehaviour
     }
   }
 
-  public void SetDestination(Vector2 des)
+  public void SetDestination(Vector2 des, Vector2? defaultLookDirection = null)
   {
     destination = des;
 
@@ -85,9 +88,17 @@ public class RocketLaunchPad : MonoBehaviour
     distanceTotal = Vector2.Distance(transform.localPosition, des);
     direction = (des - (Vector2)transform.localPosition).normalized;
 
-    lookDirection = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
+    if (defaultLookDirection != null)
+    {
+      lookDirection = defaultLookDirection.Value;
+    }
+    else
+    {
+      lookDirection = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
+    }
+
     var weaponAngle = Mathf.Atan2(lookDirection.y, lookDirection.x) * Mathf.Rad2Deg;
-    holder.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle));
+    holder.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle)); 
   }
 
   private void Init()
@@ -95,6 +106,7 @@ public class RocketLaunchPad : MonoBehaviour
     isActivated = true;
     destinationReached = false;
     attacked = false;
+    enableAim = true;
     distanceTotal = 0f;
     attackTimer = 0f;
     despawnTimer = 0f;
@@ -113,7 +125,7 @@ public class RocketLaunchPad : MonoBehaviour
   private void InitRocket()
   {
     if (rocket) return;
-    Rocket poolRocket = rocketPool.pool.Get();
+    Rocket poolRocket = (Rocket)rocketPool.pool.Get();
 
     rocket = poolRocket;
     rocket.transform.SetParent(holder.transform);
@@ -126,6 +138,8 @@ public class RocketLaunchPad : MonoBehaviour
 
   private void UpdateHolderRotation()
   {
+    if (!enableAim) return;
+
     lookDirection = (player.GetFuturePosition() - (Vector2)transform.position).normalized;
 
     if (rocket != null)

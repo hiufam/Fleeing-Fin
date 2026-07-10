@@ -1,12 +1,15 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 
 public class EnemeyObjectPool : MonoBehaviour
 {
-  [SerializeField] private RocketLaunchPad launchPadPrefab;
-  [SerializeField] private Rocket rocketPrefab;
+  [SerializeField] private Enemy launchPadPrefab;
+  [SerializeField] private Enemy rocketPrefab;
 
   public RocketLaunchPadPool rocketLaunchPadPool;
   public RocketPool rocketPool;
+  public Dictionary<EnemyType, ObjectPool<Enemy>> pools = new();
 
   private static EnemeyObjectPool instance;
   
@@ -32,5 +35,8 @@ public class EnemeyObjectPool : MonoBehaviour
   {
     rocketLaunchPadPool = new(launchPadPrefab);
     rocketPool = new(rocketPrefab);
+
+    pools.Add(launchPadPrefab.Type, rocketLaunchPadPool.pool);
+    pools.Add(rocketPrefab.Type, rocketPool.pool);
   }
 }

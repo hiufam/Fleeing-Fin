@@ -23,11 +23,6 @@ public class TerrainView : MonoBehaviour
   
   public int saveZonePerChunks = 20;
 
-  [Header("Challenge Chunk")]
-  public int challengeZoneSize = 10;
-  public float challengeInterval = 1f;
-  public bool allowChallenge = false;
-  public bool challengeCompleted = true;
 
   [Header("Miscs")]
   public int2 playerChunkIndex;
@@ -43,17 +38,12 @@ public class TerrainView : MonoBehaviour
   
   private Dictionary<string, Chunk> chunks = new Dictionary<string, Chunk>();
   private int2? prevPlayerChunkIndex = null;
-  private int challengeZoneYLocalMaxStartIndex;
-  private int challengeZoneYStartIndex;
-  private int lastestChallengeCompleted = 0; // for safe gate
-  private float challengeGenerateTimer = 0f;
-  private int2 currentChallengeChunkIndicesRange = int2.zero;
   private Player player;
   private Vector2 playerPos;
+  private ChallengeManager challengeManager;
 
   // Singleton
   private static TerrainView instance;
-  
   public static TerrainView Instance
   {
     get
@@ -76,15 +66,10 @@ public class TerrainView : MonoBehaviour
   void Start()
   {
     player = Player.GetPlayers()[0];
+    challengeManager = ChallengeManager.Instance;
 
     // chunksCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
     chunksCache = new ChunkCache[chunkWidth * chunkHeight];
-
-    // Start from 1 because 0 index is reserved for safe zone
-    challengeZoneYLocalMaxStartIndex = saveZonePerChunks - challengeZoneSize - 1;
-
-    // Check point is above save zone
-    nextCheckPointIndex = saveZonePerChunks + 1;
 
     // Initialize pools of chunk objects
     foreach (var item in objectsManager.items)
@@ -101,9 +86,11 @@ public class TerrainView : MonoBehaviour
     playerPos = player.transform.position;
     playerChunkIndex = GetPositionChunkIndices(playerPos);
 
-    UpdateChunks();
-    UpdateChallengeGenerateTimer();
     UpdateShredderPosition();
+    UpdateChunks();
+    
+    challengeManager.CheckChallenge(playerChunkIndex.y);
+    challengeManager.UpdateChallengeGenerateTimer(playerChunkIndex.y);
 
     prevPlayerChunkIndex = playerChunkIndex;
   }
@@ -160,13 +147,6 @@ public class TerrainView : MonoBehaviour
     return null;
   }
 
-  public void CompleteChallenge()
-  {
-    lastestChallengeCompleted = currentChallengeChunkIndicesRange[1];
-    challengeCompleted = true;
-    allowChallenge = true;
-  }
-
   private void UpdateShredderPosition()
   {
     if (playerChunkIndex.y >= nextCheckPointIndex) {
@@ -174,11 +154,7 @@ public class TerrainView : MonoBehaviour
 
       // Assure removal is below save zone 
       if (removalShredder != null && removalShredder.chunkIndex.y < nextCheckPointIndex - 1)
-      {
-        // WARNING: Magic number here is chunk height
-        // Set destination to save zone
-        removalShredder.SetDestination(new Vector2(0, (nextCheckPointIndex - 1) * 12));
-      }
+        removalShredder.SetDestination(new Vector2(0, (nextCheckPointIndex - 1) * chunkHeight));
 
       nextCheckPointIndex += saveZonePerChunks;
     }
@@ -189,41 +165,7 @@ public class TerrainView : MonoBehaviour
     if (prevPlayerChunkIndex == null || 
         playerChunkIndex.x != prevPlayerChunkIndex.Value.x || 
         playerChunkIndex.y != prevPlayerChunkIndex.Value.y)
-    {
-      // Note: Odd number only
       GenerateChunks(chunkWidth, chunkHeight, playerPos);
-      // chunksBuffer.RemoveAll((data) => indices.y - data.y > 2);
-    }
-
-    if (playerChunkIndex.y > currentChallengeChunkIndicesRange[1])
-    {
-      CompleteChallenge();
-    }
-  }
-
-  private void UpdateChallengeGenerateTimer()
-  {
-    if (!allowChallenge || !challengeCompleted) return;
-    if (playerChunkIndex.y < lastestChallengeCompleted) return;
-
-    challengeGenerateTimer += Time.deltaTime;
-    if (challengeGenerateTimer > challengeInterval)
-    {
-      allowChallenge = false;
-      challengeCompleted = false;
-      challengeGenerateTimer = 0f;
-
-      // Start with 1 because 0 is reserved for safe zone
-      challengeZoneYStartIndex = UnityEngine.Random.Range(1, challengeZoneYLocalMaxStartIndex + 1);
-      
-      int nextChallengeChunkIndex = (playerChunkIndex.y / saveZonePerChunks + 1) * saveZonePerChunks;
-      int nextChallengeStartIndex = nextChallengeChunkIndex + challengeZoneYStartIndex;
-
-      currentChallengeChunkIndicesRange[0] = nextChallengeStartIndex;
-      currentChallengeChunkIndicesRange[1] = nextChallengeStartIndex + challengeZoneSize;
-    
-      // Debug.Log(string.Format("Challenge start at: {0} and {1}", currentChallengeChunkIndicesRange[0], currentChallengeChunkIndicesRange[1]));
-    }
   }
 
   /// <summary>
@@ -334,9 +276,9 @@ public class TerrainView : MonoBehaviour
       if (indexY % saveZonePerChunks == 0) 
         chunk.isSafeZone = true;
 
-      if (!allowChallenge &&
-          indexY >= currentChallengeChunkIndicesRange[0] && 
-          indexY <= currentChallengeChunkIndicesRange[1]
+      if (!challengeManager.allowChallenge &&
+          indexY >= challengeManager.currentChallengeChunkIndicesRange[0] && 
+          indexY <= challengeManager.currentChallengeChunkIndicesRange[1]
       ) chunk.isChallenge = true;    
     }
     
