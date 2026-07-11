@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb7ef80bc0eaeb449c6d89b52af476c, type: 3}
+  m_Name: Challenge Set 1
+  m_EditorClassIdentifier: Assembly-CSharp::ChallengeSetScriptable
+  loop: 1
+  scrabbleAfterFirstLoop: 0
+  interval: 2
+  challenges:
+  - {fileID: 11400000, guid: c68448353c1695b4fb59e48c7b65dcc8, type: 2}
+  - {fileID: 11400000, guid: 63bb9fbaf036d7049a2a0393859d923c, type: 2}
+  - {fileID: 11400000, guid: 18b883e1080352a45ae2060c2e6e4639, type: 2}
+  - {fileID: 11400000, guid: f5456b3d79f97fd4d89ac2b5502706a3, type: 2}
+  - {fileID: 11400000, guid: 1714e5102fef3be4f8adc56f07571051, type: 2}
+  - {fileID: 11400000, guid: 78de9dd8d94712a49a720f31498da547, type: 2}

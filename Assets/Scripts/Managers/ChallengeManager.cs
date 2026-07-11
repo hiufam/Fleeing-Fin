@@ -1,8 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Pool;
+using UnityEngine.Rendering.Universal.Internal;
 
 public class ChallengeManager : MonoBehaviour
 {
@@ -16,8 +19,9 @@ public class ChallengeManager : MonoBehaviour
 
   [Header("Challenge Attributes")]
   public float challengeTime = 10f;
+  public float timeBetweenChanllengeItems = 1f;
   public ChallengeArea challengeArea;
-  public ChallengeScriptable[] challenges;
+  public ChallengeSetScriptable[] challengeSets;
 
   [Header("Other")]
   public EnemeyObjectPool enemeyObjectPool;
@@ -103,8 +107,8 @@ public class ChallengeManager : MonoBehaviour
 
     challengeArea.EnableContainment();
 
-    SpawnChallengeItems(challenges[0]);
-    StartCoroutine(ChallengeClock());
+    // SpawnChallengeItems(challenges[0]);
+    StartCoroutine(ChallengeClock(challengeSets[0]));
   }
 
   public void EndChallenge()
@@ -121,8 +125,16 @@ public class ChallengeManager : MonoBehaviour
 
   private void SpawnChallengeItems(ChallengeScriptable challenge)
   {
-    challenge.ChallengeItems.ForEach((item) =>
+    float[] timeStamps = challenge.ChallengeItems.Select((item) => item.deplay).ToArray();
+    int[] sortedIndex = Enumerable.Range(0, timeStamps.Length).ToArray();
+    ChallengeItem[] items = challenge.ChallengeItems;
+
+    Array.Sort(timeStamps, sortedIndex);
+
+    Coroutine co = StartCoroutine(SpawnCoroutine(timeStamps, (index) =>
     {
+      var item = items[sortedIndex[index]];
+
       switch (item.type)
       {
         case EnemyType.RocketLaunchPad:
@@ -132,7 +144,30 @@ public class ChallengeManager : MonoBehaviour
         default:
           return;
       }
-    });
+    }));
+  }
+
+  private IEnumerator SpawnCoroutine(float[] timeStamps, Action<int> onPassTimeStamp)
+  {
+    float elapsedTime = 0f;
+    float finalTimeStamp = timeStamps.Last();
+    
+    int currentTimeStampIndex = 0;
+    int lastIndex = timeStamps.Length - 1;
+
+    while (elapsedTime < finalTimeStamp + 1f)
+    {
+      // iterate elapsedTime
+      elapsedTime += Time.deltaTime;
+
+      while (currentTimeStampIndex <= lastIndex && elapsedTime > timeStamps[currentTimeStampIndex])
+      {
+        onPassTimeStamp?.Invoke(currentTimeStampIndex);        
+        currentTimeStampIndex++;
+      }
+
+      yield return null;
+    }
   }
 
   private void SpawnRocketLaunchPad(ChallengeItem item)
@@ -152,14 +187,42 @@ public class ChallengeManager : MonoBehaviour
   }
 
   
-  private IEnumerator ChallengeClock()
+  private IEnumerator ChallengeClock(ChallengeSetScriptable challengeSet)
   {
     float elapsedTime = 0f;
+    
+    bool loop = challengeSet.loop;
+    float setInterval = challengeSet.interval;
+    float setTime = setInterval;
+    int setIndex = 0;
+    int setLength = challengeSet.challenges.Length;
+    ChallengeScriptable[] challenge = challengeSet.challenges;
 
     while (elapsedTime < challengeTime)
     {
       // iterate elapsedTime
       elapsedTime += Time.deltaTime;
+      setTime += Time.deltaTime;
+
+      if (setTime > setInterval)
+      {
+        if (setIndex < setLength)
+        {
+          SpawnChallengeItems(challenge[setIndex]);
+        }
+        
+        if (loop)
+        {
+          setIndex = (setIndex + 1) % setLength;
+        }
+        else
+        {
+          setIndex += 1;
+        }
+
+        setTime = 0f;
+      }
+
       yield return null;
     }
 

@@ -30,7 +30,6 @@ public class TerrainView : MonoBehaviour
   public int prevCheckPointIndex = 0;
   public ChunkObjectsManagerScriptable objectsManager;
   public Shredder removalShredder;
-  public Shredder challengeShredder;
   public List<ChunkData> chunksBuffer = new List<ChunkData>();
   // Default to caching 3x3 chunks
   public ChunkCache[] chunksCache = new ChunkCache[9];

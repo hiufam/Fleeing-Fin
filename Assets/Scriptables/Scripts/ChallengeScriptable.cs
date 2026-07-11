@@ -13,5 +13,5 @@ public class ChallengeItem {
 [CreateAssetMenu(fileName = "ChallengeScriptable", menuName = "Scriptable Objects/ChallengeScriptable")]
 public class ChallengeScriptable : ScriptableObject
 {
-  public List<ChallengeItem> ChallengeItems;
+  public ChallengeItem[] ChallengeItems;
 }
