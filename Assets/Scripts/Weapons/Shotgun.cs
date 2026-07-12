@@ -6,6 +6,7 @@ public class Shotgun : Weapon
 {
   [Header("Decorators")]
   [SerializeField] private Light2D muzzleFlash;
+  [SerializeField] private SpriteRenderer muzzleSpriteRenderer;
   public float muzzleFlashTime = 0.1f;
 
   [Header("Main Usage Attributes")]
@@ -82,6 +83,8 @@ public class Shotgun : Weapon
 
   protected override bool OnUse(Vector2 direction, GameObject origin)
   {
+    StartMuzzleFlash();
+
     Projectile projectilePrefab = secondaryBulletPrefab;
     int projectilesCount = secondaryBulletsCount;
     float projectileSpread = secondaryShotSpread;
@@ -127,7 +130,8 @@ public class Shotgun : Weapon
   private void StartMuzzleFlash()
   {
     enableMuzzleFlash = true;
-    muzzleFlash.intensity = 10f;
+    muzzleFlash.intensity = 5f;
+    muzzleSpriteRenderer.enabled = true;
   }
 
   private void UpdateMuzzleFlashTimer()
@@ -138,7 +142,10 @@ public class Shotgun : Weapon
       
       if (muzzleFlashTimer > muzzleFlashTime)
       {
+        Debug.Log("end");
         enableMuzzleFlash = false;
+        muzzleSpriteRenderer.enabled = false;
+
         muzzleFlash.intensity = 0f;
         muzzleFlashTimer = 0f;
       }
