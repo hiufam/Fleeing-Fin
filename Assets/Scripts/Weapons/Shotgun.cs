@@ -1,8 +1,13 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class Shotgun : Weapon
 {
+  [Header("Decorators")]
+  [SerializeField] private Light2D muzzleFlash;
+  public float muzzleFlashTime = 0.1f;
+
   [Header("Main Usage Attributes")]
   public float mainNextUseTimeStamp = 0f;
   public float mainCoolDown = 0.5f;
@@ -19,7 +24,9 @@ public class Shotgun : Weapon
   public float secondaryShotInitSpread = 0f;
   
   private bool secondaryShotInitSpreadUsed = false;
+  private bool enableMuzzleFlash = false;
   private float projectilePositionOffset = 0.5f;
+  private float muzzleFlashTimer = 0f;
   private Animation anim;
 
 	protected override void OnStart()
@@ -28,11 +35,13 @@ public class Shotgun : Weapon
   }
   protected override void OnUpdate()
   {
+    UpdateMuzzleFlashTimer();
   }
 
   public void UseMain(Vector2 direction, GameObject origin, Action onUse)
   {
     if (mainNextUseTimeStamp > Time.time) return;
+    StartMuzzleFlash();
 
     onUse();
     mainNextUseTimeStamp = Time.time + mainCoolDown;  
@@ -113,5 +122,26 @@ public class Shotgun : Weapon
     anim.Play("Shoot");
 
     return true;
+  }
+
+  private void StartMuzzleFlash()
+  {
+    enableMuzzleFlash = true;
+    muzzleFlash.intensity = 10f;
+  }
+
+  private void UpdateMuzzleFlashTimer()
+  {
+    if (enableMuzzleFlash)
+    {
+      muzzleFlashTimer += Time.deltaTime;
+      
+      if (muzzleFlashTimer > muzzleFlashTime)
+      {
+        enableMuzzleFlash = false;
+        muzzleFlash.intensity = 0f;
+        muzzleFlashTimer = 0f;
+      }
+    }
   }
 }
