@@ -59,6 +59,7 @@ public class Shredder : MonoBehaviour
 
   void FixedUpdate()
   {
+    UpdateMovement();
     if (destination != null)
     {
       if (destinationReached) return;
@@ -81,8 +82,6 @@ public class Shredder : MonoBehaviour
 
       return;
     }
-
-    UpdateMovement();
   }
 
   void OnCollisionEnter2D(Collision2D collision)

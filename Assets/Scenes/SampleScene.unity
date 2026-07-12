@@ -2266,7 +2266,7 @@ MonoBehaviour:
   deleteThreshold: 3
   autoMove: 1
   playerXSticky: 1
-  playerYSticky: 1
+  playerYSticky: 0
   chunkIndex:
     x: 0
     y: 0
