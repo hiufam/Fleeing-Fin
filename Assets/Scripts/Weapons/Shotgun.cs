@@ -19,6 +19,7 @@ public class Shotgun : Weapon
   public float secondaryShotInitSpread = 0f;
   
   private bool secondaryShotInitSpreadUsed = false;
+  private float projectilePositionOffset = 0.5f;
   private Animation anim;
 
 	protected override void OnStart()
@@ -44,7 +45,10 @@ public class Shotgun : Weapon
     {
       for (int i = 0; i < projectilesCount; i++)
       {
-        Projectile projectile = Instantiate(projectilePrefab, projectileSpawnPosition.position, Quaternion.identity);
+        float spawnOffset = UnityEngine.Random.Range(-projectilePositionOffset, projectilePositionOffset);
+        Vector2 spawnPosition = new Vector2(projectileSpawnPosition.position.x, projectileSpawnPosition.position.y + spawnOffset);
+
+        Projectile projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
 
         // Set projectile origin
         projectile.origin = origin;

@@ -74,7 +74,9 @@ public class Chunk : MonoBehaviour
 
   [Header("Shader")]
   [SerializeField] private Renderer wallRenderer;
-  [SerializeField] Color[] wallColors;
+  [SerializeField] private Color[] wallColors;
+  [SerializeField] private ColorSwap colorSwap;
+
 
   [Header("Debugging")]
   public Color color;
@@ -83,7 +85,8 @@ public class Chunk : MonoBehaviour
   private GameManager gameManager;
   private int saveZonePerChunks = 21; // Default value of 21
   private int chunkIndex;
-
+  private Rect spriteRect = new Rect(4, 4, 192, 192);
+  
   public void OnDestroy()
   {
     // NOTE: this part can be optimized better
@@ -109,6 +112,16 @@ public class Chunk : MonoBehaviour
     SetupDifficulty();
     InitWall();
     InitObjects();
+  }
+
+  void Start()
+  {
+
+    int chunkColorIndex = Mathf.Abs(chunkIndex / saveZonePerChunks) % 5;
+
+    // wallRenderer.material.SetVector("_TargetColor", wallColors[chunkColorIndex]);
+    // wallRenderer.material.SetVector("_TargetColor2", wallColors[chunkColorIndex]);
+    colorSwap.SetReplacementColor(new Color32[] {wallColors[chunkColorIndex], wallColors[chunkColorIndex]}, spriteRect);
   }
 
   public ChunkData GetData()
@@ -176,11 +189,6 @@ public class Chunk : MonoBehaviour
 
   private void InitWall()
   {
-    int chunkColorIndex = Mathf.Abs(chunkIndex / saveZonePerChunks) % 5;
-
-    wallRenderer.material.SetVector("_TargetColor", wallColors[chunkColorIndex]);
-    wallRenderer.material.SetVector("_TargetColor2", wallColors[chunkColorIndex]);
-
     if (spritesManager)
     {
       spritesManager.chunkSprites.ForEach((o) =>

@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 583149048832893429}
-  - component: {fileID: 5282562841596747586}
   - component: {fileID: 1762037674931005624}
   m_Layer: 0
   m_Name: Chunk
@@ -38,20 +37,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 12, y: 12}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &5282562841596747586
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1299065478445483583}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
 --- !u!114 &1762037674931005624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64,16 +49,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8ad2c53f8811143990538e8839010f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
-  x: 0
-  y: 0
-  heightMultipler: 1
-  isSafeZone: 0
-  color: {r: 0, g: 0, b: 0, a: 0}
-  padding: -2
   objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   spritesManager: {fileID: 11400000, guid: da8ea5a4dc7bd1e44915b65e33313ffd, type: 2}
-  rectTransform: {fileID: 583149048832893429}
-  pointPrefab: {fileID: 5414057466656140589, guid: 5af3ad76395d3e04aac0cf9e21f535f2, type: 3}
   spriteRenderer: {fileID: 8574554792719719528}
   chunkObjects: []
   chunkDifficulties:
@@ -82,18 +59,25 @@ MonoBehaviour:
   - objectsDensityScale: 70
   - objectsDensityScale: 75
   - objectsDensityScale: 80
+  x: 0
+  y: 0
+  isSafeZone: 0
+  isChallenge: 0
+  padding: -2
   chunkWidth: 12
   chunkHeight: 12
   minimumDistanceBetweenObjects: 4.5
   randomSampling: 20
-  chunksPerSaveZone: 21
+  rectTransform: {fileID: 583149048832893429}
   wallRenderer: {fileID: 8574554792719719528}
   wallColors:
-  - {r: 0.37254903, g: 0.80392164, b: 0.8941177, a: 0}
-  - {r: 1, g: 0.3075471, b: 0.3075471, a: 0}
-  - {r: 0.48006216, g: 1, b: 0.30588233, a: 0}
-  - {r: 0.983571, g: 1, b: 0.30588233, a: 0}
-  - {r: 0.65504223, g: 0.30588233, b: 1, a: 0}
+  - {r: 0.37254903, g: 0.80392164, b: 0.8941177, a: 1}
+  - {r: 1, g: 0.3075471, b: 0.3075471, a: 1}
+  - {r: 0.48006216, g: 1, b: 0.30588233, a: 1}
+  - {r: 0.983571, g: 1, b: 0.30588233, a: 1}
+  - {r: 0.65504223, g: 0.30588233, b: 1, a: 1}
+  colorSwap: {fileID: 5720012986768273684}
+  color: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &4522600078863707930
 GameObject:
   m_ObjectHideFlags: 0
@@ -103,8 +87,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4101085729031720613}
-  - component: {fileID: 6501839525270025019}
   - component: {fileID: 8574554792719719528}
+  - component: {fileID: 5720012986768273684}
   m_Layer: 0
   m_Name: Image
   m_TagString: Untagged
@@ -131,20 +115,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &6501839525270025019
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4522600078863707930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
 --- !u!212 &8574554792719719528
 SpriteRenderer:
   serializedVersion: 2
@@ -171,7 +141,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ed47dbffd036d2a4f8db97c1019d7d95, type: 2}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -204,3 +174,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &5720012986768273684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4522600078863707930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab49fd1234ab1d4fae04c3fa2400ffa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorSwap
+  spriteRenderer: {fileID: 8574554792719719528}
+  targetColor:
+  - serializedVersion: 2
+    rgba: 4293184863
+  - serializedVersion: 2
+    rgba: 4291869786
+  replacementColor: []

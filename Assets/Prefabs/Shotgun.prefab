@@ -141,7 +141,7 @@ MonoBehaviour:
   icon: {fileID: -407916566019168073, guid: 72fc0e41102254b498b2858aee00af49, type: 3}
   isSkill: 0
   coolDown: 0.2
-  reloadTime: 2
+  reloadTime: 0
   mainNextUseTimeStamp: 0
   mainCoolDown: 0.2
   knockbackForce: 500
