@@ -11,6 +11,8 @@ public enum ObjectType
   Spike,
   Sweeper,
   HealthPowerup,
+  CoinBundle,
+  Coin,
   Powerup,
 }
 

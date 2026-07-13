@@ -2,8 +2,6 @@ using System;
 using UnityEditor;
 using UnityEngine;
 
-public enum Elements { Water, Fire, Earth }
-
 // Source: https://www.youtube.com/watch?v=7QjsE9N2kjI
 [CustomEditor(typeof(CustomChunkScriptable))]
 public class CustomChunkInspector : Editor
@@ -13,10 +11,12 @@ public class CustomChunkInspector : Editor
   private int length;
   private Vector2 scrollPos;
   private CustomChunkScriptable matrix;
+  private SerializedProperty objectTypes;
+
 
   void OnEnable()
   {
-    length = Enum.GetValues(typeof(Elements)).Length;
+    objectTypes = serializedObject.FindProperty("objectTypes");
   }
 
   public override void OnInspectorGUI()
@@ -25,6 +25,12 @@ public class CustomChunkInspector : Editor
     serializedObject.Update();
 
     matrix = (CustomChunkScriptable)target;
+    length = matrix.objectTypes.Length;
+
+    EditorGUILayout.PropertyField(objectTypes, true);
+
+    matrix.padding = EditorGUILayout.FloatField("Padding", matrix.padding);
+    matrix.spacing = EditorGUILayout.FloatField("Spacing", matrix.spacing);
 
     matrix.width = EditorGUILayout.IntField("Width", matrix.width);
     matrix.height = EditorGUILayout.IntField("Height", matrix.height);
@@ -58,13 +64,26 @@ public class CustomChunkInspector : Editor
 
         for (int j = 0; j < matrix.width; j++)
         {
-          int value = matrix.Get(j, i);
+          int? value = matrix.Get(j, i);
+          
+          ObjectType? element = value == null ? null : matrix.objectTypes[(int)value % length];
 
-          Elements element = (Elements)value;
-
-          if (GUILayout.Button(element.ToString(), GUILayout.Width(cellWidth), GUILayout.Height(cellHeight)))
+          if (GUILayout.Button(
+            element != null ? element.ToString() : "Null",  
+            GUILayout.Width(cellWidth), 
+            GUILayout.Height(cellHeight)
+          ))
           {
-            matrix.Set(j, i, NextIndex(value));
+            if (value != null)
+            {
+              int? nextValue = (int)value + 1 >= length ? null : NextIndex((int)value);
+              matrix.Set(j, i, nextValue);
+            } 
+            else
+            {
+              int? nextValue = NextIndex(-1);
+              matrix.Set(j, i, nextValue);
+            }
           }
         }
 
@@ -91,7 +110,7 @@ public class CustomChunkInspector : Editor
       matrix.Clear();
   }
 
-  private int NextIndex(int index)
+  private int? NextIndex(int index)
   {
     int result = ++index % length;
     return result;
