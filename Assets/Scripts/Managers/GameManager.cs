@@ -4,6 +4,12 @@ public class GameManager : MonoBehaviour
 {
   public int difficulty = 0;
 
+  [Header("Chunk")]
+  public ChunkDifficulty[] chunkDifficulties;
+  public ChunkObjectsManagerScriptable chunkObjectsManager;
+  public ChunkSpritesManagerScriptable chunkSpritesManager;
+  public CustomChunkScriptable customChunkScriptable;
+
   private static GameManager instance;
   
   public static GameManager Instance

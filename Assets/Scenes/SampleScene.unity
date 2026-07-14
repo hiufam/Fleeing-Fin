@@ -3717,6 +3717,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   difficulty: 0
+  chunkDifficulties:
+  - objectsDensityScale: 50
+  chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
+  chunkSpritesManager: {fileID: 11400000, guid: da8ea5a4dc7bd1e44915b65e33313ffd, type: 2}
+  customChunkScriptable: {fileID: 11400000, guid: e519b122d79ab2e4d86242d5f108b458, type: 2}
 --- !u!114 &2078997413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3927,10 +3932,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spike Shield
       objectReference: {fileID: 0}
-    - target: {fileID: 3133322955659508493, guid: 442d04e02d0b597409c9d1f6a69146f8, type: 3}
-      propertyPath: maxHealth
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 6744855767802107566, guid: 442d04e02d0b597409c9d1f6a69146f8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.76
@@ -3972,17 +3973,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9009334853081705582, guid: 442d04e02d0b597409c9d1f6a69146f8, type: 3}
-      propertyPath: reloadTime
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9009334853081705582, guid: 442d04e02d0b597409c9d1f6a69146f8, type: 3}
       propertyPath: rotationRef
       value: 
       objectReference: {fileID: 877995719}
-    - target: {fileID: 9009334853081705582, guid: 442d04e02d0b597409c9d1f6a69146f8, type: 3}
-      propertyPath: usageDuration
-      value: 3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

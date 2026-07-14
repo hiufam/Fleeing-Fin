@@ -167,8 +167,8 @@ MonoBehaviour:
   icon: {fileID: 3741756956119879360, guid: d556a6108399c2f42a8224a37dd91e8e, type: 3}
   isSkill: 1
   coolDown: 0.5
-  reloadTime: 3
-  usageDuration: 1
+  reloadTime: 1
+  usageDuration: 3
   rotationRef: {fileID: 0}
   spinSpeed: 40
   damage: 6
@@ -186,3 +186,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 3
+  isInvulnerable: 0
+  isDead: 0

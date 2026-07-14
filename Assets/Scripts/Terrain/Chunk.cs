@@ -53,14 +53,10 @@ public class ChunkData
 public class Chunk : MonoBehaviour
 {
   [Header("Misc")]
-  public ChunkObjectsManagerScriptable objectsManager;
-  public ChunkSpritesManagerScriptable spritesManager;
-  public CustomChunkScriptable customChunkScriptable;
   public SpriteRenderer spriteRenderer;
   public List<ChunkObject> chunkObjects = new List<ChunkObject>();
   public List<ChunkItem> items = new List<ChunkItem>();
   public List<ChunkSpriteItem> spriteItems = new List<ChunkSpriteItem>();
-  public ChunkDifficulty[] chunkDifficulties;
 
   [Header("Object")]
   public int x;
@@ -83,11 +79,15 @@ public class Chunk : MonoBehaviour
   [Header("Debugging")]
   public Color color;
 
-  private TerrainView terrainView;
-  private GameManager gameManager;
   private int saveZonePerChunks = 21; // Default value of 21
   private int chunkIndex;
   private Rect spriteRect = new Rect(4, 4, 192, 192);
+  private TerrainView terrainView;
+  private GameManager gameManager;
+  private ChunkDifficulty[] chunkDifficulties;
+  private ChunkObjectsManagerScriptable objectsManager;
+  private ChunkSpritesManagerScriptable spritesManager;
+  private CustomChunkScriptable customChunkScriptable;
   
   public void OnDestroy()
   {
@@ -109,6 +109,10 @@ public class Chunk : MonoBehaviour
     gameManager = GameManager.Instance;
 
     saveZonePerChunks = terrainView.saveZonePerChunks;
+    chunkDifficulties = gameManager.chunkDifficulties;
+    objectsManager = gameManager.chunkObjectsManager;
+    spritesManager = gameManager.chunkSpritesManager;
+
     chunkIndex = (int)(transform.position.y / chunkHeight);
 
     SetupDifficulty();
@@ -167,8 +171,8 @@ public class Chunk : MonoBehaviour
     }
     else
     {
-      // SpawnNewObjects();
-      SpawnCustomChunk(customChunkScriptable);
+      SpawnNewObjects();
+      // SpawnCustomChunk(customChunkScriptable);
 
       // Draw background
       ChunkSpriteItem? spriteItem = PickSprite();
