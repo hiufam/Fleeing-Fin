@@ -24,10 +24,10 @@ MonoBehaviour:
     WallColliders: {fileID: 0}
   - spawnWeight: 5
     sprite: {fileID: -2362498500072168987, guid: 1a5fca53f639aaa468bba8815950574a, type: 3}
-    WallColliders: {fileID: 0}
+    WallColliders: {fileID: 264480981786252506, guid: 2776e9b1ecb40a3408dd934604adde35, type: 3}
   - spawnWeight: 5
     sprite: {fileID: -6152259949958733945, guid: 0fb1750e000edaf4fa039c42f371cff8, type: 3}
-    WallColliders: {fileID: 0}
+    WallColliders: {fileID: 264480981786252506, guid: 547e9cb49784ccf4587b8782fc58742f, type: 3}
   - spawnWeight: 5
     sprite: {fileID: 2879231058172615883, guid: 3051d0250011ff944b62cdf3a1855608, type: 3}
     WallColliders: {fileID: 0}
@@ -36,4 +36,4 @@ MonoBehaviour:
     WallColliders: {fileID: 0}
   - spawnWeight: 5
     sprite: {fileID: -962145320534614575, guid: 4c2e7834ad6d5b843b8b830b69bf04f5, type: 3}
-    WallColliders: {fileID: 0}
+    WallColliders: {fileID: 264480981786252506, guid: c6630ad16f1c4fa40952977055984eef, type: 3}
