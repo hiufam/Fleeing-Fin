@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "CustomChunkScriptable", menuName = "Scriptable Objects/CustomChunkScriptable")]
@@ -7,17 +8,23 @@ public class CustomChunkScriptable : ScriptableObject
 {
   public int width;
   public int height;
-  public int?[] values;
+  public int[] values;
   public float padding;
   public float spacing;
   public ObjectType[] objectTypes;
 
-  public int? Get(int x, int y)
+  public int2 GetIndices(int index)
   {
-    return values[y * width + x];
+    return new int2(index % width, index / width);
   }
 
-  public void Set(int x, int y, int? value)
+  public int Get(int x, int y)
+  {
+    int value = values[y * width + x];
+    return value;  
+  }
+
+  public void Set(int x, int y, int value)
   {
     values[y * width + x] = value;
   }
@@ -26,7 +33,7 @@ public class CustomChunkScriptable : ScriptableObject
   {
     for (int i = 0; i < values.Length; i++)
     {
-      values[i] = null;
+      Array.Fill(values, -1);
     }
   }
 

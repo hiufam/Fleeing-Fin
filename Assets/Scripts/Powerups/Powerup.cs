@@ -1,12 +1,19 @@
 using UnityEngine;
 
-public class Powerup : ChunkObject
+public enum PowerupType
+{
+  HealthPowerup,
+  Coin
+}
+
+public abstract class Powerup : ChunkObject
 {
   public float duration = 1f;
 
   public override Chunk Chunk {get; set;}
 
   public override ObjectType Type => ObjectType.Powerup;
+  public abstract PowerupType PowerupType { get; } 
 
   public override object GetData()
   {

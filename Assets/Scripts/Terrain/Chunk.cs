@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Mathematics;
 using UnityEngine;
 
 [Serializable]
 public struct ChunkDifficulty
 {
-  [Range(1, 100)] 
+  [UnityEngine.Range(1, 100)] 
   [Tooltip("DO NOT set it to above 90.")]
   public float objectsDensityScale;  
 }
@@ -54,6 +55,7 @@ public class Chunk : MonoBehaviour
   [Header("Misc")]
   public ChunkObjectsManagerScriptable objectsManager;
   public ChunkSpritesManagerScriptable spritesManager;
+  public CustomChunkScriptable customChunkScriptable;
   public SpriteRenderer spriteRenderer;
   public List<ChunkObject> chunkObjects = new List<ChunkObject>();
   public List<ChunkItem> items = new List<ChunkItem>();
@@ -165,8 +167,9 @@ public class Chunk : MonoBehaviour
     }
     else
     {
-      SpawnNewObjects();
-      
+      // SpawnNewObjects();
+      SpawnCustomChunk(customChunkScriptable);
+
       // Draw background
       ChunkSpriteItem? spriteItem = PickSprite();
       if (spriteItem != null)
@@ -236,6 +239,42 @@ public class Chunk : MonoBehaviour
     // Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
     // spriteRenderer.color = color;
     // this.color = color;
+  }
+
+  private void SpawnCustomChunk(CustomChunkScriptable customChunk)
+  {
+    float spacing = customChunk.spacing;
+    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
+    ObjectType[] customChunkObjectTypes = customChunk.objectTypes;
+    
+    if (customChunk.values == null) return;
+    
+    int[] chunkValues = customChunk.values;
+    for (int i = 0; i < chunkValues.Length; i++)
+    {
+      int value = chunkValues[i];
+      if (value == -1) continue;
+
+      int2 coor = customChunk.GetIndices(i);
+
+      // Change the poisition due to coordinate start from top right
+      Vector2 spawnPosition = new Vector2(coor.x, customChunk.height - (coor.y + 1)) + chunkBottomLeft;
+
+      ObjectType objectType = customChunkObjectTypes[value];
+
+      ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(objectType);
+
+      ChunkObject o = chunkObjectsPool.pool.Get();
+
+      o.gameObject.transform.position = spawnPosition;
+      o.Chunk = this;
+
+      // Special case for coin, to create wave like 
+      if (objectType == ObjectType.Coin)
+        ((Coin)o).SetupAnimator((int)spawnPosition.x);
+
+      chunkObjects.Add(o);
+    }
   }
 
   private void SpawnExistingObjects(ChunkData data)

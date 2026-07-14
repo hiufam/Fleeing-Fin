@@ -66,24 +66,26 @@ public class CustomChunkInspector : Editor
         {
           int? value = matrix.Get(j, i);
           
-          ObjectType? element = value == null ? null : matrix.objectTypes[(int)value % length];
+          ObjectType? element = value == -1 ? null : matrix.objectTypes[(int)value % length];
 
           if (GUILayout.Button(
-            element != null ? element.ToString() : "Null",  
+            element != null ? element.ToString() : "",  
             GUILayout.Width(cellWidth), 
             GUILayout.Height(cellHeight)
           ))
           {
-            if (value != null)
+            if (value != -1)
             {
-              int? nextValue = (int)value + 1 >= length ? null : NextIndex((int)value);
+              int nextValue = (int)value + 1 >= length ? -1 : NextIndex((int)value);
               matrix.Set(j, i, nextValue);
             } 
             else
             {
-              int? nextValue = NextIndex(-1);
+              int nextValue = NextIndex(-1);
               matrix.Set(j, i, nextValue);
             }
+
+            EditorUtility.SetDirty(matrix);
           }
         }
 
@@ -100,17 +102,21 @@ public class CustomChunkInspector : Editor
 
   private void DrawResetButton()
   {
-  if (GUILayout.Button("Reset"))
+    if (GUILayout.Button("Reset"))
+    { 
       matrix.Reset();
+    }
   }
 
   private void DrawClearButton()
   {
     if (GUILayout.Button("Clear"))
+    {
       matrix.Clear();
+    }
   }
 
-  private int? NextIndex(int index)
+  private int NextIndex(int index)
   {
     int result = ++index % length;
     return result;

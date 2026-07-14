@@ -142,7 +142,6 @@ public class Shotgun : Weapon
       
       if (muzzleFlashTimer > muzzleFlashTime)
       {
-        Debug.Log("end");
         enableMuzzleFlash = false;
         muzzleSpriteRenderer.enabled = false;
 

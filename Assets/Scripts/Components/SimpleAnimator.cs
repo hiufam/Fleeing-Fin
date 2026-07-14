@@ -3,11 +3,11 @@ using UnityEngine;
 
 public class SimpleAnimator : MonoBehaviour
 {
-  [SerializeField] private Sprite[] frames;
   [SerializeField] private float framesPerSecond = 12f;
   [SerializeField] private SpriteRenderer spriteRenderer;
   [SerializeField] private bool isLoop = true;
   [SerializeField] private bool autoPlay = true;
+  public Sprite[] frames;
 
   public Action onEnd;
   public Action onFramePlayed;
@@ -20,6 +20,13 @@ public class SimpleAnimator : MonoBehaviour
   {
     timer = 0f;
     enabled = true;
+  }
+
+  public void ResetAndPlay(int startFrame = 0)
+  {
+    timer = 0f;
+    currentFrame = startFrame;
+    spriteRenderer.sprite = frames[currentFrame];
   }
 
   void Start()

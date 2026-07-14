@@ -51,10 +51,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
   objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   spritesManager: {fileID: 11400000, guid: da8ea5a4dc7bd1e44915b65e33313ffd, type: 2}
+  customChunkScriptable: {fileID: 11400000, guid: e519b122d79ab2e4d86242d5f108b458, type: 2}
   spriteRenderer: {fileID: 8574554792719719528}
   chunkObjects: []
   chunkDifficulties:
-  - objectsDensityScale: 50
+  - objectsDensityScale: 95
   - objectsDensityScale: 60
   - objectsDensityScale: 70
   - objectsDensityScale: 75
@@ -181,7 +182,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4522600078863707930}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9ab49fd1234ab1d4fae04c3fa2400ffa, type: 3}
   m_Name: 
