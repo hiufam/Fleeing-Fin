@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class RocketLaunchPadSpawner : MonoBehaviour
 {
+  public bool gameStart = false;
+
+  [Header("Object")]
   public Player player;
   public float spawnOffsetX = 100f;
   public float spawnOffsetY = 100f; 
@@ -24,6 +27,8 @@ public class RocketLaunchPadSpawner : MonoBehaviour
 
   void Update()
   {
+    if (!gameStart) return;
+
     UpdatePosition();
     UpdateSpawnTimer();
   }

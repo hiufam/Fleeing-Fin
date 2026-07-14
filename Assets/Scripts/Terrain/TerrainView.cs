@@ -14,10 +14,10 @@ public class ChunkCache
 
 public class TerrainView : MonoBehaviour
 {
+  public bool gameStart = false;
+
   [Header("Default Chunk Data")]
   [SerializeField] private Chunk chunkPrefab;
-  // Odd number only
-  // [SerializeField] private int chunkSize = 5; 
   [SerializeField] private int chunkWidth = 5; 
   [SerializeField] private int chunkHeight = 3; 
   
@@ -28,7 +28,6 @@ public class TerrainView : MonoBehaviour
   public int2 playerChunkIndex;
   public int nextCheckPointIndex;
   public int prevCheckPointIndex = 0;
-  public ChunkObjectsManagerScriptable objectsManager;
   public Shredder removalShredder;
   public List<ChunkData> chunksBuffer = new List<ChunkData>();
   // Default to caching 3x3 chunks
@@ -39,7 +38,9 @@ public class TerrainView : MonoBehaviour
   private int2? prevPlayerChunkIndex = null;
   private Player player;
   private Vector2 playerPos;
+  private ChunkObjectsManagerScriptable objectsManager;
   private ChallengeManager challengeManager;
+  private GameManager gameManager;
 
   // Singleton
   private static TerrainView instance;
@@ -66,6 +67,9 @@ public class TerrainView : MonoBehaviour
   {
     player = Player.GetPlayers()[0];
     challengeManager = ChallengeManager.Instance;
+    gameManager = GameManager.Instance;
+
+    objectsManager = gameManager.chunkObjectsManager;
 
     // chunksCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
     chunksCache = new ChunkCache[chunkWidth * chunkHeight];

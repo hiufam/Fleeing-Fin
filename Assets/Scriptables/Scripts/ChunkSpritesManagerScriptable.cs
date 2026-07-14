@@ -6,6 +6,7 @@ using UnityEngine;
 public class ChunkSprite {
   public int spawnWeight;
   public Sprite sprite;
+  public WallColliders WallColliders;
 }
 
 [CreateAssetMenu(fileName = "ChunkSpritesManagerScriptable", menuName = "Scriptable Objects/ChunkSpritesManagerScriptable")]

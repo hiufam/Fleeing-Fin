@@ -49,17 +49,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8ad2c53f8811143990538e8839010f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
-  objectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
-  spritesManager: {fileID: 11400000, guid: da8ea5a4dc7bd1e44915b65e33313ffd, type: 2}
-  customChunkScriptable: {fileID: 11400000, guid: e519b122d79ab2e4d86242d5f108b458, type: 2}
   spriteRenderer: {fileID: 8574554792719719528}
+  originChunkSprite: {fileID: 4989890973797926769, guid: bd54207242113844b918eb714086468f, type: 3}
   chunkObjects: []
-  chunkDifficulties:
-  - objectsDensityScale: 95
-  - objectsDensityScale: 60
-  - objectsDensityScale: 70
-  - objectsDensityScale: 75
-  - objectsDensityScale: 80
   x: 0
   y: 0
   isSafeZone: 0

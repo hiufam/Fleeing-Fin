@@ -30,11 +30,13 @@ public struct ChunkSpriteItem
 {
   public int weight;
   public Sprite sprite;
+  public WallColliders WallColliders;
 
-  public ChunkSpriteItem(int weight, Sprite sprite)
+  public ChunkSpriteItem(int weight, Sprite sprite, WallColliders WallColliders)
   {
     this.weight = weight;
     this.sprite = sprite;
+    this.WallColliders = WallColliders;
   }
 }
 
@@ -48,12 +50,14 @@ public class ChunkData
   public Color color;
   public ChunkObjectData[] chunkObjects;
   public Sprite sprite;
+  public WallColliders wallColliders;
 }
 
 public class Chunk : MonoBehaviour
 {
   [Header("Misc")]
   public SpriteRenderer spriteRenderer;
+  public Sprite originChunkSprite;
   public List<ChunkObject> chunkObjects = new List<ChunkObject>();
   public List<ChunkItem> items = new List<ChunkItem>();
   public List<ChunkSpriteItem> spriteItems = new List<ChunkSpriteItem>();
@@ -82,8 +86,10 @@ public class Chunk : MonoBehaviour
   private int saveZonePerChunks = 21; // Default value of 21
   private int chunkIndex;
   private Rect spriteRect = new Rect(4, 4, 192, 192);
+  private Vector2 center;
   private TerrainView terrainView;
   private GameManager gameManager;
+  private WallColliders wallColliders;
   private ChunkDifficulty[] chunkDifficulties;
   private ChunkObjectsManagerScriptable objectsManager;
   private ChunkSpritesManagerScriptable spritesManager;
@@ -116,7 +122,7 @@ public class Chunk : MonoBehaviour
     chunkIndex = (int)(transform.position.y / chunkHeight);
 
     SetupDifficulty();
-    InitWall();
+    InitWalls();
     InitObjects();
   }
 
@@ -148,38 +154,29 @@ public class Chunk : MonoBehaviour
       isSafeZone = isSafeZone,
       isChallenge = isChallenge,
       sprite = spriteRenderer.sprite,
+      wallColliders = wallColliders,
     };
   }
 
   public void CreateObjects(ChunkData data = null)
   {
+    if (isSafeZone && y == 0)
+      spriteRenderer.sprite = originChunkSprite;
+
     if (isSafeZone || isChallenge) return;
 
     chunkWidth += padding;
     chunkHeight += padding;
-
     
     if (data != null)
     {
-      SpawnExistingObjects(data);
-
-      // Draw existing background
-      if (data.sprite != null)
-      {
-        spriteRenderer.sprite = data.sprite;
-      }
+      SetupExistingObjects(data);
+      SetupExistingWall(data);
     }
     else
     {
-      SpawnNewObjects();
-      // SpawnCustomChunk(customChunkScriptable);
-
-      // Draw background
-      ChunkSpriteItem? spriteItem = PickSprite();
-      if (spriteItem != null)
-      {
-        spriteRenderer.sprite = spriteItem.Value.sprite;
-      }
+      SetupNewObjects();
+      SetupNewWall();
     }
   }
 
@@ -194,13 +191,13 @@ public class Chunk : MonoBehaviour
     }
   }
 
-  private void InitWall()
+  private void InitWalls()
   {
     if (spritesManager)
     {
       spritesManager.chunkSprites.ForEach((o) =>
       {
-        spriteItems.Add(new ChunkSpriteItem(o.spawnWeight, o.sprite));
+        spriteItems.Add(new ChunkSpriteItem(o.spawnWeight, o.sprite, o.WallColliders));
       });
     }
   }
@@ -215,7 +212,7 @@ public class Chunk : MonoBehaviour
     minimumDistanceBetweenObjects = Mathf.Max(20f * (1f - chunkDifficulty.objectsDensityScale / 100f), 0.1f);
   }
 
-  private void SpawnNewObjects()
+  private void SetupNewObjects()
   {
     Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
 
@@ -243,6 +240,21 @@ public class Chunk : MonoBehaviour
     // Color color = new Color(UnityEngine.Random.Range(0F,1F), UnityEngine.Random.Range(0, 1F), UnityEngine.Random.Range(0, 1F), 0.68f);
     // spriteRenderer.color = color;
     // this.color = color;
+  }
+
+  private void SetupNewWall()
+  {
+    // Draw background
+    ChunkSpriteItem? spriteItem = PickSprite();
+    spriteRenderer.sprite = spriteItem.Value.sprite;
+
+    wallColliders = spriteItem.Value.WallColliders;
+    if (wallColliders != null)
+    {
+      WallColliders wallCollidersInstance = Instantiate(wallColliders, Vector2.zero, Quaternion.identity);
+      wallCollidersInstance.transform.SetParent(transform);
+      wallCollidersInstance.transform.localPosition = new Vector2(rectTransform.rect.width / 2, rectTransform.rect.height / 2);
+    }
   }
 
   private void SpawnCustomChunk(CustomChunkScriptable customChunk)
@@ -281,7 +293,25 @@ public class Chunk : MonoBehaviour
     }
   }
 
-  private void SpawnExistingObjects(ChunkData data)
+  private void SetupExistingWall(ChunkData data)
+  {
+    // Draw existing background
+    if (data.sprite != null)
+    {
+      spriteRenderer.sprite = data.sprite;
+    }
+
+    if (data.wallColliders != null)
+    {
+      wallColliders = data.wallColliders;
+
+      WallColliders wallCollidersInstance = Instantiate(wallColliders, Vector2.zero, Quaternion.identity);
+      wallCollidersInstance.transform.SetParent(transform);
+      wallCollidersInstance.transform.localPosition = new Vector2(rectTransform.rect.width / 2, rectTransform.rect.height / 2);
+    }
+  }
+
+  private void SetupExistingObjects(ChunkData data)
   {
     ChunkObjectData[] objectData = data.chunkObjects;
     List<Items> prefabItems = objectsManager.items;

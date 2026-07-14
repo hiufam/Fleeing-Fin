@@ -3,6 +3,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
   public int difficulty = 0;
+  public bool gameStart = false;
 
   [Header("Chunk")]
   public ChunkDifficulty[] chunkDifficulties;

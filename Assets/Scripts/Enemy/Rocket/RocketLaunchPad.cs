@@ -10,6 +10,7 @@ public class RocketLaunchPad : Enemy
   public AnimationCurve animationCurve;
 
   public bool enableAim = true;
+  public bool isActivated = false;
   public float speed = 10f;
   public float speedModifier = 50f;
   public float attackTime = 1f;
@@ -24,7 +25,6 @@ public class RocketLaunchPad : Enemy
   private Transform playerTransform;
   private Player player;
   private RocketPool rocketPool;
-  private bool isActivated = false;
   private bool destinationReached = false;
   private bool attacked = false;
   private float distanceTotal;
