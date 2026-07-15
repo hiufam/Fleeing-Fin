@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
   [Header("Chunk")]
   public ChunkDifficulty[] chunkDifficulties;
   public ChunkObjectsManagerScriptable chunkObjectsManager;
+  public NPCManagerScriptable NPCManager;
   public ChunkSpritesManagerScriptable chunkSpritesManager;
   public CustomChunkScriptable customChunkScriptable;
 

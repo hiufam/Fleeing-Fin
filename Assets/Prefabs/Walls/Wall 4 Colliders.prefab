@@ -245,6 +245,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da6ec7c405dadc14fab4d7426078fe70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallNPCZone
+  colliders:
+  - {fileID: 7666980439699601983}
+  - {fileID: 9214316915313591140}
+  - {fileID: 3471094386597361952}
 --- !u!1 &6231311800294994738
 GameObject:
   m_ObjectHideFlags: 0

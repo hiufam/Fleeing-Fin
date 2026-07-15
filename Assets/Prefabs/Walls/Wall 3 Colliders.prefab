@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 2858821576085433438}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.81, y: 1.94, z: 0}
+  m_LocalPosition: {x: 1.81, y: 1.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -66,7 +66,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.3}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -76,7 +76,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 7, y: 0.3}
+  m_Size: {x: 7, y: 0.4}
   m_EdgeRadius: 0
 --- !u!1 &6014357722310046663
 GameObject:
@@ -184,6 +184,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da6ec7c405dadc14fab4d7426078fe70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallNPCZone
+  colliders:
+  - {fileID: 7666980439699601983}
+  - {fileID: 9214316915313591140}
 --- !u!1 &9112023195187802532
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,7 +213,7 @@ Transform:
   m_GameObject: {fileID: 9112023195187802532}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.062, y: -2.393, z: 0}
+  m_LocalPosition: {x: -0.062, y: -2.448, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -260,5 +263,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 11, y: 0.3}
+  m_Size: {x: 11, y: 0.4}
   m_EdgeRadius: 0

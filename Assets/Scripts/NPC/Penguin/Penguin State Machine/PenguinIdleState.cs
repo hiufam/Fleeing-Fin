@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class PenguinIdleState : State
 {
-  private static readonly int PenguinIdleHash = Animator.StringToHash("Penguin_Idle");
   private Penguin penguin;
   private float idleTimer;
   private float idleMaxTime;
@@ -18,7 +17,7 @@ public class PenguinIdleState : State
   public override void OnEnter()
   {
     idleMaxTime = Random.Range(penguin.idleTime.x, penguin.idleTime.y);
-    animator.Play(PenguinIdleHash);
+    animator.Play(Penguin.PenguinIdleHash);
     idleTimer = 0f;
   }
 

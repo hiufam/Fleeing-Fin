@@ -122,12 +122,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Penguin
   speed: 3
+  skins:
+  - {fileID: -6873895679171451485, guid: 63adf61c21663324d8312b9a9ad430a3, type: 3}
+  - {fileID: 6469596102572431289, guid: e85a1c09d6186224e99a664cb6eb988c, type: 3}
   idleTime:
-    x: 1
-    y: 2
+    x: 2
+    y: 5
   wanderTime:
     x: 2
-    y: 3
+    y: 5
   spriteRenderer: {fileID: 172959867140481111}
   animator: {fileID: 6616821468271014112}
 --- !u!95 &6616821468271014112
@@ -141,7 +144,7 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: accadc1b80227a34c88aac4a70581f44, type: 2}
-  m_CullingMode: 2
+  m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0

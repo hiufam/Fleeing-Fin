@@ -61,6 +61,7 @@ public class Chunk : MonoBehaviour
   public List<ChunkObject> chunkObjects = new List<ChunkObject>();
   public List<ChunkItem> items = new List<ChunkItem>();
   public List<ChunkSpriteItem> spriteItems = new List<ChunkSpriteItem>();
+  public Vector2 npcSpawnOffset = new Vector2(0, 2);
 
   [Header("Object")]
   public int x;
@@ -87,12 +88,15 @@ public class Chunk : MonoBehaviour
   private int chunkIndex;
   private Rect spriteRect = new Rect(4, 4, 192, 192);
   private Vector2 center;
+  private Vector2 offset;
   private TerrainView terrainView;
   private GameManager gameManager;
   private WallColliders wallColliders;
+  private Collider2D[] colliders;
   private ChunkDifficulty[] chunkDifficulties;
   private ChunkObjectsManagerScriptable objectsManager;
   private ChunkSpritesManagerScriptable spritesManager;
+  private NPCManagerScriptable NPCManager;
   private CustomChunkScriptable customChunkScriptable;
   
   public void OnDestroy()
@@ -118,17 +122,20 @@ public class Chunk : MonoBehaviour
     chunkDifficulties = gameManager.chunkDifficulties;
     objectsManager = gameManager.chunkObjectsManager;
     spritesManager = gameManager.chunkSpritesManager;
+    NPCManager = gameManager.NPCManager;
 
     chunkIndex = (int)(transform.position.y / chunkHeight);
 
     SetupDifficulty();
     InitWalls();
     InitObjects();
+
+    offset = new Vector2(rectTransform.rect.width / 2, rectTransform.rect.height / 2);
+    center = (Vector2)rectTransform.position + offset;
   }
 
   void Start()
   {
-
     int chunkColorIndex = Mathf.Abs(chunkIndex / saveZonePerChunks) % 5;
 
     // wallRenderer.material.SetVector("_TargetColor", wallColors[chunkColorIndex]);
@@ -177,6 +184,7 @@ public class Chunk : MonoBehaviour
     {
       SetupNewObjects();
       SetupNewWall();
+      SetupNewNPCs();
     }
   }
 
@@ -229,7 +237,7 @@ public class Chunk : MonoBehaviour
       
       ChunkObject o = chunkObjectsPool.pool.Get();
 
-      o.gameObject.transform.position = spawnPosition;
+      o.transform.position = spawnPosition;
       o.Chunk = this;
       o.LoadInitScriptableData(ChunkItem.Value.initScriptableData);
 
@@ -253,7 +261,28 @@ public class Chunk : MonoBehaviour
     {
       WallColliders wallCollidersInstance = Instantiate(wallColliders, Vector2.zero, Quaternion.identity);
       wallCollidersInstance.transform.SetParent(transform);
-      wallCollidersInstance.transform.localPosition = new Vector2(rectTransform.rect.width / 2, rectTransform.rect.height / 2);
+      wallCollidersInstance.transform.localPosition = offset;
+    
+      colliders = wallColliders.colliders;
+    }
+  }
+
+  private void SetupNewNPCs()
+  {
+    if (colliders != null)
+    {
+      foreach (Collider2D collider in colliders)
+      {
+        Vector2 spawnPostion = center + (Vector2)collider.bounds.center + npcSpawnOffset;
+
+        ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(ObjectType.NPC);
+        ChunkObject o = chunkObjectsPool.pool.Get();
+
+        o.transform.position = spawnPostion;
+        o.Chunk = this;
+
+        chunkObjects.Add(o);
+      }
     }
   }
 
@@ -282,7 +311,7 @@ public class Chunk : MonoBehaviour
 
       ChunkObject o = chunkObjectsPool.pool.Get();
 
-      o.gameObject.transform.position = spawnPosition;
+      o.transform.position = spawnPosition;
       o.Chunk = this;
 
       // Special case for coin, to create wave like 
@@ -308,6 +337,8 @@ public class Chunk : MonoBehaviour
       WallColliders wallCollidersInstance = Instantiate(wallColliders, Vector2.zero, Quaternion.identity);
       wallCollidersInstance.transform.SetParent(transform);
       wallCollidersInstance.transform.localPosition = new Vector2(rectTransform.rect.width / 2, rectTransform.rect.height / 2);
+    
+      colliders = wallColliders.colliders;
     }
   }
 
@@ -323,7 +354,7 @@ public class Chunk : MonoBehaviour
       ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(od.type);
       ChunkObject o = chunkObjectsPool.pool.Get();
 
-      o.gameObject.transform.position = new Vector2(od.position.x, od.position.y);
+      o.transform.position = new Vector2(od.position.x, od.position.y);
       o.Chunk = this;
       chunkObjects.Add(o);
 

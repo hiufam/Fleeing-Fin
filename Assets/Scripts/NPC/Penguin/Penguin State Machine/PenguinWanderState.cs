@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class PenguinWanderState : State
 {
-  private static readonly int PenguinMoveHash = Animator.StringToHash("Penguin_Move");
   private Penguin penguin;
   private PenguinPlatform platform;
   private float maxWanderTime;
@@ -30,7 +29,7 @@ public class PenguinWanderState : State
   public override void OnEnter()
   {
     maxWanderTime = Random.Range(penguin.wanderTime.x, penguin.wanderTime.y);
-    animator.Play(PenguinMoveHash);
+    animator.Play(Penguin.PenguinMoveHash);
     platform = penguin.penguinPlatform;
     int directionInt = Random.Range(0, 2);
 
