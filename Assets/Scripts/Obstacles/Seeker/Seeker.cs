@@ -37,7 +37,6 @@ public class Seeker : ChunkObject
   public SeekerSeekingState seekingState;
 
   public override ObjectType Type => ObjectType.Seeker;
-  public override Chunk Chunk {get; set;}
 
   [Header("Debugging")]
   public bool enableDebugger = false;

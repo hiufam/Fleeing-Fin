@@ -142,6 +142,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc79ad3ec92455243a98f7487fe3aa7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleAnimator
+  framesPerSecond: 12
+  spriteRenderer: {fileID: 1948416888073837176}
+  isLoop: 0
+  autoPlay: 0
   frames:
   - {fileID: 2630016207165314764, guid: 631c374be4d38a743a8ac6a26c455253, type: 3}
   - {fileID: 6737896513251287610, guid: 631c374be4d38a743a8ac6a26c455253, type: 3}
@@ -150,10 +154,6 @@ MonoBehaviour:
   - {fileID: -5433004706855132494, guid: 631c374be4d38a743a8ac6a26c455253, type: 3}
   - {fileID: 2160756853358219808, guid: 631c374be4d38a743a8ac6a26c455253, type: 3}
   - {fileID: 0}
-  framesPerSecond: 12
-  spriteRenderer: {fileID: 1948416888073837176}
-  isLoop: 0
-  autoPlay: 0
 --- !u!114 &3019734053432165970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -904,7 +904,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1266930159
   m_SortingLayer: 4
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4484936144504385854, guid: ffe49500ccce7a84fa622b6eea00a27d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

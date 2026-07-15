@@ -46,7 +46,6 @@ public class Sweeper : ChunkObject
   private bool finalSpin = false;
 
   public override ObjectType Type =>  ObjectType.Sweeper;
-  public override Chunk Chunk {get; set;}
 
   public override object GetData()
   {

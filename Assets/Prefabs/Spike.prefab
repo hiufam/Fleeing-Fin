@@ -190,7 +190,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1266930159
   m_SortingLayer: 4
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 531263988131465862, guid: 206b61190a429c44e9099c1d8893f52f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -263,9 +263,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc79ad3ec92455243a98f7487fe3aa7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleAnimator
+  framesPerSecond: 12
+  spriteRenderer: {fileID: 4991855089126360776}
+  isLoop: 1
+  autoPlay: 1
   frames:
   - {fileID: 531263988131465862, guid: 206b61190a429c44e9099c1d8893f52f, type: 3}
   - {fileID: 474464007772593572, guid: 206b61190a429c44e9099c1d8893f52f, type: 3}
   - {fileID: -1505750485313737014, guid: 206b61190a429c44e9099c1d8893f52f, type: 3}
-  framesPerSecond: 12
-  spriteRenderer: {fileID: 4991855089126360776}

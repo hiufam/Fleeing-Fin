@@ -85,7 +85,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1266930159
   m_SortingLayer: 4
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7293391512428932423, guid: d55af3925a1a77e4aa5644c8ce010a45, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -184,6 +184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   maxHealth: 6
   isInvulnerable: 0
+  isDead: 0
 --- !u!114 &4071192615124967208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,6 +202,7 @@ MonoBehaviour:
   fakeShadow: {fileID: 1624994097247502964}
   isDisabled: 0
   despawnTimeAfterDisabled: 5
+  initLocalPosition: {x: 0, y: 0}
 --- !u!114 &5177295204763883497
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -14,11 +14,12 @@ public enum ObjectType
   CoinBundle,
   Coin,
   Powerup,
+  NPC,
 }
 
 public abstract class ChunkObject : MonoBehaviour
 {
-  public abstract Chunk Chunk { get; set; }
+  public Chunk Chunk { get; set; }
   public abstract ObjectType Type { get; } 
   public abstract object GetData();
   public abstract void LoadData(object data);

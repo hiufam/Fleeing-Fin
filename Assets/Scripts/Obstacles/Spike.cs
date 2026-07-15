@@ -4,7 +4,6 @@ public class Spike : ChunkObject
 {
   public float damage = 1f;
   public override ObjectType Type => ObjectType.Spike;
-  public override Chunk Chunk {get; set;}
 
   void OnTriggerEnter2D(Collider2D collision)
   {

@@ -9,9 +9,6 @@ public enum PowerupType
 public abstract class Powerup : ChunkObject
 {
   public float duration = 1f;
-
-  public override Chunk Chunk {get; set;}
-
   public override ObjectType Type => ObjectType.Powerup;
   public abstract PowerupType PowerupType { get; } 
 
