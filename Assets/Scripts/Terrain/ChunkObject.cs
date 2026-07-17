@@ -18,11 +18,20 @@ public enum ObjectType
 
 public abstract class ChunkObject : MonoBehaviour
 {
+  public bool active = true;
   public Chunk Chunk { get; set; }
   public abstract ObjectType Type { get; } 
   public abstract object GetData();
   public abstract void LoadData(object data);
   public abstract void LoadInitScriptableData(object data);
+  public virtual void Enable()
+  {
+    active = true;
+  }
+  public virtual void Disable()
+  {
+    active = false;
+  }
 
   protected TerrainView terrainView;
   protected ObjectPool<ChunkObject> chunkObjectsPool;

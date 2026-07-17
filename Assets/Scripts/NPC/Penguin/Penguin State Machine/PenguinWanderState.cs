@@ -28,6 +28,8 @@ public class PenguinWanderState : State
 
   public override void OnEnter()
   {
+    if (!penguin.gameObject.activeSelf) return;
+
     maxWanderTime = Random.Range(penguin.wanderTime.x, penguin.wanderTime.y);
     animator.Play(Penguin.PenguinMoveHash);
     platform = penguin.penguinPlatform;

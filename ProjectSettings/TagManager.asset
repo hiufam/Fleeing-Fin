@@ -62,6 +62,9 @@ TagManager:
   - name: UI
     uniqueID: 2717503879
     locked: 0
+  - name: Camera
+    uniqueID: 3355273885
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

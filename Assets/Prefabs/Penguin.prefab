@@ -49,10 +49,10 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 6251d788d9271944f87015d51969d8e3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -62,7 +62,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 0
 --- !u!61 &885061880676898436
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -121,6 +121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccc504b4d54889e4fb7922f7dc8ba1c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Penguin
+  active: 1
   speed: 3
   skins:
   - {fileID: -6873895679171451485, guid: 63adf61c21663324d8312b9a9ad430a3, type: 3}

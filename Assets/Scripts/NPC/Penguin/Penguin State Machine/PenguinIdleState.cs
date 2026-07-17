@@ -16,6 +16,8 @@ public class PenguinIdleState : State
 
   public override void OnEnter()
   {
+    if (!penguin.gameObject.activeSelf) return;
+
     idleMaxTime = Random.Range(penguin.idleTime.x, penguin.idleTime.y);
     animator.Play(Penguin.PenguinIdleHash);
     idleTimer = 0f;
@@ -33,6 +35,8 @@ public class PenguinIdleState : State
 
     if (idleTimer > idleMaxTime)
     {
+      if (!penguin.active) return;
+
       idleTimer = 0f;
       stateContext.TransitionTo(penguin.wanderState);
     }

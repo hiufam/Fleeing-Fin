@@ -57,11 +57,24 @@ public class Penguin : NPC
 
   void FixedUpdate()
   {
+    if (!active) return;
     stateContext.FixedUpdateState();
+  }
+
+  void OnEnable()
+  {
+    Enable();
+  }
+
+  void OnDisable()
+  {
+    Disable();
   }
 
   void OnCollisionEnter2D(Collision2D collision)
   {
+    if (!active) return;
+
     GameObject gameObject = collision.gameObject;
     if (gameObject.layer == 0) // Default Layer
     {
@@ -102,6 +115,12 @@ public class Penguin : NPC
 
     skinIndex = pData.skinIndex;
     spriteRenderer.sprite = skins[skinIndex];
+  }
+
+  public override void Disable()
+  {
+    base.Disable();
+    stateContext.TransitionTo(idleState);
   }
 
   private void PickSkin()

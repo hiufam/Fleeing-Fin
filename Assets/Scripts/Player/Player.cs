@@ -11,9 +11,11 @@ public class Player : MonoBehaviour
   [SerializeField] private float damageInvulnerabilityTime = 2f;
   [SerializeField] private float damageFreezeTime = 0.2f;
 
+  public bool startGame = false;
   public float speed = 1;
   public Transform itemMount;
   public Transform arm;
+  public Aquarium aquarium;
 
   public Shotgun shotgun;
   public Weapon altWeapon;
@@ -42,6 +44,7 @@ public class Player : MonoBehaviour
   private PlayerInput playerInput;
   private HealthComponent healthComponent;
   private DamageFlash damageFlash;
+  private SpriteRenderer spriteRenderer;
   private float damageInvulnerabilityTimer = 0f;
 
   static private Player[] players = new Player[1];
@@ -67,6 +70,7 @@ public class Player : MonoBehaviour
     playerInput = GetComponent<PlayerInput>();
     rb = GetComponent<Rigidbody2D>();
     cl = GetComponent<Collider2D>();
+    spriteRenderer = GetComponent<SpriteRenderer>();
     sprite = GetComponent<SpriteRenderer>();
     healthComponent = GetComponent<HealthComponent>();
     damageFlash = GetComponent<DamageFlash>();
@@ -163,6 +167,13 @@ public class Player : MonoBehaviour
 
   private void OnAttack(InputValue inputValue)
   {
+    if (!startGame)
+    {
+      aquarium.Explode();
+      startGame = true;
+      spriteRenderer.sortingLayerName = "Player"; 
+    }
+
     if (playerInput.currentControlScheme == "Gamepad")
     {
       lookVector = mobileLookVector;

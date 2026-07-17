@@ -16,6 +16,12 @@ public class SimpleAnimator : MonoBehaviour
   private float timer;
   private int frameLength;
 
+  public void Stop()
+  {
+    enabled = false;
+    timer = 0f;    
+  }
+
   public void Play()
   {
     timer = 0f;
