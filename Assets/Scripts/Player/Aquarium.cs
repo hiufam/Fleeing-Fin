@@ -1,28 +1,56 @@
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Animations;
 
 public class Aquarium : MonoBehaviour
 {
+  [Header("Particles")]
+  [SerializeField] private ParticleSystem explostionParticles;
+  [SerializeField] private ParticleSystem smokeTrailingParticles;
+  [SerializeField] private ParticleSystem waterParticles;
+  
+  [Header("Object")]
   public Shockwave shockwave;
   public Sprite damagedSprite;
   public SpriteRenderer backgroundSpriteRenderer;
-  public ParticleSystem explostionParticles;
-  public ParticleSystem waterParticles;
+
+  public GameObject[] debris;
 
   private SpriteRenderer spriteRenderer;
   private SimpleAnimator animator;
   private ParticleSystem waterParticlesInstance;
+  private ParticleSystem[] smokeParticlesInstances;
   private Vector3 time2Scale = new Vector3(2, 2, 1);
+  private Vector3[] debrisOrigins;
+
 
   void Awake()
   {
     spriteRenderer = GetComponent<SpriteRenderer>();
     animator = GetComponent<SimpleAnimator>();
+  
+    debrisOrigins = debris.Select(o => o.transform.position).ToArray();
+    smokeParticlesInstances = new ParticleSystem[debris.Length];
+  }
+
+  public void Reset()
+  {
+    for (int i = 0; i < debris.Length; i++)
+    {
+      var item = debris[i];
+      item.SetActive(false);
+      item.transform.position = debrisOrigins[i];
+    }
   }
 
   public void Explode()
   {
-    shockwave.CallShockWave();
+    foreach (var item in debris)
+    {
+      item.SetActive(true);
+      SpawnSmokeTrailingParticles(item.transform);
+    }
+
     spriteRenderer.sprite = damagedSprite;
     spriteRenderer.color = Color.gray;
     backgroundSpriteRenderer.enabled = false;
@@ -32,6 +60,8 @@ public class Aquarium : MonoBehaviour
     SpawnExplosionParticles(transform.position, time2Scale);
     SpawnExplosionParticles((Vector2)transform.position + Vector2.left);
     SpawnExplosionParticles((Vector2)transform.position + Vector2.right);
+    
+    shockwave.CallShockWave();
   }  
 
   private void SpawnExplosionParticles(Vector2 pos, Vector3? scale = null)
@@ -44,5 +74,12 @@ public class Aquarium : MonoBehaviour
   private void SpawnWaterParticles()
   {
     waterParticlesInstance = Instantiate(waterParticles, transform.position, Quaternion.identity);
+  }
+
+  private void SpawnSmokeTrailingParticles(Transform parent)
+  {
+    ParticleSystem instance = Instantiate(smokeTrailingParticles, parent.position, Quaternion.identity);
+    instance.transform.SetParent(parent);
+    smokeParticlesInstances.Append(instance);
   }
 }
