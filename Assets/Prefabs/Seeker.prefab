@@ -178,7 +178,7 @@ GameObject:
   - component: {fileID: 3336716237988403685}
   - component: {fileID: 5854967394429168525}
   - component: {fileID: 4986824929658874355}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Health Display
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -461,7 +461,7 @@ GameObject:
   - component: {fileID: 8291520912523717474}
   - component: {fileID: 3468233292392699698}
   - component: {fileID: 3971043863888133920}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Attack Display
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -642,7 +642,7 @@ GameObject:
   - component: {fileID: 8107045592260356875}
   - component: {fileID: 8723909445655970726}
   - component: {fileID: 613984479022147273}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ID Display
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -991,6 +991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be4c46b4097e6ad4e9e873084d7b3d3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seeker
+  active: 1
   explosionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
   smokeTrailingParticles: {fileID: 80181981155174402, guid: eb6fe0d916461554293a92f42127a2f0, type: 3}
   debrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
@@ -1113,7 +1114,7 @@ GameObject:
   - component: {fileID: 6954933810145548914}
   - component: {fileID: 2928465517106331990}
   - component: {fileID: 234870929613746189}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Despawning Display
   m_TagString: Untagged
   m_Icon: {fileID: 0}

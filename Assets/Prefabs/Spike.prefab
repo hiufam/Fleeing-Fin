@@ -218,7 +218,7 @@ CircleCollider2D:
     m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 247
+    m_Bits: 246
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -250,7 +250,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dedc4f6d07c5fd46b54e85f28eb73f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Script
+  active: 1
   damage: 1
+  disabledSprite: {fileID: 3882063179382932527, guid: 3c24d58e9bc018646ab3c2a8937fcca7, type: 3}
 --- !u!114 &-9022308355952304652
 MonoBehaviour:
   m_ObjectHideFlags: 0

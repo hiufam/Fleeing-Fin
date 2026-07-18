@@ -19,7 +19,6 @@ public class Seeker : ChunkObject
   [Header("Object")]  
   [SerializeField] private SeekerElectricWave seekerElectricWave;
 
-  public bool isDisabled = false;
   public float speed = 5f;
   public float damage = 1f;
   public float attackCountDown = 3f;
@@ -60,7 +59,7 @@ public class Seeker : ChunkObject
 
   void OnEnable()
   {
-    Init();
+    Enable();
   }
 
   // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -85,18 +84,7 @@ public class Seeker : ChunkObject
     rb = GetComponent<Rigidbody2D>();
     spriteRenderer = GetComponent<SpriteRenderer>();
 
-    healthComponent.OnNoHealth = () =>
-    {
-      RemoveFromPool();
-      RemoveFromChunk();
-
-      SpawnExplosionParticles();
-      SpawnDebisParticles();
-
-      damageFlash.ResetFlash();
-      timerFlash.ResetFlash();
-    };
-
+    healthComponent.OnNoHealth = DisableForDeath;
     healthComponent.OnLoseHealth = (source) =>
     {
       if (!gameObject.activeSelf) return;
@@ -161,10 +149,11 @@ public class Seeker : ChunkObject
     AttackCountDownUpdate();
   }
 
-  private void Init()
+  public override void Enable()
   {
+    base.Enable();
+    
     despawnTimer = 0f;
-    isDisabled = false;
 
     rb.bodyType = RigidbodyType2D.Static;
     healthComponent.ResetHealth();
@@ -182,9 +171,14 @@ public class Seeker : ChunkObject
     ResetAttack();
   }
 
+  public override void Disable()
+  {
+    DisableForDeath();
+  }
+
   private void UpdateDespawnTimer()
   {
-    if (!isDisabled) return;
+    if (active) return;
 
     despawnTimer += Time.deltaTime;
     if (despawnTimer > despawnTimeAfterDisabled)
@@ -196,7 +190,7 @@ public class Seeker : ChunkObject
   // If entity move to different CACHED chunk, update its chunk and itself
   private void UpdateChunkPosition()
   {
-    if (hasAttacked || isDisabled) return;
+    if (hasAttacked || !active) return;
 
     int2 indices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
     if (Chunk != null && (indices.x != Chunk.x || indices.y != Chunk.y))
@@ -242,9 +236,23 @@ public class Seeker : ChunkObject
     }
   }
 
+  private void DisableForDeath()
+  {
+    base.Disable();
+
+    RemoveFromPool();
+    RemoveFromChunk();
+
+    SpawnExplosionParticles();
+    SpawnDebisParticles();
+
+    damageFlash.ResetFlash();
+    timerFlash.ResetFlash(); 
+  }
+
   private void DisableAfterAttack()
   {
-    isDisabled = true;
+    base.Disable();
 
     healthComponent.SetHealth(0);
     spriteRenderer.color = Color.gray;

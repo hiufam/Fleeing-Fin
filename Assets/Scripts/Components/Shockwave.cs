@@ -22,7 +22,7 @@ public class Shockwave : MonoBehaviour
   void OnTriggerEnter2D(Collider2D collision)
   {
     float forceValue = 1000f;
-    float torqueValue = 100f;
+    float torqueValue = 200f;
 
     Vector2 forceDirection = (collision.transform.position - transform.position).normalized;
     GameObject go = collision.gameObject;
