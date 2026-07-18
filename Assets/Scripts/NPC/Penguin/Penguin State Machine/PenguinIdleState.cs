@@ -35,8 +35,6 @@ public class PenguinIdleState : State
 
     if (idleTimer > idleMaxTime)
     {
-      if (!penguin.active) return;
-
       idleTimer = 0f;
       stateContext.TransitionTo(penguin.wanderState);
     }

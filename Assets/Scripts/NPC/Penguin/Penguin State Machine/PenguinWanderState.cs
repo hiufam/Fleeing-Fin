@@ -3,7 +3,7 @@ using UnityEngine;
 public class PenguinWanderState : State
 {
   private Penguin penguin;
-  private PenguinPlatform platform;
+  private PenguinPlatform? platform;
   private float maxWanderTime;
   private float edgeThreshold = 1f;
   private float wanderTime = 0f;
@@ -45,9 +45,12 @@ public class PenguinWanderState : State
       direction = Vector2.left;
       penguin.transform.localScale = scaleLeft;
     }
-
-    minEdge = platform.min.x + edgeThreshold;
-    maxEdge = platform.max.x - edgeThreshold;
+    
+    if (platform != null)
+    {
+      maxEdge = platform.Value.max.x - edgeThreshold;
+      minEdge = platform.Value.min.x + edgeThreshold;
+    }
 
     wanderTime = 0f;
   }
@@ -81,7 +84,6 @@ public class PenguinWanderState : State
 
     if (wanderTime > maxWanderTime)
     {
-
       wanderTime = 0f;
       stateContext.TransitionTo(penguin.idleState);
     }

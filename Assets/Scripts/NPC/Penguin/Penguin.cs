@@ -1,3 +1,5 @@
+using System.Collections;
+using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -15,16 +17,20 @@ public struct PenguinPlatform
 
 public class Penguin : NPC
 {
+  [Header("Object")]
   public float speed = 2f;
   public Sprite[] skins;
+  public SpriteRenderer spriteRenderer;
+  public Animator animator;
 
   [Header("State Machine")]
   public float2 idleTime = new float2(1, 2);
   public float2 wanderTime = new float2(2, 3);
 
-  [Header("Object")]
-  public SpriteRenderer spriteRenderer;
-  public Animator animator;
+  [Header("Debugger")]
+  public bool isDebugging = false;
+  public TextMeshPro activeTextDisplay;
+  public TextMeshPro stateTextDisplay;
 
   public StateContext stateContext;
   public PenguinIdleState idleState;
@@ -32,9 +38,9 @@ public class Penguin : NPC
   public static readonly int PenguinIdleHash = Animator.StringToHash("Penguin_Idle");
   public static readonly int PenguinMoveHash = Animator.StringToHash("Penguin_Move");
 
-
   private int skinIndex = 0;
-  public PenguinPlatform penguinPlatform;
+  private float despawnTime = 10f;
+  public PenguinPlatform? penguinPlatform;
   private Collider2D penguinPlatformCollider;
   private Rigidbody2D rb;
   private Transform spriteTransform;
@@ -52,13 +58,29 @@ public class Penguin : NPC
     spriteTransform = spriteRenderer.transform;
 
     PickSkin();
+
+    if (isDebugging)
+    {
+      activeTextDisplay.gameObject.SetActive(true);
+      stateTextDisplay.gameObject.SetActive(true);
+    }
   }
 
 
   void FixedUpdate()
   {
-    if (!active) return;
-    stateContext.FixedUpdateState();
+    if (active)
+    {
+      stateContext.FixedUpdateState();
+    }
+
+    if (isDebugging)
+    {
+      activeTextDisplay.text = active.ToString();
+
+      if (stateContext.state != null)
+        stateTextDisplay.text = stateContext.state.ToString();
+    }
   }
 
   void OnEnable()
@@ -117,10 +139,33 @@ public class Penguin : NPC
     spriteRenderer.sprite = skins[skinIndex];
   }
 
+  public override void Enable()
+  {
+    base.Enable();
+
+    animator.speed = 1f;
+    transform.rotation = Quaternion.identity;
+    rb.angularVelocity = 0f;
+    rb.linearVelocity = Vector2.zero;
+  }
+
   public override void Disable()
   {
     base.Disable();
-    stateContext.TransitionTo(idleState);
+
+    animator.speed = 0f;
+    penguinPlatform = null;
+  }
+
+  public override void Destruct()
+  {
+    base.Destruct();
+
+    Disable();
+    StartCoroutine(Despawn());
+
+    if (Chunk != null)
+      RemoveFromChunk();
   }
 
   private void PickSkin()
@@ -135,4 +180,16 @@ public class Penguin : NPC
     }
   }
 
+  private IEnumerator Despawn()
+  {
+    float elapsedTime = 0f;
+
+    while(elapsedTime < despawnTime)
+    {
+      elapsedTime += Time.deltaTime;
+      yield return null;
+    }
+
+    RemoveFromPool();
+  }
 }

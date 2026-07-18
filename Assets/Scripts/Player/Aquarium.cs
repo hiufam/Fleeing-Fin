@@ -43,7 +43,7 @@ public class Aquarium : MonoBehaviour
     }
   }
 
-  public void Explode()
+  public void Explode(Player player)
   {
     foreach (var item in debris)
     {
@@ -56,6 +56,8 @@ public class Aquarium : MonoBehaviour
     backgroundSpriteRenderer.enabled = false;
     animator.Stop();
 
+    EjectPlayer(player);
+
     SpawnWaterParticles();
     SpawnExplosionParticles(transform.position, time2Scale);
     SpawnExplosionParticles((Vector2)transform.position + Vector2.left);
@@ -63,6 +65,15 @@ public class Aquarium : MonoBehaviour
     
     shockwave.CallShockWave();
   }  
+
+  private void EjectPlayer(Player player)
+  {
+    if (player.TryGetComponent(out Rigidbody2D rigidbody2D))
+    {
+      rigidbody2D.simulated = true;
+      rigidbody2D.AddForce(Vector2.up * 1000f);
+    }
+  }
 
   private void SpawnExplosionParticles(Vector2 pos, Vector3? scale = null)
   {

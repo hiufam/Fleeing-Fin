@@ -1,6 +1,8 @@
 using System.Collections;
+using System.Linq.Expressions;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 // Source: https://www.youtube.com/watch?v=-spc1GJAtLY
 public class Shockwave : MonoBehaviour
@@ -28,7 +30,14 @@ public class Shockwave : MonoBehaviour
 
     if (go.TryGetComponent(out ChunkObject chunkObject))
     {
-      chunkObject.Disable();
+      if (chunkObject.Type == ObjectType.NPC)
+      {
+        ((NPC)chunkObject).Destruct();
+      }
+      else
+      {
+        chunkObject.Disable();  
+      }
     }
 
     if (go.TryGetComponent(out Rigidbody2D rb))

@@ -3,7 +3,7 @@
 /// </summary>
 public class StateContext
 {
-  private State state = null;
+  public State state = null;
   
   public StateContext(State state = null)
   {

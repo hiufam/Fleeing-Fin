@@ -700,7 +700,7 @@ BoxCollider2D:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 320
+    m_Bits: 510
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -2699,7 +2699,7 @@ BoxCollider2D:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 320
+    m_Bits: 510
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -3454,7 +3454,7 @@ BoxCollider2D:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 320
+    m_Bits: 510
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -3822,7 +3822,7 @@ BoxCollider2D:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 320
+    m_Bits: 510
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -4270,7 +4270,7 @@ BoxCollider2D:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 320
+    m_Bits: 510
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -4499,11 +4499,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 666556322146511549, guid: 2976e88181e4f794dbe91ac839b447d0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.32
+      value: -4.36
       objectReference: {fileID: 0}
     - target: {fileID: 666556322146511549, guid: 2976e88181e4f794dbe91ac839b447d0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.83
+      value: 5.46
       objectReference: {fileID: 0}
     - target: {fileID: 666556322146511549, guid: 2976e88181e4f794dbe91ac839b447d0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5372,63 +5372,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 442d04e02d0b597409c9d1f6a69146f8, type: 3}
---- !u!1001 &3624085244727161443
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.14
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 9.52
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 212466606639669, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2907440634896958348, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
-      propertyPath: m_Name
-      value: Smoke Trailing Particles
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -5453,4 +5396,3 @@ SceneRoots:
   - {fileID: 1553493574}
   - {fileID: 353943446}
   - {fileID: 626868857}
-  - {fileID: 3624085244727161443}

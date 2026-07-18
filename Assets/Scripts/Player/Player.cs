@@ -169,9 +169,10 @@ public class Player : MonoBehaviour
   {
     if (!startGame)
     {
-      aquarium.Explode();
+      aquarium.Explode(this);
       startGame = true;
       spriteRenderer.sortingLayerName = "Player"; 
+      return;
     }
 
     if (playerInput.currentControlScheme == "Gamepad")
