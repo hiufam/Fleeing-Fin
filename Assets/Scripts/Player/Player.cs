@@ -79,8 +79,8 @@ public class Player : MonoBehaviour
     InitPlayerInput();
 
     // Weapons and/or Skills
-    EquipWeapon(shotgun);
-    EquipWeapon(altWeapon);
+    // EquipWeapon(shotgun);
+    // EquipWeapon(altWeapon);
 
     healthComponent.OnLoseHealth = (source) => OnHit(source);
   }
@@ -125,8 +125,9 @@ public class Player : MonoBehaviour
       weapon.transform.position = itemMount.position;
     }
 
-    weapon.transform.SetParent(itemMount.transform);
     weapon.SetHolder(transform);
+    weapon.transform.SetParent(itemMount.transform);
+    weapon.transform.localRotation = Quaternion.identity;
   }
 
   private void OnDrawGizmos()
@@ -172,8 +173,14 @@ public class Player : MonoBehaviour
       aquarium.Explode(this);
       startGame = true;
       spriteRenderer.sortingLayerName = "Player"; 
+
+      EquipWeapon(shotgun);
+      EquipWeapon(altWeapon);
+
       return;
     }
+
+    if (shotgun == null) return;
 
     if (playerInput.currentControlScheme == "Gamepad")
     {
@@ -190,6 +197,8 @@ public class Player : MonoBehaviour
   // Secondary use. Apply no knockback
   private void OnAltAttack(InputValue inputValue)
   {
+    if (shotgun == null) return;
+
     if (playerInput.currentControlScheme == "Gamepad")
     {
       Vector2 lookVector = inputValue.Get<Vector2>().normalized;
