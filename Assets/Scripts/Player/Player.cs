@@ -11,7 +11,6 @@ public class Player : MonoBehaviour
   [SerializeField] private float damageInvulnerabilityTime = 2f;
   [SerializeField] private float damageFreezeTime = 0.2f;
 
-  public bool startGame = false;
   public float speed = 1;
   public Transform itemMount;
   public Transform arm;
@@ -45,6 +44,7 @@ public class Player : MonoBehaviour
   private HealthComponent healthComponent;
   private DamageFlash damageFlash;
   private SpriteRenderer spriteRenderer;
+  private GameManager gameManager;
   private float damageInvulnerabilityTimer = 0f;
 
   static private Player[] players = new Player[1];
@@ -60,6 +60,8 @@ public class Player : MonoBehaviour
 
   void Start()
   {
+    gameManager = GameManager.Instance;
+
     // Initialize states
     moveState = new PlayerMoveState(this);
     shockedState = new PlayerShockedState(this);
@@ -168,15 +170,9 @@ public class Player : MonoBehaviour
 
   private void OnAttack(InputValue inputValue)
   {
-    if (!startGame)
+    if (!gameManager.gameStart)
     {
-      aquarium.Explode(this);
-      startGame = true;
-      spriteRenderer.sortingLayerName = "Player"; 
-
-      EquipWeapon(shotgun);
-      EquipWeapon(altWeapon);
-
+      StartGame();
       return;
     }
 
@@ -218,6 +214,18 @@ public class Player : MonoBehaviour
     };
 
     altWeapon.Use(lookVector, onUse: onUse);
+  }
+
+  private void StartGame()
+  {
+    gameManager.StartGame();
+
+    aquarium.Explode(this);
+    spriteRenderer.sortingLayerName = "Player"; 
+    spriteRenderer.sortingOrder = 1;
+
+    EquipWeapon(shotgun);
+    EquipWeapon(altWeapon);
   }
 
   private void UpdateDamageInvulnerabilityTimer() {

@@ -14,9 +14,12 @@ public class Aquarium : MonoBehaviour
   public Sprite damagedSprite;
   public SpriteRenderer backgroundSpriteRenderer;
 
+  [Header("Misc")]
   public GameObject[] debris;
+  public FakeShadow fakeShadow;
 
   private SpriteRenderer spriteRenderer;
+  private SpriteRenderer shadowSpriteRenderer;
   private SimpleAnimator animator;
   private ParticleSystem waterParticlesInstance;
   private ParticleSystem[] smokeParticlesInstances;
@@ -27,6 +30,7 @@ public class Aquarium : MonoBehaviour
   void Awake()
   {
     spriteRenderer = GetComponent<SpriteRenderer>();
+    shadowSpriteRenderer = fakeShadow.GetComponent<SpriteRenderer>();
     animator = GetComponent<SimpleAnimator>();
   
     debrisOrigins = debris.Select(o => o.transform.position).ToArray();
@@ -52,6 +56,7 @@ public class Aquarium : MonoBehaviour
     }
 
     spriteRenderer.sprite = damagedSprite;
+    shadowSpriteRenderer.sprite = damagedSprite;
     spriteRenderer.color = Color.gray;
     backgroundSpriteRenderer.enabled = false;
     animator.Stop();

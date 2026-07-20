@@ -31,4 +31,14 @@ public class GameManager : MonoBehaviour
       return instance;
     }
   }
+
+  public void StartGame()
+  {
+    gameStart = true;
+  }
+
+  public void ResetGame()
+  {
+    gameStart = false;
+  }
 }
