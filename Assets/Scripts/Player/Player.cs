@@ -80,10 +80,6 @@ public class Player : MonoBehaviour
     // Input
     InitPlayerInput();
 
-    // Weapons and/or Skills
-    // EquipWeapon(shotgun);
-    // EquipWeapon(altWeapon);
-
     healthComponent.OnLoseHealth = (source) => OnHit(source);
   }
 

@@ -3409,7 +3409,7 @@ MonoBehaviour:
   fakeShadow: {fileID: 127499998}
   damageInvulnerabilityTime: 2
   damageFreezeTime: 0.15
-  speed: 6
+  speed: 36
   itemMount: {fileID: 2110144678}
   arm: {fileID: 2094890739}
   aquarium: {fileID: 1584273261}
@@ -3509,7 +3509,7 @@ Rigidbody2D:
   m_Mass: 0.7853982
   m_LinearDamping: 1
   m_AngularDamping: 1
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 6200000, guid: 6251d788d9271944f87015d51969d8e3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -5391,7 +5391,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeManager
   challengeZoneSize: 5
-  challengeInterval: 60
+  challengeInterval: 5
   allowChallenge: 1
   challengeCompleted: 1
   isDoingChallenge: 0
@@ -5416,12 +5416,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46627178903006a4db9de823f07316af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Terrain
-  gameStart: 1
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   chunkWidth: 7
   chunkHeight: 5
   saveZonePerChunks: 15
+  loop: 1
+  heightLoopMultiplier: 0
+  chunkLoopMultiplier: 15
   playerChunkIndex:
+    x: 0
+    y: 0
+  playerAbsoluteChunkIndex:
     x: 0
     y: 0
   nextCheckPointIndex: 0

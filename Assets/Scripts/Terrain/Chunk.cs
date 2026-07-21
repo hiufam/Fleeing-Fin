@@ -68,9 +68,9 @@ public class Chunk : MonoBehaviour
   public int y;
   public bool isSafeZone = false;
   public bool isChallenge = false;
-  public float padding = 0f;
-  public float chunkWidth = 20f;
-  public float chunkHeight = 20f;
+  public int padding = 0;
+  public int chunkWidth = 20;
+  public int chunkHeight = 20;
   public float minimumDistanceBetweenObjects = 5f;
   public int randomSampling = 20;
   public RectTransform rectTransform;
@@ -136,7 +136,10 @@ public class Chunk : MonoBehaviour
 
   void Start()
   {
-    int chunkColorIndex = Mathf.Abs(chunkIndex / saveZonePerChunks) % 5;
+    int heightMultipler = terrainView.heightLoopMultiplier;
+    int chunkMultiplier = terrainView.chunkLoopMultiplier;
+
+    int chunkColorIndex = Mathf.Abs((chunkIndex + heightMultipler * chunkMultiplier) / saveZonePerChunks) % 5;
 
     // wallRenderer.material.SetVector("_TargetColor", wallColors[chunkColorIndex]);
     // wallRenderer.material.SetVector("_TargetColor2", wallColors[chunkColorIndex]);
@@ -145,11 +148,16 @@ public class Chunk : MonoBehaviour
 
   public ChunkData GetData()
   {
+    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
+
     ChunkObjectData[] objectDatas = chunkObjects.Select(o => new ChunkObjectData()
     {
       data = o.GetData(),
       type = o.Type,
-      position = { x = o.transform.position.x, y = o.transform.position.y },
+      position = { 
+        x = o.transform.position.x - chunkBottomLeft.x, 
+        y = o.transform.position.y - chunkBottomLeft.y 
+      },
     }).ToArray();
 
     return new()
@@ -346,6 +354,7 @@ public class Chunk : MonoBehaviour
   {
     ChunkObjectData[] objectData = data.chunkObjects;
     List<Items> prefabItems = objectsManager.items;
+    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
 
     foreach (ChunkObjectData od in objectData)
     {
@@ -353,8 +362,9 @@ public class Chunk : MonoBehaviour
       // ChunkObject o = Instantiate(prefabItems.Find((i) => i.objectType == od.type).prefab, new Vector2(od.position.x, od.position.y), Quaternion.identity);
       ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(od.type);
       ChunkObject o = chunkObjectsPool.pool.Get();
+      Vector2 spawnPosition = new Vector2(od.position.x, od.position.y) + chunkBottomLeft;
 
-      o.transform.position = new Vector2(od.position.x, od.position.y);
+      o.transform.position = spawnPosition;
       o.Chunk = this;
       chunkObjects.Add(o);
 

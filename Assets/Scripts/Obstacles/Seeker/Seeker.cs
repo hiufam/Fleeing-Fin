@@ -190,7 +190,7 @@ public class Seeker : ChunkObject
   // If entity move to different CACHED chunk, update its chunk and itself
   private void UpdateChunkPosition()
   {
-    if (hasAttacked || !active) return;
+    if (player == null || hasAttacked || !active) return;
 
     int2 indices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
     if (Chunk != null && (indices.x != Chunk.x || indices.y != Chunk.y))
