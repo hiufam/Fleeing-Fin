@@ -123,12 +123,14 @@ public class Sweeper : ChunkObject
 
     leftPlasmaBox.onDespawn = () =>
     {
+      leftPlasmaBox.SpawnDebrisParticles();
       if (!gameObject.activeSelf) return;
       RemoveFromPool();
     };
 
     rightPlasmaBox.onDespawn = () =>
     {
+      rightPlasmaBox.SpawnDebrisParticles();
       if (!gameObject.activeSelf) return;
       RemoveFromPool();
     };

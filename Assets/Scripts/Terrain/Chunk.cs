@@ -91,6 +91,7 @@ public class Chunk : MonoBehaviour
   private Vector2 offset;
   private TerrainView terrainView;
   private GameManager gameManager;
+  private ChallengeManager challengeManager;
   private WallColliders wallColliders;
   private Collider2D[] colliders;
   private ChunkDifficulty[] chunkDifficulties;
@@ -117,6 +118,7 @@ public class Chunk : MonoBehaviour
   {
     terrainView = TerrainView.Instance;
     gameManager = GameManager.Instance;
+    challengeManager = ChallengeManager.Instance;
 
     saveZonePerChunks = terrainView.saveZonePerChunks;
     chunkDifficulties = gameManager.chunkDifficulties;
@@ -175,6 +177,38 @@ public class Chunk : MonoBehaviour
 
   public void CreateObjects(ChunkData data = null)
   {
+    if (data != null)
+    {
+      // Debug.Log(y + " Have data");
+
+      isChallenge = data.isChallenge;
+      isSafeZone = data.isSafeZone;
+    }
+    else
+    {
+      // For every n - 1 chunks there is a safe zone 
+      // NOTE: Some objects might get despawned if they go to safe zone
+      if (y % saveZonePerChunks == 0)
+      {
+        isSafeZone = true;
+      }
+
+      if (!challengeManager.allowChallenge &&
+          y >= challengeManager.currentChallengeChunkIndicesRange[0] && 
+          y <= challengeManager.currentChallengeChunkIndicesRange[1]
+      )
+      {
+        isChallenge = true;
+      } 
+    
+      if (challengeManager.isDoingChallenge)
+      {
+        // Debug.Log(y + " Doing challenge with no data");
+        isChallenge = true;
+      }
+    }
+
+
     if (isSafeZone && y == 0)
       spriteRenderer.sprite = originChunkSprite;
 

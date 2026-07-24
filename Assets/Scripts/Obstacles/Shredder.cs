@@ -1,4 +1,5 @@
 using System;
+using System.Linq.Expressions;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -11,30 +12,25 @@ public enum DestinationCheck
 public class Shredder : MonoBehaviour
 {
   [Header("Attributes")]
-  public float speed = 1f;
+  public float speed = 5f;
+  public float newSpeed;
   public float damage = 1f;
   public float speedModifier = 50f;
   public DestinationCheck destinationCheck = DestinationCheck.Vertical;
-
-  [Header("Chunk Removal")]
-  public bool removeChunks = true;
-  public int deleteThreshold = 3;
 
   [Header("Misc")]
   public bool autoMove = true;
   public bool playerXSticky = true;
   public bool playerYSticky = true;
-  public int2 chunkIndex;
+  public bool destinationReached = false;
   public Player player;
   public AnimationCurve animationCurve;
   public Vector2 direction = Vector2.up; // WARNING: Remember to normalize
+  public Vector2? destination = null;
 
   private TerrainView terrainView;
-  private int2? previousChunkIndex;
   private float distanceTotal;
   private float currentSpeed = 0f;
-  private bool destinationReached = false;
-  private Vector2? destination = null;
   private Vector2 origin;
   private Transform playerTransform;
   private Action onReachDestination;
@@ -44,17 +40,14 @@ public class Shredder : MonoBehaviour
   {
     terrainView = TerrainView.Instance;
     playerTransform = player.transform;
+
+    newSpeed = speed;
   }
 
   // Update is called once per frame
   void Update()
   {
-    Vector2 pos = transform.position;
-    chunkIndex = terrainView.GetPositionChunkIndices(pos);
-    
-    UpdateChunkRemoval();
 
-    previousChunkIndex = chunkIndex;
   }
 
   void FixedUpdate()
@@ -64,7 +57,7 @@ public class Shredder : MonoBehaviour
     {
       if (destinationReached) return;
 
-      Move(origin, direction);
+      Move2(origin, direction);
 
       if (destinationCheck == DestinationCheck.Vertical && Mathf.Abs(transform.localPosition.y - destination.Value.y) < 1)
       {
@@ -87,13 +80,19 @@ public class Shredder : MonoBehaviour
   void OnCollisionEnter2D(Collision2D collision)
   {
     GameObject gameObject = collision.gameObject;
-    Hit(gameObject);
+    if (gameObject.layer == 3 && (terrainView.removalHeightLoopMultiplier >= terrainView.heightLoopMultiplier))
+    {
+      Hit(gameObject);
+    }
   }
 
   void OnCollisionStay2D(Collision2D collision)
   {
     GameObject gameObject = collision.gameObject;
-    Hit(gameObject);
+    if (gameObject.layer == 3 && (terrainView.removalHeightLoopMultiplier >= terrainView.heightLoopMultiplier))
+    {
+      Hit(gameObject);
+    }
   }
 
   public void SetDestination(Vector2 des, Action onReachDestination = null)
@@ -120,21 +119,29 @@ public class Shredder : MonoBehaviour
     transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.deltaTime * dir;
   }
 
-  private void UpdateChunkRemoval()
+  private void Move2(Vector2 origin, Vector2 dir, float finalDistance = 50f)
   {
-    if (!removeChunks) return;
-    if (previousChunkIndex == null || 
-        chunkIndex.y != previousChunkIndex.Value.y)
+    float distanceTraveled = finalDistance - (distanceTotal - Vector2.Distance(transform.localPosition, origin));
+
+    if (distanceTraveled < 0 ) currentSpeed = speed + speedModifier;
+    else
     {
-      terrainView.chunksBuffer.RemoveAll((data) => chunkIndex.y - data.y > deleteThreshold);
+      currentSpeed = speed + speedModifier * animationCurve.Evaluate(distanceTraveled / finalDistance);    
     }
+
+    transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.deltaTime * dir;
   }
+
+
 
   private void UpdateMovement()
   {
     if (!autoMove) return;
 
-    transform.position = speed * Time.deltaTime * direction + (Vector2)transform.position;
+    if (destination == null)
+    {
+      transform.position = speed * Time.deltaTime * direction + (Vector2)transform.position;
+    }
 
     if (playerXSticky)
     {

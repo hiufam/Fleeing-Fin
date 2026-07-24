@@ -5,9 +5,10 @@ public class PlasmaBox : MonoBehaviour
   [Header("Particles")]
   [SerializeField] private ParticleSystem explosionParticles;
   [SerializeField] private ParticleSystem smokeTrailingParticles;
-  [SerializeField] private FakeShadow fakeShadow;
+  [SerializeField] private ParticleSystem debrisParticles;
 
-  
+  [Header("Misc")]
+  [SerializeField] private FakeShadow fakeShadow;  
   public bool isDisabled = false;
   public float despawnTimeAfterDisabled = 2f;
   public Vector2 initLocalPosition;
@@ -19,6 +20,7 @@ public class PlasmaBox : MonoBehaviour
   private SpriteRenderer spriteRenderer;
   private ParticleSystem explosionParticlesInstance;
   private ParticleSystem smokeTrailingParticlesInstance;
+  private ParticleSystem debrisParticlesInstance;
   private Sweeper sweeper;
 
   private float despawnTimer = 0f;
@@ -59,6 +61,8 @@ public class PlasmaBox : MonoBehaviour
 
     if (despawnTimer > despawnTimeAfterDisabled)
     {
+      isDisabled = false;
+
       gameObject.SetActive(false);
       onDespawn?.Invoke();
     }
@@ -105,6 +109,7 @@ public class PlasmaBox : MonoBehaviour
 
     cl.enabled = false;
     rb.bodyType = RigidbodyType2D.Dynamic;
+    rb.gravityScale = 1.2f;
     spriteRenderer.color = Color.gray;
     rb.AddForce(new Vector2(Random.Range(-200, 200), Random.Range(100, 500)));
     healthComponent.SetHealth(0);
@@ -112,6 +117,10 @@ public class PlasmaBox : MonoBehaviour
     transform.SetParent(null);
   }
 
+  public void SpawnDebrisParticles()
+  {
+    debrisParticlesInstance = Instantiate(debrisParticles, transform.position, Quaternion.identity);
+  }
   private void SpawnExplosionParticles()
   {
     explosionParticlesInstance = Instantiate(explosionParticles, transform.position, Quaternion.identity);
@@ -121,8 +130,5 @@ public class PlasmaBox : MonoBehaviour
   {
     smokeTrailingParticlesInstance = Instantiate(smokeTrailingParticles, transform.position, Quaternion.identity);
     smokeTrailingParticlesInstance.transform.SetParent(gameObject.transform);
-
-    float angle = Vector2.SignedAngle(smokeTrailingParticlesInstance.transform.right, Vector2.up);
-    smokeTrailingParticlesInstance.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
   }
 }

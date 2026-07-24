@@ -25,10 +25,13 @@ public class Aquarium : MonoBehaviour
   private ParticleSystem[] smokeParticlesInstances;
   private Vector3 time2Scale = new Vector3(2, 2, 1);
   private Vector3[] debrisOrigins;
+  private TerrainView terrainView;
 
 
   void Awake()
   {
+    terrainView = TerrainView.Instance;
+
     spriteRenderer = GetComponent<SpriteRenderer>();
     shadowSpriteRenderer = fakeShadow.GetComponent<SpriteRenderer>();
     animator = GetComponent<SimpleAnimator>();

@@ -192,7 +192,9 @@ public class Seeker : ChunkObject
   {
     if (player == null || hasAttacked || !active) return;
 
-    int2 indices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
+    int2 relativeIndices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
+    int2 indices = TerrainView.Instance.GetActualPositionChunkIndices(relativeIndices);
+
     if (Chunk != null && (indices.x != Chunk.x || indices.y != Chunk.y))
     {
       ChunkCache chunkCache = TerrainView.Instance.FindCacheChunk(indices.x, indices.y, TerrainView.Instance.chunksCache);
