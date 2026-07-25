@@ -57,7 +57,7 @@ MonoBehaviour:
   y: 0
   isSafeZone: 0
   isChallenge: 0
-  padding: -2
+  padding: 2
   chunkWidth: 12
   chunkHeight: 12
   minimumDistanceBetweenObjects: 4.5

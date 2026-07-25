@@ -5,8 +5,10 @@ public class GameManager : MonoBehaviour
   public int difficulty = 0;
   public bool gameStart = false;
 
-  [Header("Chunk")]
+  [Header("Difficulty")]
   public ChunkDifficulty[] chunkDifficulties;
+
+  [Header("Managers")]
   public ChunkObjectsManagerScriptable chunkObjectsManager;
   public NPCManagerScriptable NPCManager;
   public ChunkSpritesManagerScriptable chunkSpritesManager;

@@ -89,6 +89,7 @@ public class Chunk : MonoBehaviour
   private Rect spriteRect = new Rect(4, 4, 192, 192);
   private Vector2 center;
   private Vector2 offset;
+  private Vector2 originPadding;
   private TerrainView terrainView;
   private GameManager gameManager;
   private ChallengeManager challengeManager;
@@ -134,6 +135,9 @@ public class Chunk : MonoBehaviour
 
     offset = new Vector2(rectTransform.rect.width / 2, rectTransform.rect.height / 2);
     center = (Vector2)rectTransform.position + offset;
+    originPadding = new Vector2(padding / 2, padding / 2);
+    chunkWidth -= padding;
+    chunkHeight -= padding;
   }
 
   void Start()
@@ -200,9 +204,6 @@ public class Chunk : MonoBehaviour
       spriteRenderer.sprite = originChunkSprite;
 
     if (isSafeZone || isChallenge) return;
-
-    chunkWidth += padding;
-    chunkHeight += padding;
     
     if (data != null)
     {
@@ -251,7 +252,7 @@ public class Chunk : MonoBehaviour
 
   private void SetupNewObjects()
   {
-    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
+    Vector2 chunkBottomLeft = (Vector2)rectTransform.position + originPadding;
 
     PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
     {
@@ -375,7 +376,7 @@ public class Chunk : MonoBehaviour
   {
     ChunkObjectData[] objectData = data.chunkObjects;
     List<Items> prefabItems = objectsManager.items;
-    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
+    Vector2 chunkBottomLeft = (Vector2)rectTransform.position + originPadding;
 
     foreach (ChunkObjectData od in objectData)
     {
