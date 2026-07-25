@@ -257,7 +257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   origin: {fileID: 0}
-  projectileLifeTime: 3
+  projectileLifeTime: 2
   speed: 30
   damage: 1
   direction: {x: 1, y: 0}

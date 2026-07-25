@@ -4,6 +4,8 @@ public class Slug : Projectile
 {
   [SerializeField] private ParticleSystem projectileShrapnelParticle;
   
+  public override ProjectileType Type => ProjectileType.Slug;
+
   private ParticleSystem projectileShrapnelParticleInstance;
 
   protected override void OnFixedUpdate()
@@ -17,7 +19,8 @@ public class Slug : Projectile
   void OnTriggerEnter2D(Collider2D collision)
   {
     GameObject collidedGameObj = collision.gameObject;
-    Destroy(gameObject);
+    // Destroy(gameObject);
+    pool.Release(this);
 
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
     {

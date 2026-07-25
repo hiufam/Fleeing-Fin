@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Pool;
 using UnityEngine.Rendering.Universal;
 
 public class Shotgun : Weapon
@@ -29,8 +30,19 @@ public class Shotgun : Weapon
   private float projectilePositionOffset = 0.5f;
   private float muzzleFlashTimer = 0f;
   private Animation anim;
+  private ProjectileObjectPool projectileObjectPool;
+  private ObjectPool<Projectile> bulletPool;
+  private ObjectPool<Projectile> slugPool;
 
-	protected override void OnStart()
+  void Awake()
+  {
+    projectileObjectPool = ProjectileObjectPool.Instance;
+
+    bulletPool = projectileObjectPool.bulletPool.pool;
+    slugPool = projectileObjectPool.slugPool.pool;
+  }
+
+  protected override void OnStart()
   {
     anim = gameObject.GetComponent<Animation>();
   }
@@ -58,7 +70,10 @@ public class Shotgun : Weapon
         float spawnOffset = UnityEngine.Random.Range(-projectilePositionOffset, projectilePositionOffset);
         Vector2 spawnPosition = new Vector2(projectileSpawnPosition.position.x, projectileSpawnPosition.position.y + spawnOffset);
 
-        Projectile projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
+        // Projectile projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
+        Projectile projectile = bulletPool.Get();
+        projectile.pool = bulletPool;
+        projectile.transform.position = spawnPosition;
 
         // Set projectile origin
         projectile.origin = origin;
@@ -94,7 +109,10 @@ public class Shotgun : Weapon
       for (int i = 0; i < projectilesCount; i++)
       {
 
-        Projectile projectile = Instantiate(projectilePrefab, projectileSpawnPosition.position, Quaternion.identity);
+        // Projectile projectile = Instantiate(projectilePrefab, projectileSpawnPosition.position, Quaternion.identity);
+        Projectile projectile = slugPool.Get();
+        projectile.pool = slugPool;
+        projectile.transform.position = projectileSpawnPosition.position;
 
         // Set projectile origin
         projectile.origin = origin;
