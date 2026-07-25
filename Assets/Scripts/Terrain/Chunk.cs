@@ -179,8 +179,6 @@ public class Chunk : MonoBehaviour
   {
     if (data != null)
     {
-      // Debug.Log(y + " Have data");
-
       isChallenge = data.isChallenge;
       isSafeZone = data.isSafeZone;
     }
@@ -189,23 +187,12 @@ public class Chunk : MonoBehaviour
       // For every n - 1 chunks there is a safe zone 
       // NOTE: Some objects might get despawned if they go to safe zone
       if (y % saveZonePerChunks == 0)
-      {
         isSafeZone = true;
-      }
 
-      if (!challengeManager.allowChallenge &&
-          y >= challengeManager.currentChallengeChunkIndicesRange[0] && 
-          y <= challengeManager.currentChallengeChunkIndicesRange[1]
-      )
-      {
-        isChallenge = true;
-      } 
-    
-      if (challengeManager.isDoingChallenge)
-      {
-        // Debug.Log(y + " Doing challenge with no data");
-        isChallenge = true;
-      }
+      if (challengeManager.isDoingChallenge ||
+        (y >= challengeManager.currentChallengeChunkIndicesRange[0] && 
+        y <= challengeManager.currentChallengeChunkIndicesRange[1])
+      ) isChallenge = true;
     }
 
 
