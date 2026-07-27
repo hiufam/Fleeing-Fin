@@ -376,7 +376,7 @@ public class Chunk : MonoBehaviour
   {
     ChunkObjectData[] objectData = data.chunkObjects;
     List<Items> prefabItems = objectsManager.items;
-    Vector2 chunkBottomLeft = (Vector2)rectTransform.position + originPadding;
+    Vector2 chunkBottomLeft = (Vector2)rectTransform.position;
 
     foreach (ChunkObjectData od in objectData)
     {

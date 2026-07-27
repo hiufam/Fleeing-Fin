@@ -327,6 +327,8 @@ public class TerrainView : MonoBehaviour
 
   private void UpdateRemovalPosition()
   {
+    if (!removalShredder.gameObject.activeSelf) return;
+
     // Handle case where player below removal
     if (playerAbsoluteChunkIndex.y < removalAbsoluteChunkIndex.y)
     {

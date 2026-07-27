@@ -3,7 +3,8 @@ using UnityEngine;
 public enum PowerupType
 {
   HealthPowerup,
-  Coin
+  Coin,
+  CoinBundle,
 }
 
 public abstract class Powerup : ChunkObject

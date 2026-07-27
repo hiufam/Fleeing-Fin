@@ -13,3 +13,9 @@ public class SweeperVariantDataScriptable : ChunkObjectVariantDataScriptable
 {
   public bool isClockwise;
 }
+
+[CreateAssetMenu(fileName = "CoinBundleVariantDataScriptable", menuName = "Scriptable Objects/CoinBundleVariantDataScriptable")]
+public class CoinBundleVariantDataScriptable : ChunkObjectVariantDataScriptable
+{
+  public CoinBundleBlueprint coinBundleBlueprint;
+}

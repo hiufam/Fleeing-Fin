@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChunkObjectsManagerScriptable
   items:
   - objectType: 1
-    spawnWeight: 50
+    spawnWeight: 0
     prefab: {fileID: 4818632159588974413, guid: 62f57a44a438b8542a4ab3924528ac33, type: 3}
     variantData: {fileID: 0}
   - objectType: 2
-    spawnWeight: 0
+    spawnWeight: 10
     prefab: {fileID: 694135415394022693, guid: 63db9e1fa8842294a90c99b8cd3d9621, type: 3}
     variantData: {fileID: 0}
   - objectType: 2
-    spawnWeight: 0
+    spawnWeight: 10
     prefab: {fileID: 694135415394022693, guid: 63db9e1fa8842294a90c99b8cd3d9621, type: 3}
     variantData: {fileID: 11400000, guid: 0c1c5b6f3c8793a488c9bfc0871ffd1c, type: 2}
   - objectType: 0
-    spawnWeight: 0
+    spawnWeight: 10
     prefab: {fileID: 880776740800990846, guid: 3766a5ff1f9608b449f8c1bca4f161f1, type: 3}
     variantData: {fileID: 0}
   - objectType: 3
@@ -41,3 +41,11 @@ MonoBehaviour:
     spawnWeight: 0
     prefab: {fileID: 8464736160720623164, guid: 2976e88181e4f794dbe91ac839b447d0, type: 3}
     variantData: {fileID: 0}
+  - objectType: 4
+    spawnWeight: 100
+    prefab: {fileID: 1552931002895558583, guid: 031731f471501524ba3a4e1e44b8b5e2, type: 3}
+    variantData: {fileID: 11400000, guid: be44fb5d4f32ac24c93d59299cbce4d2, type: 2}
+  - objectType: 4
+    spawnWeight: 100
+    prefab: {fileID: 1552931002895558583, guid: 031731f471501524ba3a4e1e44b8b5e2, type: 3}
+    variantData: {fileID: 11400000, guid: c21151e3f0d5d33408d1c3e230b67838, type: 2}

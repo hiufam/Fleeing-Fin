@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1161792427314193687}
   - component: {fileID: 3956222758333137542}
+  - component: {fileID: 72135939991541358}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -45,8 +46,56 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f762696a4f2598c47bf3e0b7acdd0348, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
+  active: 1
   duration: 1
+  coinParticles: {fileID: 2549278082586392781, guid: d1b9da383ade0b843b4d98f342a81468, type: 3}
   simpleAnimator: {fileID: 7330879584522801033}
+--- !u!61 &72135939991541358
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229429951418781087}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 503
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &3843333505384224959
 GameObject:
   m_ObjectHideFlags: 0
@@ -127,10 +176,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1266930159
   m_SortingLayer: 4
-  m_SortingOrder: 1
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2015209420405648305, guid: 4709b95ebb234104c9b07d9630cd3b10, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.90943396, g: 0.90943396, b: 0.90943396, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -151,6 +200,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc79ad3ec92455243a98f7487fe3aa7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleAnimator
+  framesPerSecond: 16
+  spriteRenderer: {fileID: 8295419821258215933}
+  isLoop: 1
+  autoPlay: 1
   frames:
   - {fileID: -2015209420405648305, guid: 4709b95ebb234104c9b07d9630cd3b10, type: 3}
   - {fileID: -935301985498535215, guid: 4709b95ebb234104c9b07d9630cd3b10, type: 3}
@@ -159,7 +212,3 @@ MonoBehaviour:
   - {fileID: -2545941514483819685, guid: 4709b95ebb234104c9b07d9630cd3b10, type: 3}
   - {fileID: -3991210256024094513, guid: 4709b95ebb234104c9b07d9630cd3b10, type: 3}
   - {fileID: -4195461929781452274, guid: 4709b95ebb234104c9b07d9630cd3b10, type: 3}
-  framesPerSecond: 16
-  spriteRenderer: {fileID: 8295419821258215933}
-  isLoop: 1
-  autoPlay: 1

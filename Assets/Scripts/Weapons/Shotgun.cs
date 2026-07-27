@@ -34,16 +34,13 @@ public class Shotgun : Weapon
   private ObjectPool<Projectile> bulletPool;
   private ObjectPool<Projectile> slugPool;
 
-  void Awake()
+  protected override void OnStart()
   {
     projectileObjectPool = ProjectileObjectPool.Instance;
 
     bulletPool = projectileObjectPool.bulletPool.pool;
     slugPool = projectileObjectPool.slugPool.pool;
-  }
 
-  protected override void OnStart()
-  {
     anim = gameObject.GetComponent<Animation>();
   }
   protected override void OnUpdate()
