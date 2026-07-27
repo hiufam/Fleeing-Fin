@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1154767897726627801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4274520886158670697}
+  m_Layer: 0
+  m_Name: Casing Spawn Position
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4274520886158670697
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1154767897726627801}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.125, y: 0.25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8199576373371012233}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1725279164414315037
 GameObject:
   m_ObjectHideFlags: 0
@@ -63,6 +94,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4274520886158670697}
   - {fileID: 4475507512319450096}
   - {fileID: 8711936745044721812}
   - {fileID: 8876273099404076166}
@@ -146,10 +178,13 @@ MonoBehaviour:
   reloadTime: 0
   muzzleFlash: {fileID: 4641881260261779939}
   muzzleSpriteRenderer: {fileID: 3029727907471416621}
+  shellPrefab: {fileID: 6829311977982246753, guid: 0697470cec32307408b91f141818cdaf, type: 3}
+  casingSpawnPosition: {fileID: 4274520886158670697}
   muzzleFlashTime: 0.05
+  spriteRenderer: {fileID: 1708465514401180626}
   mainNextUseTimeStamp: 0
   mainCoolDown: 0.2
-  knockbackForce: 500
+  knockbackForce: 750
   bulletsCount: 6
   bulletPrefab: {fileID: -8974487689271324241, guid: 41006fea726a06744a76bbd9c47e9c69, type: 3}
   shotSpread: 10

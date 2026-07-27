@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.Rendering.Universal;
@@ -8,6 +9,8 @@ public class Shotgun : Weapon
   [Header("Decorators")]
   [SerializeField] private Light2D muzzleFlash;
   [SerializeField] private SpriteRenderer muzzleSpriteRenderer;
+  [SerializeField] private GameObject shellPrefab;
+  [SerializeField] private Transform casingSpawnPosition;
   public float muzzleFlashTime = 0.1f;
   public SpriteRenderer spriteRenderer;
 
@@ -58,7 +61,8 @@ public class Shotgun : Weapon
   {
     if (mainNextUseTimeStamp > Time.time) return;
     StartMuzzleFlash();
-
+    SpawnShotgunShell();
+    
     onUse();
     mainNextUseTimeStamp = Time.time + mainCoolDown;  
 
@@ -102,6 +106,7 @@ public class Shotgun : Weapon
   protected override bool OnUse(Vector2 direction, GameObject origin)
   {
     StartMuzzleFlash();
+    SpawnShotgunShell();
 
     Projectile projectilePrefab = secondaryBulletPrefab;
     int projectilesCount = secondaryBulletsCount;
@@ -170,5 +175,31 @@ public class Shotgun : Weapon
         muzzleFlashTimer = 0f;
       }
     }
+  }
+
+  private void SpawnShotgunShell()
+  {
+    GameObject shell = Instantiate(shellPrefab, casingSpawnPosition.position, Quaternion.identity);
+    if (shell.TryGetComponent(out Rigidbody2D shellRB))
+    {
+      shellRB.AddForceY(500f);
+      shellRB.AddForceX(UnityEngine.Random.Range(100f, 200f));
+      shellRB.AddTorque(100f);
+    }
+
+    StartCoroutine(DespawnShotgunShell(shell));
+  }
+
+  private IEnumerator DespawnShotgunShell(GameObject shell, float despawnTime = 2)
+  {
+    float elapsedTime = 0f;
+    
+    while (elapsedTime < despawnTime)
+    {
+      elapsedTime += Time.deltaTime;
+      yield return null;
+    }
+
+    Destroy(shell);
   }
 }
