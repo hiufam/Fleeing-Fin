@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
   spriteRenderer: {fileID: 8574554792719719528}
-  originChunkSprite: {fileID: 4989890973797926769, guid: bd54207242113844b918eb714086468f, type: 3}
+  originChunkSprite: {fileID: 8143368247382215703, guid: 9f12159cbba192c48a9cb359c1fc0e5f, type: 3}
   chunkObjects: []
   npcSpawnOffset: {x: 0, y: 1}
   x: 0

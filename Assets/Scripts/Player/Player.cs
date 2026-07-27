@@ -228,6 +228,12 @@ public class Player : MonoBehaviour, IObserver
     spriteRenderer.sortingLayerName = "Player"; 
     spriteRenderer.sortingOrder = 1;
 
+    if (shotgun.TryGetComponent(out SpriteRenderer weaponSpriteRenderer))
+    {
+      weaponSpriteRenderer.sortingLayerName = "Player"; 
+      weaponSpriteRenderer.sortingOrder = 2;
+    }
+
     EquipWeapon(shotgun);
     EquipWeapon(altWeapon);
   }
