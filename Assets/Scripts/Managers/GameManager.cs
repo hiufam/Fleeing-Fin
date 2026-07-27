@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
   public ChunkSpritesManagerScriptable chunkSpritesManager;
   public CustomChunkScriptable customChunkScriptable;
 
+  private int mCoin = 0;
+
   private static GameManager instance;
   
   public static GameManager Instance
@@ -42,5 +44,15 @@ public class GameManager : MonoBehaviour
   public void ResetGame()
   {
     gameStart = false;
+  }
+
+  public void ChangeCoinCount(int change)
+  {
+    mCoin += change;
+  }
+
+  public int GetCoinCount()
+  {
+    return mCoin;
   }
 }

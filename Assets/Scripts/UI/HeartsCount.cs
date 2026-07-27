@@ -19,7 +19,7 @@ public class HeartsCount : MonoBehaviour
     
     if (health >= 0)
     {
-      textMesh.text = $"X {health}";
+      textMesh.text = $"x{health}";
     }
   }
 }

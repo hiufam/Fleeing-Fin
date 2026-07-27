@@ -18,7 +18,7 @@ public class UsageCount : MonoBehaviour
     
     if (usageCount >= 0)
     {
-      textMesh.text = $"X {usageCount}";
+      textMesh.text = $"x{usageCount}";
     }
   }
 }

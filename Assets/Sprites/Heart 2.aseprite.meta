@@ -159,8 +159,8 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 13
-      height: 14
+      width: 16
+      height: 17
     spriteID: 13825832e78cb1748a32b7426a9dd48b
     spriteBone: []
     spriteOutline: []
@@ -188,10 +188,10 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 10
+        x: 8
         y: 8
-        width: 13
-        height: 14
+        width: 16
+        height: 17
       spriteId: 83b6ae887c6d45c4c9f9b77f4e6eff9f
     linkedCells: []
     tileCells: []

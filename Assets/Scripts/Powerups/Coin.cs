@@ -9,15 +9,19 @@ public class Coin : Powerup
   [Header("Components")]
   [SerializeField] private SimpleAnimator simpleAnimator;
 
-  public override ObjectType Type => ObjectType.Coin;
-  public override PowerupType PowerupType => PowerupType.Coin;
   public Action onCollected;
 
   private int totalFrames;
   private ParticleSystem coinParticlesInstance;
+  private GameManager gameManager;
+
+  public override ObjectType Type => ObjectType.Coin;
+  public override PowerupType PowerupType => PowerupType.Coin;
 
   void Awake()
   {
+    gameManager = GameManager.Instance;
+
     totalFrames = simpleAnimator.frames.Length;
   }
 
@@ -33,8 +37,11 @@ public class Coin : Powerup
     {
       gameObject.SetActive(false);
       onCollected?.Invoke();
+
       SpawnCoinParticles();
       
+      gameManager.ChangeCoinCount(+1);
+
       if (Chunk != null)
       {
         RemoveFromPool();
