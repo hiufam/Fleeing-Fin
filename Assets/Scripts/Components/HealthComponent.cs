@@ -10,6 +10,8 @@ public class HealthComponent : MonoBehaviour
 
   public Action OnNoHealth;
   public Action<GameObject> OnLoseHealth;
+  public Action<GameObject, float> OnAffectHealth;
+
 
   void Start()
   {
@@ -38,6 +40,7 @@ public class HealthComponent : MonoBehaviour
   public void AffectHealth(float value, GameObject source = null)
   {
     if (isInvulnerable) return;
+
     if (health >= 0)
     {
       if (value < 0)
@@ -62,5 +65,7 @@ public class HealthComponent : MonoBehaviour
         OnNoHealth?.Invoke();
       }
     }
+
+    OnAffectHealth?.Invoke(source, health);
   }
 }

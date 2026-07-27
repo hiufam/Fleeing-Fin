@@ -2042,7 +2042,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a58b2a6643b401a498901e4337ffaf1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketLaunchPadSpawner
-  gameStart: 0
   player: {fileID: 1463458026}
   spawnOffsetX: 20
   spawnOffsetY: 10
@@ -2907,6 +2906,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeartsCount
   healthComponent: {fileID: 1463458032}
+  textMesh: {fileID: 0}
 --- !u!1 &877995718
 GameObject:
   m_ObjectHideFlags: 0
@@ -6406,6 +6406,7 @@ MonoBehaviour:
   gameStart: 0
   chunkDifficulties:
   - objectsDensityScale: 70
+  heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
   chunkSpritesManager: {fileID: 11400000, guid: da8ea5a4dc7bd1e44915b65e33313ffd, type: 2}

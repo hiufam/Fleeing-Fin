@@ -9,6 +9,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   [Header("Difficulty")]
   public ChunkDifficulty[] chunkDifficulties;
 
+  [Header("Stat Displays")]
+  public HeartsCount heartsCount;
+
   [Header("Managers")]
   public ChunkObjectsManagerScriptable chunkObjectsManager;
   public NPCManagerScriptable NPCManager;
@@ -16,6 +19,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public CustomChunkScriptable customChunkScriptable;
 
   private int mCoin = 0;
+  private int mHealth = 0;
   private List<IObserver> observers = new List<IObserver>();
 
   private static GameManager instance;
@@ -58,6 +62,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public int GetCoinCount()
   {
     return mCoin;
+  }
+
+  public void SetHealth(int health)
+  {
+    heartsCount.textMesh.text = $"x{health}";
   }
 
   public void Attach(IObserver observer)

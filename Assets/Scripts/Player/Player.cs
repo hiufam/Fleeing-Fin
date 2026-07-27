@@ -61,15 +61,6 @@ public class Player : MonoBehaviour, IObserver
 
   void Start()
   {
-    gameManager = GameManager.Instance;
-    gameManager.Attach(this);
-
-    // Initialize states
-    moveState = new PlayerMoveState(this);
-    shockedState = new PlayerShockedState(this);
-    stateContext = new StateContext(moveState);
-    // NOTE: Should I add invulnerable state ?
-
     // Components
     playerInput = GetComponent<PlayerInput>();
     rb = GetComponent<Rigidbody2D>();
@@ -82,7 +73,22 @@ public class Player : MonoBehaviour, IObserver
     // Input
     InitPlayerInput();
 
+    // Init 
+    gameManager = GameManager.Instance;
+    gameManager.Attach(this);
+    gameManager.SetHealth((int)healthComponent.maxHealth);
+
+    // Initialize states
+    moveState = new PlayerMoveState(this);
+    shockedState = new PlayerShockedState(this);
+    stateContext = new StateContext(moveState);
+    // NOTE: Should I add invulnerable state ?
+
     healthComponent.OnLoseHealth = (source) => OnHit(source);
+    healthComponent.OnAffectHealth = (source, finalHealth) =>
+    {
+      gameManager.SetHealth((int)finalHealth);
+    };
   }
 
   void Update()
