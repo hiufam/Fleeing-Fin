@@ -238,6 +238,8 @@ public class Player : MonoBehaviour
   
   private void UpdateArmRotation()
   {
+    if (!gameManager.gameStart) return;
+
     if (playerInput.currentControlScheme == "Gamepad")
     {
       var weaponAngle = Vector2.SignedAngle(Vector2.right, lookVector);
@@ -249,6 +251,15 @@ public class Player : MonoBehaviour
       lookVector = (pos - (Vector2)transform.position).normalized;
       
       arm.transform.right = lookVector;
+    }
+
+    if (lookVector.x > 0)
+    {
+      shotgun.spriteRenderer.flipY = false;      
+    }
+    if (lookVector.x < 0)
+    {
+      shotgun.spriteRenderer.flipY = true;
     }
   }
 

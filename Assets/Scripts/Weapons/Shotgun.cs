@@ -9,6 +9,7 @@ public class Shotgun : Weapon
   [SerializeField] private Light2D muzzleFlash;
   [SerializeField] private SpriteRenderer muzzleSpriteRenderer;
   public float muzzleFlashTime = 0.1f;
+  public SpriteRenderer spriteRenderer;
 
   [Header("Main Usage Attributes")]
   public float mainNextUseTimeStamp = 0f;
@@ -33,6 +34,11 @@ public class Shotgun : Weapon
   private ProjectileObjectPool projectileObjectPool;
   private ObjectPool<Projectile> bulletPool;
   private ObjectPool<Projectile> slugPool;
+
+  void Awake()
+  {
+    spriteRenderer = GetComponent<SpriteRenderer>();
+  }
 
   protected override void OnStart()
   {
