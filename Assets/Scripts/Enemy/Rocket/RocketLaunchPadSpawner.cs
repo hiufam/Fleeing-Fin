@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class RocketLaunchPadSpawner : MonoBehaviour
+public class RocketLaunchPadSpawner : MonoBehaviour, IObserver
 {
-  public bool gameStart = false;
 
   [Header("Object")]
   public Player player;
@@ -12,13 +11,19 @@ public class RocketLaunchPadSpawner : MonoBehaviour
   public RectTransform destinationArea;
   public RocketLaunchPadPool rocketLaunchPadPool;
 
+  private bool gameStart = false;
   private float verticalRange;
   private float horizontalRange;
   private float spawnTimer = 0f;
 
+  private GameManager gameManager;
+
 
   void Start()
   {
+    gameManager = GameManager.Instance;
+    gameManager.Attach(this);
+
     rocketLaunchPadPool = EnemeyObjectPool.Instance.rocketLaunchPadPool;
 
     verticalRange =  destinationArea.rect.height / 2;
@@ -94,5 +99,11 @@ public class RocketLaunchPadSpawner : MonoBehaviour
 
       return new Vector2[] {new Vector2(spawnX, spawnY), new Vector2(x, y)};
     }
+  }
+
+  public void ObserserUpdate(IObserverableSubject subject)
+  {
+    GameManager gameManager = (GameManager)subject;
+    gameStart = gameManager.gameStart;
   }
 }

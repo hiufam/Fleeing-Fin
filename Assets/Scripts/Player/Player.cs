@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IObserver
 {
   [SerializeField] private FakeShadow fakeShadow;
   [SerializeField] private float damageInvulnerabilityTime = 2f;
@@ -32,20 +32,21 @@ public class Player : MonoBehaviour
   public Sprite moveSprite;
 
 
+  private bool gameStart = false;
+  private float movementX;
+  private float movementY;
+  private float bgDrag = 0.01f;
+  private float damageInvulnerabilityTimer = 0f;
   private Rigidbody2D rb;
   private Collider2D cl;
   private SpriteRenderer sprite;
-  private float movementX;
-  private float movementY;
   private Vector2 lookVector = Vector2.right;
   private Vector2 mobileLookVector = Vector2.down; // Make so look for movement take priority
-  private float bgDrag = 0.01f;
   private PlayerInput playerInput;
   private HealthComponent healthComponent;
   private DamageFlash damageFlash;
   private SpriteRenderer spriteRenderer;
   private GameManager gameManager;
-  private float damageInvulnerabilityTimer = 0f;
 
   static private Player[] players = new Player[1];
   static public Player[] GetPlayers()
@@ -61,6 +62,7 @@ public class Player : MonoBehaviour
   void Start()
   {
     gameManager = GameManager.Instance;
+    gameManager.Attach(this);
 
     // Initialize states
     moveState = new PlayerMoveState(this);
@@ -166,7 +168,7 @@ public class Player : MonoBehaviour
 
   private void OnAttack(InputValue inputValue)
   {
-    if (!gameManager.gameStart)
+    if (!gameStart)
     {
       StartGame();
       return;
@@ -238,7 +240,7 @@ public class Player : MonoBehaviour
   
   private void UpdateArmRotation()
   {
-    if (!gameManager.gameStart) return;
+    if (!gameStart) return;
 
     if (playerInput.currentControlScheme == "Gamepad")
     {
@@ -350,5 +352,11 @@ public class Player : MonoBehaviour
 
     var angle = Vector2.SignedAngle((sprite.flipX ? -1 : 1) * Vector2.right, rb.linearVelocity);
     transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+  }
+
+  public void ObserserUpdate(IObserverableSubject subject)
+  {
+    GameManager gameManager = (GameManager)subject;
+    gameStart = gameManager.gameStart;
   }
 }

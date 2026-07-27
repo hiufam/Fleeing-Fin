@@ -1,6 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour, IObserverableSubject
 {
   public int difficulty = 0;
   public bool gameStart = false;
@@ -15,9 +16,10 @@ public class GameManager : MonoBehaviour
   public CustomChunkScriptable customChunkScriptable;
 
   private int mCoin = 0;
+  private List<IObserver> observers = new List<IObserver>();
 
   private static GameManager instance;
-  
+
   public static GameManager Instance
   {
     get
@@ -39,11 +41,13 @@ public class GameManager : MonoBehaviour
   public void StartGame()
   {
     gameStart = true;
+    Notify();
   }
 
   public void ResetGame()
   {
     gameStart = false;
+    Notify();
   }
 
   public void ChangeCoinCount(int change)
@@ -54,5 +58,22 @@ public class GameManager : MonoBehaviour
   public int GetCoinCount()
   {
     return mCoin;
+  }
+
+  public void Attach(IObserver observer)
+  {
+    observers.Add(observer);
+  }
+
+  public void Detach(IObserver observer)
+  {
+    observers.Remove(observer);
+  }
+  public void Notify()
+  {
+    foreach (var observer in observers)
+    {
+      observer.ObserserUpdate(this);
+    }
   }
 }
