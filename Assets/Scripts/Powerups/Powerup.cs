@@ -2,14 +2,16 @@ using UnityEngine;
 
 public enum PowerupType
 {
+  GeneticPowerup,
   HealthPowerup,
   Coin,
   CoinBundle,
+  ShieldPowerup,
+  NukePowerup,
 }
 
 public abstract class Powerup : ChunkObject
 {
-  public float duration = 1f;
   public override ObjectType Type => ObjectType.Powerup;
   public abstract PowerupType PowerupType { get; } 
 

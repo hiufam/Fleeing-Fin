@@ -39,12 +39,11 @@ public class HealthComponent : MonoBehaviour
 
   public void AffectHealth(float value, GameObject source = null)
   {
-    if (isInvulnerable) return;
-
     if (health >= 0)
     {
       if (value < 0)
       {
+        if (isInvulnerable) return;
         OnLoseHealth?.Invoke(source);
       }
       health += value;

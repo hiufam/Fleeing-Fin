@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public ChunkSpritesManagerScriptable chunkSpritesManager;
   public CustomChunkScriptable customChunkScriptable;
 
+  [Header("Misc")]
+  public Transform rotationConstraint;
+
   private int mCoin = 0;
   private int mHealth = 0;
   private List<IObserver> observers = new List<IObserver>();

@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.Animations;
 
 public class SpikeShield : Weapon
 {
+  [Header("Object")]
   public float usageDuration = 1f;
-  public Transform rotationRef;
   public float spinSpeed = 40f;
   public float damage = 6f;
   public bool isEnabled = false;
@@ -12,6 +13,35 @@ public class SpikeShield : Weapon
   private SpriteRenderer spriteRenderer;
   private Collider2D cl;
   private HealthComponent healthComponent;
+  private RotationConstraint rotationConstraint;
+  private Transform rotationRef;
+  
+  private GameManager gameManager;
+
+  void Awake()
+  {
+    cl = GetComponent<Collider2D>();
+    spriteRenderer = GetComponent<SpriteRenderer>();
+    healthComponent= GetComponent<HealthComponent>();
+    rotationConstraint = GetComponent<RotationConstraint>();
+
+    gameManager = GameManager.Instance;
+
+    rotationRef = gameManager.rotationConstraint;
+
+    ConstraintSource constraintSource = new()
+    {
+      sourceTransform = rotationRef,
+      weight = 1,
+    };
+
+    rotationConstraint.SetSource(0, constraintSource);
+
+    healthComponent.OnNoHealth = () =>
+    {
+      Disable();
+    };
+  }
 
   protected override bool OnUse(Vector2 direction, GameObject origin)
   {
@@ -25,20 +55,13 @@ public class SpikeShield : Weapon
 
 	protected override void OnStart()
   {
-    spriteRenderer = GetComponent<SpriteRenderer>();
-    cl = GetComponent<Collider2D>();
-    healthComponent= GetComponent<HealthComponent>();
-
-    healthComponent.OnNoHealth = () =>
-    {
-      Disable();
-    };
-
     Disable();
   }
 
   public void Disable()
   {
+    gameObject.SetActive(false);
+
     spriteRenderer.color = new Color(0, 0, 0, 0);
     cl.enabled = false;
     isEnabled = false;
@@ -47,6 +70,8 @@ public class SpikeShield : Weapon
 
   public void Enable()
   {
+    gameObject.SetActive(true);
+
     spriteRenderer.color = Color.white;
     cl.enabled = true;
     isEnabled = true;
