@@ -14,6 +14,7 @@ public class Player : MonoBehaviour, IObserver
 
   [Header("Items")]
   public ShieldBubble shieldBubble;
+  public Shockwave shockwave;
   public Shotgun shotgun;
   public Weapon altWeapon;
 
@@ -238,6 +239,8 @@ public class Player : MonoBehaviour, IObserver
     gameManager.StartGame();
 
     aquarium.Explode(this);
+    shockwave.CallShockWave();
+
     spriteRenderer.sortingLayerName = "Player"; 
     spriteRenderer.sortingOrder = 1;
 

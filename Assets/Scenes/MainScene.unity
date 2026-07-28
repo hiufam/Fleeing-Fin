@@ -1037,6 +1037,7 @@ GameObject:
   - component: {fileID: 323199551}
   - component: {fileID: 323199552}
   - component: {fileID: 323199550}
+  - component: {fileID: 323199553}
   m_Layer: 0
   m_Name: Shockwave
   m_TagString: Untagged
@@ -1116,7 +1117,7 @@ Transform:
   m_LocalScale: {x: 63.72, y: 36, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1584273259}
+  m_Father: {fileID: 1463458027}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &323199550
 MonoBehaviour:
@@ -1194,6 +1195,26 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!1818360609 &323199553
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 323199547}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 877995719}
+    weight: 1
 --- !u!1 &338960666
 GameObject:
   m_ObjectHideFlags: 0
@@ -5098,6 +5119,7 @@ MonoBehaviour:
   damageFreezeTime: 0.15
   speed: 36
   shieldBubble: {fileID: 1853616178}
+  shockwave: {fileID: 323199550}
   shotgun: {fileID: 275625484}
   altWeapon: {fileID: 119139248}
   fakeShadow: {fileID: 127499998}
@@ -5123,6 +5145,7 @@ Transform:
   - {fileID: 2094890739}
   - {fileID: 127499996}
   - {fileID: 1853616177}
+  - {fileID: 323199549}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1463458028
@@ -5354,7 +5377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShieldComponent
   absorbAllDamage: 1
-  maxShield: 3
+  maxShield: 1
   shield: 0
 --- !u!1 &1490319458
 GameObject:
@@ -6053,7 +6076,6 @@ Transform:
   m_Children:
   - {fileID: 773326318}
   - {fileID: 2097179077}
-  - {fileID: 323199549}
   - {fileID: 1599758220}
   - {fileID: 383986799}
   - {fileID: 1168431855}
@@ -6097,7 +6119,6 @@ MonoBehaviour:
   explostionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
   smokeTrailingParticles: {fileID: 6793741480484868615, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
   waterParticles: {fileID: 8657393908437600432, guid: 10ad9cddf2ac01940b0db71e089630c7, type: 3}
-  shockwave: {fileID: 323199550}
   damagedSprite: {fileID: 612464256973430273, guid: 4569d91037b74f14683bf292dcc4a295, type: 3}
   backgroundSpriteRenderer: {fileID: 2097179078}
   debris:
@@ -8113,15 +8134,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

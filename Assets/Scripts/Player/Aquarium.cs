@@ -10,7 +10,6 @@ public class Aquarium : MonoBehaviour
   [SerializeField] private ParticleSystem waterParticles;
   
   [Header("Object")]
-  public Shockwave shockwave;
   public Sprite damagedSprite;
   public SpriteRenderer backgroundSpriteRenderer;
 
@@ -70,8 +69,6 @@ public class Aquarium : MonoBehaviour
     SpawnExplosionParticles(transform.position, time2Scale);
     SpawnExplosionParticles((Vector2)transform.position + Vector2.left);
     SpawnExplosionParticles((Vector2)transform.position + Vector2.right);
-    
-    shockwave.CallShockWave();
   }  
 
   private void EjectPlayer(Player player)
