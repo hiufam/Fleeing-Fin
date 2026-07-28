@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2614752342061198798}
   - component: {fileID: 3890022423292376015}
   - component: {fileID: 5456342373918983454}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rocket Launch Pad
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,7 +157,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8502271776478240374}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Holder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -190,7 +190,7 @@ GameObject:
   - component: {fileID: 4392936760674093184}
   - component: {fileID: 2037689443361386592}
   - component: {fileID: 2316863305890382442}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

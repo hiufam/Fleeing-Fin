@@ -5072,8 +5072,9 @@ GameObject:
   - component: {fileID: 1463458031}
   - component: {fileID: 1463458030}
   - component: {fileID: 1463458026}
-  - component: {fileID: 1463458032}
   - component: {fileID: 1463458033}
+  - component: {fileID: 1463458032}
+  - component: {fileID: 1463458034}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -5093,15 +5094,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2b9369ad121300439365a4693fbcd7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  fakeShadow: {fileID: 127499998}
   damageInvulnerabilityTime: 2
   damageFreezeTime: 0.15
   speed: 36
+  shieldBubble: {fileID: 1853616178}
+  shotgun: {fileID: 275625484}
+  altWeapon: {fileID: 119139248}
+  fakeShadow: {fileID: 127499998}
   itemMount: {fileID: 2110144678}
   arm: {fileID: 2094890739}
   aquarium: {fileID: 1584273261}
-  shotgun: {fileID: 275625484}
-  altWeapon: {fileID: 119139248}
   backgroundImage: {fileID: 1490319463}
   shockedSprite: {fileID: 5656531243793001299, guid: 1a8a71a753617444eb7d6c2c8eb1570d, type: 3}
   moveSprite: {fileID: -5751527595168830944, guid: a809d7f27afd8174c9039908734a782b, type: 3}
@@ -5120,6 +5122,7 @@ Transform:
   m_Children:
   - {fileID: 2094890739}
   - {fileID: 127499996}
+  - {fileID: 1853616177}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1463458028
@@ -5286,7 +5289,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c4b48bfcf2c2614497315843368fca6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  shieldComponent: {fileID: 1463458034}
   maxHealth: 3
+  health: 3
   isInvulnerable: 0
   isDead: 0
 --- !u!114 &1463458033
@@ -5336,6 +5341,21 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1463458034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463458025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d1b86feb53dc6f4793499a78305d7ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShieldComponent
+  absorbAllDamage: 1
+  maxShield: 3
+  shield: 0
 --- !u!1 &1490319458
 GameObject:
   m_ObjectHideFlags: 0
@@ -7140,6 +7160,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!4 &1853616177 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+  m_PrefabInstance: {fileID: 5869383773505003068}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1853616178 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5065175787253700542, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+  m_PrefabInstance: {fileID: 5869383773505003068}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c25c540441ce544faf45322c24050ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShieldBubble
 --- !u!1 &1884434625
 GameObject:
   m_ObjectHideFlags: 0
@@ -7673,7 +7709,7 @@ MonoBehaviour:
   difficulty: 0
   gameStart: 0
   chunkDifficulties:
-  - objectsDensityScale: 50
+  - objectsDensityScale: 80
   heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
@@ -8051,6 +8087,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 442d04e02d0b597409c9d1f6a69146f8, type: 3}
+--- !u!1001 &5869383773505003068
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1463458027}
+    m_Modifications:
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8618377159775767832, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
+      propertyPath: m_Name
+      value: Bubble Shield
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

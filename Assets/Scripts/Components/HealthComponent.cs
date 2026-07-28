@@ -3,13 +3,15 @@ using UnityEngine;
 
 public class HealthComponent : MonoBehaviour
 {
+  [SerializeField] private ShieldComponent shieldComponent;
   public float maxHealth = 3;
-  private float health = 3;
+  public float health = 3;
   public bool isInvulnerable = false;
   public bool isDead = false;
 
   public Action OnNoHealth;
   public Action<GameObject> OnLoseHealth;
+  public Action OnGainHealth;
   public Action<GameObject, float> OnAffectHealth;
 
 
@@ -39,21 +41,37 @@ public class HealthComponent : MonoBehaviour
 
   public void AffectHealth(float value, GameObject source = null)
   {
+    if (isInvulnerable && value < 0) return;
+
+    float affectedValue = value;
+
+    if (shieldComponent && shieldComponent.GetShield() > 0 && affectedValue < 0)
+    {
+      if (shieldComponent.absorbAllDamage)
+      {
+        shieldComponent.AffectShield(-1);
+        return;
+      }
+      else
+      {
+        float shield = shieldComponent.GetShield();
+        shieldComponent.AffectShield(-affectedValue);
+
+        affectedValue = Mathf.Max(0, affectedValue - shield);
+      }
+    }
+
+    // Set health
     if (health >= 0)
     {
-      if (value < 0)
-      {
-        if (isInvulnerable) return;
-        OnLoseHealth?.Invoke(source);
-      }
-      health += value;
+      if (affectedValue < 0) OnLoseHealth?.Invoke(source);
+      if (affectedValue > 0) OnGainHealth?.Invoke();
+      
+      health += affectedValue;
     }
 
-    if (health > maxHealth)
-    {
-      health = maxHealth;
-    }
-
+    // Clam values
+    if (health > maxHealth) health = maxHealth;
     if (health <= 0)
     {
       health = 0;

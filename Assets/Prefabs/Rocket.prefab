@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1600103763314238163}
   - component: {fileID: 3527245537794186868}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Layer 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 5272868176073976329}
   - component: {fileID: 7135048436907137079}
   - component: {fileID: 6060525827321292745}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rocket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -245,7 +245,7 @@ GameObject:
   - component: {fileID: 2358140305283103953}
   - component: {fileID: 8012427106662195954}
   - component: {fileID: 1691190595900145256}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -351,7 +351,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8763165098923078408}
   - component: {fileID: 6912722883855433945}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Layer 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -440,9 +440,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1659852958649489153}
     m_Modifications:
+    - target: {fileID: 403735120091277573, guid: fb0fe9e0edd0e514fad941f214d65b88, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6939529405697266291, guid: fb0fe9e0edd0e514fad941f214d65b88, type: 3}
       propertyPath: m_Name
       value: Rocket Trails Particles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6939529405697266291, guid: fb0fe9e0edd0e514fad941f214d65b88, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8145945385662676316, guid: fb0fe9e0edd0e514fad941f214d65b88, type: 3}
       propertyPath: m_LocalPosition.x

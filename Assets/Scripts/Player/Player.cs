@@ -7,17 +7,21 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour, IObserver
 {
-  [SerializeField] private FakeShadow fakeShadow;
+  [Header("Attributes")]
   [SerializeField] private float damageInvulnerabilityTime = 2f;
   [SerializeField] private float damageFreezeTime = 0.2f;
-
   public float speed = 1;
+
+  [Header("Items")]
+  public ShieldBubble shieldBubble;
+  public Shotgun shotgun;
+  public Weapon altWeapon;
+
+  [Header("Misc")]
+  [SerializeField] private FakeShadow fakeShadow;
   public Transform itemMount;
   public Transform arm;
   public Aquarium aquarium;
-
-  public Shotgun shotgun;
-  public Weapon altWeapon;
   public Scroller backgroundImage;
 
   // State Machine
@@ -44,6 +48,7 @@ public class Player : MonoBehaviour, IObserver
   private Vector2 mobileLookVector = Vector2.down; // Make so look for movement take priority
   private PlayerInput playerInput;
   private HealthComponent healthComponent;
+  private ShieldComponent shieldComponent;
   private DamageFlash damageFlash;
   private SpriteRenderer spriteRenderer;
   private GameManager gameManager;
@@ -68,6 +73,7 @@ public class Player : MonoBehaviour, IObserver
     spriteRenderer = GetComponent<SpriteRenderer>();
     sprite = GetComponent<SpriteRenderer>();
     healthComponent = GetComponent<HealthComponent>();
+    shieldComponent = GetComponent<ShieldComponent>();
     damageFlash = GetComponent<DamageFlash>();
 
     // Input
@@ -85,9 +91,16 @@ public class Player : MonoBehaviour, IObserver
     // NOTE: Should I add invulnerable state ?
 
     healthComponent.OnLoseHealth = (source) => OnHit(source);
-    healthComponent.OnAffectHealth = (source, finalHealth) =>
+    healthComponent.OnAffectHealth = (source, finalValue) =>
     {
-      gameManager.SetHealth((int)finalHealth);
+      gameManager.SetHealth((int)finalValue);
+    };
+
+    shieldComponent.OnLoseShield = (source) => OnHitShield(source);
+    shieldComponent.OnAffectShield = (source, finalValue) =>
+    {
+      if (finalValue > 0) shieldBubble.Enable();
+      else shieldBubble.Disable();
     };
   }
 
@@ -287,6 +300,12 @@ public class Player : MonoBehaviour, IObserver
     onUnfreeze();
   }
 
+  private void OnHitShield(GameObject source)
+  {
+    shieldBubble.SpawnBrokenShieldParticles();
+    EnterInvulnerable();
+  }
+
   private void OnHit(GameObject source)
   {
     if (source.TryGetComponent(out ChunkObject chunkObject))
@@ -309,9 +328,7 @@ public class Player : MonoBehaviour, IObserver
     {
       stateContext.TransitionTo(moveState);
       EnterInvulnerable();
-      
     }));
-
   }
 
   private void EnterInvulnerable() {
