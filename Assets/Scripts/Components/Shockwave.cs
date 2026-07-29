@@ -67,7 +67,7 @@ public class Shockwave : MonoBehaviour
       lerpedAmount = Mathf.Lerp(startPos, endPos, elapsedTime / shockWaveTime);
 
       material.SetFloat(waveDistanceFromCenter, lerpedAmount);
-      col2d.radius = 0.1f + lerpedAmount;
+      col2d.radius = lerpedAmount / 2 + 0.1f;
 
       yield return null;
     }
