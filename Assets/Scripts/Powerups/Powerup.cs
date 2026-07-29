@@ -7,7 +7,7 @@ public enum PowerupType
   Coin,
   CoinBundle,
   ShieldPowerup,
-  NukePowerup,
+  ShockwavePowerup,
 }
 
 public abstract class Powerup : ChunkObject

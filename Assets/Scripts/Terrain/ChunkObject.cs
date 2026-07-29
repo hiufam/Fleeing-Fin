@@ -15,6 +15,7 @@ public enum ObjectType
   Coin,
   Powerup,
   NPC,
+  ShockwavePowerup,
 }
 
 public abstract class ChunkObject : MonoBehaviour
