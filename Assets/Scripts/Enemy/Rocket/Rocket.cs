@@ -16,6 +16,7 @@ public class Rocket : Enemy
   public float speed = 2f;
   public float lifeDuration = 2f;
   public bool IsActivate = false;
+  public RocketLaunchPad rocketLaunchPad;
   public Vector2 direction = Vector2.right;
   public Action onDestruct;
 
@@ -56,10 +57,16 @@ public class Rocket : Enemy
   public void Activate()
   {
     IsActivate = true;
+    rocketLaunchPad = null;
 
     animator.enabled = true;
     dischargeSprite.gameObject.SetActive(true);
     trailsParticles.Play();
+  }
+
+  public void Setup(RocketLaunchPad rocketLaunchPad)
+  {
+    this.rocketLaunchPad = rocketLaunchPad;
   }
 
   private void Init()
@@ -79,6 +86,7 @@ public class Rocket : Enemy
     if (!gameObject.activeSelf) return;
 
     IsActivate = false;
+    rocketLaunchPad = null;
 
     onDestruct?.Invoke();
     SpawnExplosionParticles();

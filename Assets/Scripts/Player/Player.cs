@@ -211,6 +211,7 @@ public class Player : MonoBehaviour, IObserver
   // Secondary use. Apply no knockback
   private void OnAltAttack(InputValue inputValue)
   {
+    shockwave.CallShockWave();
     if (shotgun == null) return;
 
     if (playerInput.currentControlScheme == "Gamepad")

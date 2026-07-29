@@ -130,9 +130,16 @@ public class RocketLaunchPad : Enemy
     rocket = poolRocket;
     rocket.transform.SetParent(holder.transform);
     rocket.transform.localPosition = rocketInitPosition; 
+
+    rocket.Setup(this);
     rocket.onDestruct = () =>
     {
       rocketPool.pool.Release(poolRocket);
+
+      if (rocket)
+      {
+        rocket.transform.SetParent(null);
+      }
     };
   }
 
@@ -158,9 +165,13 @@ public class RocketLaunchPad : Enemy
     {
       attacked = true;
 
-      rocket.direction = lookDirection;
-      rocket.transform.SetParent(null);
-      rocket.Activate();
+      if (rocket.rocketLaunchPad && rocket.rocketLaunchPad.GetEntityId() == GetEntityId())
+      {
+        rocket.direction = lookDirection;
+        rocket.Activate();
+        rocket.transform.SetParent(null);
+      }
+
       rocket = null;
 
       // Set variables values for returning
