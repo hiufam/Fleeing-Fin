@@ -126,9 +126,9 @@ public class Player : MonoBehaviour, IObserver
     UpdateSpriteAndRotation();
   }
 
-  public Vector2 GetFuturePosition()
+  public Vector2 GetFuturePosition(float futureTime = 0.4f)
   {
-    Vector2 pos = rb.linearVelocity + (Vector2)transform.position;
+    Vector2 pos = futureTime * (rb.linearVelocity + Vector2.down * rb.gravityScale) + (Vector2)transform.position;
     return pos;
   }
 

@@ -54,10 +54,12 @@ public class Rocket : Enemy
   {
     Destruct();
   }
-  public void Activate()
+  public void Activate(Vector2 direction)
   {
     IsActivate = true;
     rocketLaunchPad = null;
+    this.direction = direction;
+    transform.SetParent(null);
 
     animator.enabled = true;
     dischargeSprite.gameObject.SetActive(true);
@@ -85,6 +87,7 @@ public class Rocket : Enemy
   {
     if (!gameObject.activeSelf) return;
 
+    transform.SetParent(null);
     IsActivate = false;
     rocketLaunchPad = null;
 

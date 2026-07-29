@@ -1,8 +1,10 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class RocketLaunchPad : Enemy
 {
+  [Header("Attributes")]
   [SerializeField] private Transform holder;
   [SerializeField] private Rocket rocketPrefab;
 
@@ -15,6 +17,11 @@ public class RocketLaunchPad : Enemy
   public float speedModifier = 50f;
   public float attackTime = 1f;
   public float despawnTime = 4f;
+
+  [Header("Debugger")]
+  public bool enableDebugger = false;
+  public TextMeshPro debuggerDisplay;
+
   public Action onDespawn;
 
   private Vector2 rocketInitPosition = new Vector2(-1, -1);
@@ -40,6 +47,11 @@ public class RocketLaunchPad : Enemy
     playerTransform = player.transform;
 
     rocketPool = EnemeyObjectPool.Instance.rocketPool;
+
+    if (enableDebugger)
+    {
+      debuggerDisplay.gameObject.SetActive(true);
+    }
   }
 
   void OnEnable()
@@ -58,8 +70,20 @@ public class RocketLaunchPad : Enemy
 
   void FixedUpdate()
   {
+    if (enableDebugger)
+    {
+      debuggerDisplay.text = string.Format(
+        "Direction: {0}, {1} \n" +
+        "Attack Timer: {2} \n" +
+        "Attack: {3}"
+      , direction.x, direction.y,
+      attackTimer,
+      attacked.ToString());
+    }
+
     if (attacked)
     {
+      Debug.Log("Move");
       Move(destination, direction);
     }
 
@@ -132,15 +156,7 @@ public class RocketLaunchPad : Enemy
     rocket.transform.localPosition = rocketInitPosition; 
 
     rocket.Setup(this);
-    rocket.onDestruct = () =>
-    {
-      rocketPool.pool.Release(poolRocket);
-
-      if (rocket)
-      {
-        rocket.transform.SetParent(null);
-      }
-    };
+    rocket.onDestruct = () => rocketPool.pool.Release(poolRocket);
   }
 
   private void UpdateHolderRotation()
@@ -165,17 +181,13 @@ public class RocketLaunchPad : Enemy
     {
       attacked = true;
 
-      if (rocket.rocketLaunchPad && rocket.rocketLaunchPad.GetEntityId() == GetEntityId())
-      {
-        rocket.direction = lookDirection;
-        rocket.Activate();
-        rocket.transform.SetParent(null);
-      }
-
-      rocket = null;
-
       // Set variables values for returning
       direction = (origin - (Vector2)transform.localPosition).normalized;
+
+      if (rocket.rocketLaunchPad && rocket.rocketLaunchPad.GetEntityId() == GetEntityId())
+        rocket.Activate(lookDirection);
+
+      rocket = null;
     }
   }
 
