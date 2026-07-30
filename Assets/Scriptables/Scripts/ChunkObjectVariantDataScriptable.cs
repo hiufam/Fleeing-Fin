@@ -2,13 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[Serializable]
-public class PowerupItems {
-  public ObjectType objectType;
-  public int spawnWeight;
-  public ChunkObject prefab;
-}
-
 [CreateAssetMenu(fileName = "ChunkObjectVariantDataScriptable", menuName = "Scriptable Objects/ChunkObjectVariantDataScriptable")]
 public class ChunkObjectVariantDataScriptable : ScriptableObject
 {
@@ -29,6 +22,6 @@ public class CoinBundleVariantDataScriptable : ChunkObjectVariantDataScriptable
 [CreateAssetMenu(fileName = "PowerupVariantDataScriptable", menuName = "Scriptable Objects/PowerupVariantDataScriptable")]
 public class PowerupVariantDataScriptable : ChunkObjectVariantDataScriptable
 {
-  public PowerupItems[] powerupItems;
+  public PowerupItem[] powerupItems;
 }
 

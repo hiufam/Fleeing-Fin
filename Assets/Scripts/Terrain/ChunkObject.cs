@@ -24,7 +24,11 @@ public abstract class ChunkObject : MonoBehaviour
   public Chunk Chunk { get; set; }
   public abstract ObjectType Type { get; } 
   public abstract object GetData();
+
+  // This will load everytime the object is created from existing data, will not be called when the object first created
   public abstract void LoadData(object data);
+
+  // This will only load once when the object is created for the first time
   public abstract void LoadInitScriptableData(object data);
   public virtual void Enable()
   {

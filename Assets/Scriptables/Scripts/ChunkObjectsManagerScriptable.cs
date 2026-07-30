@@ -11,6 +11,7 @@ public class Items {
   public ChunkObjectVariantDataScriptable variantData;
 }
 
+// BIG NOTE: IF ANYTHING BELONG TO A CHUNK, BUT IT INSIDE THE SCRIPTABLE
 [CreateAssetMenu(fileName = "ChunkObjectsManagerScriptable", menuName = "Scriptable Objects/ChunkObjectsManagerScriptable")]
 public class ChunkObjectsManagerScriptable : ScriptableObject
 {

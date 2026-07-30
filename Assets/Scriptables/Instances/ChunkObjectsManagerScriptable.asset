@@ -53,3 +53,23 @@ MonoBehaviour:
     maxInstances: 99
     prefab: {fileID: 1552931002895558583, guid: 031731f471501524ba3a4e1e44b8b5e2, type: 3}
     variantData: {fileID: 11400000, guid: c21151e3f0d5d33408d1c3e230b67838, type: 2}
+  - objectType: 7
+    spawnWeight: 1
+    maxInstances: 99
+    prefab: {fileID: 7019721901856742858, guid: 7255d4712a6d4f04094d904805ca443b, type: 3}
+    variantData: {fileID: 11400000, guid: 6382bdf32ecb77e4dbfffda68fd43fee, type: 2}
+  - objectType: 3
+    spawnWeight: 0
+    maxInstances: 99
+    prefab: {fileID: 5514318383679914581, guid: 081ae92d7cbb3c14dbf0d7a0613e49a2, type: 3}
+    variantData: {fileID: 0}
+  - objectType: 4
+    spawnWeight: 0
+    maxInstances: 99
+    prefab: {fileID: 8612359698121429437, guid: 0d781dfeb208fc448989ed3382373857, type: 3}
+    variantData: {fileID: 0}
+  - objectType: 9
+    spawnWeight: 0
+    maxInstances: 99
+    prefab: {fileID: 8816527054173321207, guid: 021b56045d2cf464dacef3c44d72727d, type: 3}
+    variantData: {fileID: 0}
