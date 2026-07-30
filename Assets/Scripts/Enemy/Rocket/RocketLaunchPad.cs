@@ -83,7 +83,6 @@ public class RocketLaunchPad : Enemy
 
     if (attacked)
     {
-      Debug.Log("Move");
       Move(destination, direction);
     }
 

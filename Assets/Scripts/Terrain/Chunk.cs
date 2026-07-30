@@ -15,12 +15,14 @@ public struct ChunkDifficulty
 public struct ChunkItem
 {
   public int weight;
+  public int maxInstances;
   public ChunkObject prefab;
   public object initScriptableData;
 
-  public ChunkItem(int weight, ChunkObject prefab, object initScriptableData = null)
+  public ChunkItem(int weight, int maxInstances, ChunkObject prefab, object initScriptableData = null)
   {
     this.weight = weight;
+    this.maxInstances = maxInstances;
     this.prefab = prefab;
     this.initScriptableData = initScriptableData;
   }
@@ -59,6 +61,7 @@ public class Chunk : MonoBehaviour
   public SpriteRenderer spriteRenderer;
   public Sprite originChunkSprite;
   public List<ChunkObject> chunkObjects = new List<ChunkObject>();
+  public Dictionary<ObjectType, int> chunkObjectsCount = new Dictionary<ObjectType, int>();
   public List<ChunkItem> items = new List<ChunkItem>();
   public List<ChunkSpriteItem> spriteItems = new List<ChunkSpriteItem>();
   public Vector2 npcSpawnOffset = new Vector2(0, 2);
@@ -224,7 +227,7 @@ public class Chunk : MonoBehaviour
     {
       objectsManager.items.ForEach((o) =>
       {
-        items.Add(new ChunkItem(o.spawnWeight, o.prefab, o.variantData));
+        items.Add(new ChunkItem(o.spawnWeight, o.maxInstances, o.prefab, o.variantData));
       });
     }
   }
@@ -261,9 +264,10 @@ public class Chunk : MonoBehaviour
 
       if (ChunkItem == null) return;
       
+      ObjectType objectType = ChunkItem.Value.prefab.Type;
       // NOTE: this part could be made better
       // ChunkObject o = Instantiate(ChunkItem.Value.prefab, spawnPosition, Quaternion.identity);
-      ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(ChunkItem.Value.prefab.Type);
+      ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(objectType);
       
       ChunkObject o = chunkObjectsPool.pool.Get();
 
@@ -272,6 +276,11 @@ public class Chunk : MonoBehaviour
       o.LoadInitScriptableData(ChunkItem.Value.initScriptableData);
 
       chunkObjects.Add(o);
+
+      if (chunkObjectsCount.TryGetValue(objectType, out int currentValue))
+        chunkObjectsCount[objectType] = currentValue + 1;
+      else 
+        chunkObjectsCount[objectType] = 1; 
     });
 
     // Debugging
@@ -380,15 +389,22 @@ public class Chunk : MonoBehaviour
 
     foreach (ChunkObjectData od in objectData)
     {
+      ObjectType objectType = od.type;
       // NOTE: this part can also be made better
       // ChunkObject o = Instantiate(prefabItems.Find((i) => i.objectType == od.type).prefab, new Vector2(od.position.x, od.position.y), Quaternion.identity);
-      ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(od.type);
+      ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(objectType);
       ChunkObject o = chunkObjectsPool.pool.Get();
       Vector2 spawnPosition = new Vector2(od.position.x, od.position.y) + chunkBottomLeft;
 
       o.transform.position = spawnPosition;
       o.Chunk = this;
+
       chunkObjects.Add(o);
+
+      if (chunkObjectsCount.TryGetValue(objectType, out int currentValue))
+        chunkObjectsCount[objectType] = currentValue + 1;
+      else 
+        chunkObjectsCount[objectType] = 1; 
 
       // Loading data to object if any
       o.LoadData(od.data);
@@ -507,7 +523,19 @@ public class Chunk : MonoBehaviour
   private ChunkItem? PickItem()
   {
     int totalWeight = 0;
-    foreach (ChunkItem item in items)
+
+    ChunkItem[] formattedItems = items.Where((item, index) =>
+    {
+      ObjectType objectType = item.prefab.Type;
+      int maxInstancesCount = item.maxInstances;
+
+      if ((chunkObjectsCount.TryGetValue(objectType, out int value) && value >= maxInstancesCount) || maxInstancesCount == 0)
+        return false;
+
+      return true;
+    }).ToArray();
+
+    foreach (ChunkItem item in formattedItems)
     {
       totalWeight += item.weight;
     }
@@ -515,7 +543,7 @@ public class Chunk : MonoBehaviour
     int roll = UnityEngine.Random.Range(0, totalWeight);
 
     int cumulative = 0;
-    foreach (ChunkItem item in items)
+    foreach (ChunkItem item in formattedItems)
     {
       cumulative += item.weight;
       if (roll < cumulative)

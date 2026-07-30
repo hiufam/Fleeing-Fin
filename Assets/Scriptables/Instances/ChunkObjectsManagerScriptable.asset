@@ -15,45 +15,41 @@ MonoBehaviour:
   items:
   - objectType: 1
     spawnWeight: 50
+    maxInstances: 99
     prefab: {fileID: 4818632159588974413, guid: 62f57a44a438b8542a4ab3924528ac33, type: 3}
     variantData: {fileID: 0}
   - objectType: 2
     spawnWeight: 10
+    maxInstances: 99
     prefab: {fileID: 694135415394022693, guid: 63db9e1fa8842294a90c99b8cd3d9621, type: 3}
     variantData: {fileID: 0}
   - objectType: 2
     spawnWeight: 10
+    maxInstances: 99
     prefab: {fileID: 694135415394022693, guid: 63db9e1fa8842294a90c99b8cd3d9621, type: 3}
     variantData: {fileID: 11400000, guid: 0c1c5b6f3c8793a488c9bfc0871ffd1c, type: 2}
   - objectType: 0
     spawnWeight: 0
+    maxInstances: 99
     prefab: {fileID: 880776740800990846, guid: 3766a5ff1f9608b449f8c1bca4f161f1, type: 3}
-    variantData: {fileID: 0}
-  - objectType: 3
-    spawnWeight: 100
-    prefab: {fileID: 5514318383679914581, guid: 081ae92d7cbb3c14dbf0d7a0613e49a2, type: 3}
-    variantData: {fileID: 0}
-  - objectType: 4
-    spawnWeight: 100
-    prefab: {fileID: 8612359698121429437, guid: 0d781dfeb208fc448989ed3382373857, type: 3}
-    variantData: {fileID: 0}
-  - objectType: 9
-    spawnWeight: 100
-    prefab: {fileID: 8816527054173321207, guid: 021b56045d2cf464dacef3c44d72727d, type: 3}
     variantData: {fileID: 0}
   - objectType: 6
     spawnWeight: 0
+    maxInstances: 99
     prefab: {fileID: 3956222758333137542, guid: 07658e187389dee4599d1f1c9edd33ea, type: 3}
     variantData: {fileID: 0}
   - objectType: 8
     spawnWeight: 0
+    maxInstances: 99
     prefab: {fileID: 8464736160720623164, guid: 2976e88181e4f794dbe91ac839b447d0, type: 3}
     variantData: {fileID: 0}
   - objectType: 5
     spawnWeight: 1
+    maxInstances: 99
     prefab: {fileID: 1552931002895558583, guid: 031731f471501524ba3a4e1e44b8b5e2, type: 3}
     variantData: {fileID: 11400000, guid: be44fb5d4f32ac24c93d59299cbce4d2, type: 2}
   - objectType: 5
     spawnWeight: 1
+    maxInstances: 99
     prefab: {fileID: 1552931002895558583, guid: 031731f471501524ba3a4e1e44b8b5e2, type: 3}
     variantData: {fileID: 11400000, guid: c21151e3f0d5d33408d1c3e230b67838, type: 2}

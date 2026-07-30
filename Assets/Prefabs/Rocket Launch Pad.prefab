@@ -149,7 +149,7 @@ MonoBehaviour:
   speedModifier: 30
   attackTime: 1
   despawnTime: 4
-  enableDebugger: 1
+  enableDebugger: 0
   debuggerDisplay: {fileID: 6401613562171793030}
 --- !u!1 &4514841083419795712
 GameObject:

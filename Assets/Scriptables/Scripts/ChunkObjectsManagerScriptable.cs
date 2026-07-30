@@ -6,6 +6,7 @@ using UnityEngine;
 public class Items {
   public ObjectType objectType;
   public int spawnWeight;
+  public int maxInstances = 99;
   public ChunkObject prefab;
   public ChunkObjectVariantDataScriptable variantData;
 }
