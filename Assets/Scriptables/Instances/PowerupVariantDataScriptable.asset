@@ -15,7 +15,7 @@ MonoBehaviour:
   powerupItems:
   - spawnWeight: 10
     prefab: {fileID: 5514318383679914581, guid: 081ae92d7cbb3c14dbf0d7a0613e49a2, type: 3}
-  - spawnWeight: 5
+  - spawnWeight: 7
     prefab: {fileID: 8612359698121429437, guid: 0d781dfeb208fc448989ed3382373857, type: 3}
-  - spawnWeight: 1
+  - spawnWeight: 2
     prefab: {fileID: 8816527054173321207, guid: 021b56045d2cf464dacef3c44d72727d, type: 3}

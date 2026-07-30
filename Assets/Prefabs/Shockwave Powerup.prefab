@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6208493319707508207}
   - component: {fileID: 8343277134186369374}
-  - component: {fileID: 6562997411969035709}
+  - component: {fileID: 8797393652558399339}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 570123320310169545}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: -1.5, z: 0}
+  m_LocalPosition: {x: 0.5, y: -2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -82,17 +82,17 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1818895167833987099, guid: 140b8db919adb3b4fb2396dfc6521752, type: 3}
+  m_Sprite: {fileID: -9101666827998245079, guid: 140b8db919adb3b4fb2396dfc6521752, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.8125, y: 0.875}
+  m_Size: {x: 0.875, y: 0.875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &6562997411969035709
+--- !u!95 &8797393652558399339
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
