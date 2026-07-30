@@ -47,7 +47,6 @@ public class SpikeShield : Weapon
   {
     if (isEnabled || usageTimer > 0) return false;
     
-    usageTimer = usageDuration;
     Enable();
 
     return true;
@@ -60,8 +59,6 @@ public class SpikeShield : Weapon
 
   public void Disable()
   {
-    gameObject.SetActive(false);
-
     spriteRenderer.color = new Color(0, 0, 0, 0);
     cl.enabled = false;
     isEnabled = false;
@@ -70,11 +67,10 @@ public class SpikeShield : Weapon
 
   public void Enable()
   {
-    gameObject.SetActive(true);
-
     spriteRenderer.color = Color.white;
     cl.enabled = true;
     isEnabled = true;
+    usageTimer = 0f;
     healthComponent.ResetHealth();
   }
  
@@ -85,14 +81,13 @@ public class SpikeShield : Weapon
       rotationRef.RotateAround(rotationRef.position, Vector3.forward, spinSpeed * Time.deltaTime);
     }
 
-    if (usageTimer > 0)
+    if (isEnabled)
     {
-      usageTimer -= Time.deltaTime;
-    }
-
-    if (usageTimer <= 0 && isEnabled)
-    {
-      Disable(); 
+      usageTimer += Time.deltaTime;
+      if (usageTimer > usageDuration)
+      {
+        Disable(); 
+      }
     }
   }
   
