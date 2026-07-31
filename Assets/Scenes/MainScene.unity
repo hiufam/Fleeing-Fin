@@ -4976,7 +4976,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!50 &1409241822
 Rigidbody2D:
   serializedVersion: 5
@@ -5880,7 +5880,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1563128113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7861,7 +7861,7 @@ MonoBehaviour:
   saveZonePerChunks: 15
   nextCheckPointIndex: 0
   prevCheckPointIndex: 0
-  customChunkChance: 0.1
+  customChunkChance: 0.02
   home: {fileID: 1916978452}
   removalShredder: {fileID: 1409241826}
   removalShredderClone: {fileID: 1563128113}

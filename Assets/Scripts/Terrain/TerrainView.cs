@@ -23,6 +23,7 @@ public class TerrainView : MonoBehaviour
   public bool removeChunks = true;
   public int removalDestinationIndex = -15;
   public int removalHeightLoopMultiplier = 0;
+  public int removalPositionUpdateIgnorance = 5;
   public int deleteThreshold = 3;
   public int2 removalChunkIndex;
   public int2 removalAbsoluteChunkIndex;
@@ -326,9 +327,7 @@ public class TerrainView : MonoBehaviour
   }
 
   private void UpdateRemovalPosition()
-  {
-    if (!removalShredder.gameObject.activeSelf) return;
-
+  { 
     // Handle case where player below removal
     if (playerAbsoluteChunkIndex.y < removalAbsoluteChunkIndex.y)
     {
@@ -364,6 +363,9 @@ public class TerrainView : MonoBehaviour
 
     if (removalShredder.destination == null && removalAbsoluteChunkIndex.y < removalDestinationIndex)
     {
+      // If player can still see removal, not update its position
+      if (playerAbsoluteChunkIndex.y - removalAbsoluteChunkIndex.y < removalPositionUpdateIgnorance) return;
+      
       if (!loop)
       {
         removalShredder.SetDestination(new Vector2(0, removalDestinationIndex * chunkRectHeight));
