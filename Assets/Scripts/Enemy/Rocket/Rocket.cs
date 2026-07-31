@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class Rocket : Enemy
 {
+  [Header("Attribute")]
+  public float damage = 1;
+
   [Header("Particles")]
   [SerializeField] private ParticleSystem explosionParticles;
   [SerializeField] private ParticleSystem debrisParticles;
@@ -53,6 +56,7 @@ public class Rocket : Enemy
   void OnTriggerEnter2D(Collider2D collision)
   {
     Destruct();
+    Hit(collision.gameObject);
   }
   public void Activate(Vector2 direction)
   {
@@ -94,6 +98,14 @@ public class Rocket : Enemy
     onDestruct?.Invoke();
     SpawnExplosionParticles();
     SpawnDebisParticles();
+  }
+
+  private void Hit(GameObject gameObject)
+  {
+    if (gameObject.TryGetComponent(out HealthComponent healthComponent))
+    {
+      healthComponent.AffectHealth(-damage, this.gameObject);
+    }
   }
 
   private void SpawnExplosionParticles()

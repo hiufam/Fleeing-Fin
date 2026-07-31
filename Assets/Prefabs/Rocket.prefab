@@ -174,7 +174,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2, y: 0.8}
+  m_Size: {x: 1, y: 0.6}
   m_EdgeRadius: 0
 --- !u!95 &5272868176073976329
 Animator:
@@ -210,6 +210,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70c6ce1002b904740b5235897379eeeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rocket
+  damage: 1
   explosionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
   debrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
   trailsParticles: {fileID: 3605727896978828722}
@@ -218,6 +219,7 @@ MonoBehaviour:
   speed: 16
   lifeDuration: 5
   IsActivate: 0
+  rocketLaunchPad: {fileID: 0}
   direction: {x: 1, y: 0}
 --- !u!114 &6060525827321292745
 MonoBehaviour:
@@ -231,7 +233,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c4b48bfcf2c2614497315843368fca6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  shieldComponent: {fileID: 0}
   maxHealth: 3
+  health: 3
   isInvulnerable: 0
   isDead: 0
 --- !u!1 &6243222484685972239
