@@ -297,7 +297,7 @@ public class Chunk : MonoBehaviour
   {
     if (!gameManager || chunkDifficulties.Length == 0) return;
 
-    int difficultyIndex = Mathf.Min(gameManager.difficulty, chunkDifficulties.Length - 1);
+    int difficultyIndex = Mathf.Min(gameManager.GetDifficulty(), chunkDifficulties.Length - 1);
     ChunkDifficulty chunkDifficulty = chunkDifficulties[difficultyIndex];
 
     minimumDistanceBetweenObjects = Mathf.Max(20f * (1f - chunkDifficulty.objectsDensityScale / 100f), 0.1f);

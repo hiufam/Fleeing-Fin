@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public bool gameStart = false;
 
   [Header("Difficulty")]
+  public int difficultyIncreaseRate = 15;
   public ChunkDifficulty[] chunkDifficulties;
 
   [Header("Stat Displays")]
@@ -23,7 +24,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   private int mCoin = 0;
   private int mHealth = 0;
+  private int currentCheckPointIndex = 0;
   private List<IObserver> observers = new List<IObserver>();
+  private TerrainView terrainView;
 
   private static GameManager instance;
 
@@ -43,6 +46,22 @@ public class GameManager : MonoBehaviour, IObserverableSubject
       }
       return instance;
     }
+  }
+
+  void Awake()
+  {
+    terrainView = GetComponent<TerrainView>();
+  }
+
+  public int GetDifficulty()
+  {
+    if (currentCheckPointIndex != terrainView.prevCheckPointIndex)
+    {
+      currentCheckPointIndex = terrainView.prevCheckPointIndex;
+      difficulty = currentCheckPointIndex / difficultyIncreaseRate;
+    }
+    
+    return difficulty;
   }
 
   public void StartGame()
