@@ -7771,7 +7771,7 @@ MonoBehaviour:
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
   chunkSpritesManager: {fileID: 11400000, guid: da8ea5a4dc7bd1e44915b65e33313ffd, type: 2}
-  customChunkScriptable: {fileID: 11400000, guid: e519b122d79ab2e4d86242d5f108b458, type: 2}
+  customChunkManager: {fileID: 11400000, guid: e003d1d3072a11d4a9369a4d4c89073a, type: 2}
   rotationConstraint: {fileID: 877995719}
 --- !u!114 &2078997413
 MonoBehaviour:
@@ -7861,6 +7861,7 @@ MonoBehaviour:
   saveZonePerChunks: 15
   nextCheckPointIndex: 0
   prevCheckPointIndex: 0
+  customChunkChance: 0.1
   home: {fileID: 1916978452}
   removalShredder: {fileID: 1409241826}
   removalShredderClone: {fileID: 1563128113}

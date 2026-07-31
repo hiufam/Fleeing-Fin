@@ -7,7 +7,7 @@ public abstract class NPC : ChunkObject
 {
   public override ObjectType Type => ObjectType.NPC;
 
-  public override void LoadInitScriptableData(object data)
+  public override void LoadInitData(object data)
   {
   }
 

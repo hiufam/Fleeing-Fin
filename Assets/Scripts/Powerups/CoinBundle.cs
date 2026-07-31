@@ -61,7 +61,7 @@ public class CoinBundle : Powerup
     };
   }
 
-  public override void LoadInitScriptableData(object data)
+  public override void LoadInitData(object data)
   {
     CoinBundleVariantDataScriptable variantData = (CoinBundleVariantDataScriptable)data;
 

@@ -104,7 +104,7 @@ GameObject:
   m_Component:
   - component: {fileID: 609166566213169033}
   - component: {fileID: 1831923565283228875}
-  - component: {fileID: 5715074337598414351}
+  - component: {fileID: 3420996997214566316}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
@@ -186,25 +186,30 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &5715074337598414351
-Animator:
-  serializedVersion: 7
+--- !u!114 &3420996997214566316
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7041829714118538685}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9b2477d6c86186a4fbd6bb0643eb9711, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc79ad3ec92455243a98f7487fe3aa7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleAnimator
+  framesPerSecond: 12
+  spriteRenderer: {fileID: 1831923565283228875}
+  isLoop: 1
+  autoPlay: 1
+  frames:
+  - {fileID: -6615561503534198236, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: -9052515482397204405, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: 7731238543080247335, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: -4352328313742069203, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: 1832151513833620428, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: 1098415930594237731, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: -471972102268501586, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: -8001985221595714232, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: 544048918481458198, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}
+  - {fileID: 6313237220372311381, guid: 0ef9e30515050944db1bdcaf300f13be, type: 3}

@@ -29,11 +29,15 @@ public abstract class ChunkObject : MonoBehaviour
   public abstract void LoadData(object data);
 
   // This will only load once when the object is created for the first time
-  public abstract void LoadInitScriptableData(object data);
+  public abstract void LoadInitData(object data);
+  
+  // Must manually be called
   public virtual void Enable()
   {
     active = true;
   }
+
+  // Must manually be called
   public virtual void Disable()
   {
     active = false;

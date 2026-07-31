@@ -18,7 +18,6 @@ public class TerrainView : MonoBehaviour
   [SerializeField] private int chunkWidth = 5; 
   [SerializeField] private int chunkHeight = 3; 
   public int chunkLoopMultiplier = 15; // NOTE: Max would be 8325 before reaching float point imprecision
-  
 
   [Header("Removal")]
   public bool removeChunks = true;
@@ -38,6 +37,7 @@ public class TerrainView : MonoBehaviour
   public int saveZonePerChunks = 20;
   public int nextCheckPointIndex;
   public int prevCheckPointIndex = 0;
+  public float customChunkChance = 0.02f;
 
   public GameObject home;
   public Shredder removalShredder;
@@ -642,31 +642,7 @@ public class TerrainView : MonoBehaviour
   {
     Chunk chunk = Instantiate(chunkPrefab, chunkPos, Quaternion.identity);
 
-    // if (chunkData != null)
-    // {
-    //   chunk.isChallenge = chunkData.isChallenge;
-    //   chunk.isSafeZone = chunkData.isSafeZone;
-    // }
-
-    // // For every n - 1 chunks there is a safe zone 
-    // // NOTE: Some objects might get despawned if they go to safe zone
-    // if (indexY % saveZonePerChunks == 0) 
-    //   chunk.isSafeZone = true;
-
-    // if (!challengeManager.allowChallenge &&
-    //     indexY >= challengeManager.currentChallengeChunkIndicesRange[0] && 
-    //     indexY <= challengeManager.currentChallengeChunkIndicesRange[1]
-    // ) chunk.isChallenge = true;
-  
-    // if (challengeManager.isDoingChallenge)
-    // {
-    //   chunk.isChallenge = true;
-    // }
-    
-
-    chunk.x = indexX;
-    chunk.y = indexY;
-    chunk.CreateObjects(chunkData);
+    chunk.Setup(indexX, indexY, chunkData);
   
     return chunk;
   }

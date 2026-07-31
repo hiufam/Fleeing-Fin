@@ -19,7 +19,7 @@ public class GenericPowerup : Powerup
 
   public override PowerupType PowerupType => PowerupType.GeneticPowerup;
 
-  public override void LoadInitScriptableData(object data)
+  public override void LoadInitData(object data)
   {
     PowerupVariantDataScriptable powerupVariant = (PowerupVariantDataScriptable)data;
     PowerupItem[] powerupItems = powerupVariant.powerupItems;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using NUnit.Framework;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -49,6 +50,7 @@ public class ChunkData
   public float heightMultipler;
   public bool isSafeZone;
   public bool isChallenge;
+  public bool isCustom;
   public Color color;
   public ChunkObjectData[] chunkObjects;
   public Sprite sprite;
@@ -89,6 +91,8 @@ public class Chunk : MonoBehaviour
 
   private int saveZonePerChunks = 21; // Default value of 21
   private int chunkIndex;
+  private bool isCustomChunk = false;
+  private float customChunkChance;
   private Rect spriteRect = new Rect(4, 4, 192, 192);
   private Vector2 center;
   private Vector2 offset;
@@ -99,10 +103,11 @@ public class Chunk : MonoBehaviour
   private WallColliders wallColliders;
   private Collider2D[] colliders;
   private ChunkDifficulty[] chunkDifficulties;
+  private CustomChunkScriptable[] customChunks;
   private ChunkObjectsManagerScriptable objectsManager;
   private ChunkSpritesManagerScriptable spritesManager;
   private NPCManagerScriptable NPCManager;
-  private CustomChunkScriptable customChunkScriptable;
+  private CustomChunksManagerScriptable customChunksManager;
   
   public void OnDestroy()
   {
@@ -129,7 +134,10 @@ public class Chunk : MonoBehaviour
     objectsManager = gameManager.chunkObjectsManager;
     spritesManager = gameManager.chunkSpritesManager;
     NPCManager = gameManager.NPCManager;
+    customChunksManager = gameManager.customChunkManager;
 
+    customChunkChance = terrainView.customChunkChance;
+    customChunks = customChunksManager.items;
     chunkIndex = (int)(transform.position.y / chunkHeight);
 
     SetupDifficulty();
@@ -177,17 +185,29 @@ public class Chunk : MonoBehaviour
       color = color,
       isSafeZone = isSafeZone,
       isChallenge = isChallenge,
+      isCustom = isCustomChunk,
       sprite = spriteRenderer.sprite,
       wallColliders = wallColliders,
     };
   }
 
-  public void CreateObjects(ChunkData data = null)
+  public void Setup(int x, int y, ChunkData data = null)
+  {
+    this.x = x;
+    this.y = y;
+
+    SetupProperties(data);
+    SetupWall(data);
+    SetupObjects(data);
+  }
+
+  private void SetupProperties(ChunkData data = null)
   {
     if (data != null)
     {
       isChallenge = data.isChallenge;
       isSafeZone = data.isSafeZone;
+      isCustomChunk = data.isCustom;
     }
     else
     {
@@ -200,9 +220,17 @@ public class Chunk : MonoBehaviour
         (y >= challengeManager.currentChallengeChunkIndicesRange[0] && 
         y <= challengeManager.currentChallengeChunkIndicesRange[1])
       ) isChallenge = true;
+
+      float customChunkRoll = UnityEngine.Random.value; 
+      if (customChunkRoll <= customChunkChance)
+      {
+        isCustomChunk = true;
+      }
     }
+  }
 
-
+  public void SetupWall(ChunkData data = null)
+  {
     if (isSafeZone && y == 0)
       spriteRenderer.sprite = originChunkSprite;
 
@@ -210,15 +238,37 @@ public class Chunk : MonoBehaviour
     
     if (data != null)
     {
-      SetupExistingObjects(data);
       SetupExistingWall(data);
     }
     else
     {
-      SetupNewObjects();
       SetupNewWall();
-      SetupNewNPCs();
     }
+  }
+
+  public void SetupObjects(ChunkData data = null)
+  {
+    if (isSafeZone || isChallenge) return;
+    
+    if (data != null)
+    {
+      SetupExistingObjects(data);
+    }
+    else
+    {
+      if (isCustomChunk)
+      {
+        int randomIndex = UnityEngine.Random.Range(0, customChunks.Length);
+
+        CustomChunkScriptable customChunk = customChunks[randomIndex];
+        SpawnCustomChunk(customChunk);
+      }
+      else
+      {
+        SetupNewObjects();
+        SetupNewNPCs(); 
+      }
+    }    
   }
 
   private void InitObjects()
@@ -273,7 +323,7 @@ public class Chunk : MonoBehaviour
 
       o.transform.position = spawnPosition;
       o.Chunk = this;
-      o.LoadInitScriptableData(ChunkItem.Value.initScriptableData);
+      o.LoadInitData(ChunkItem.Value.initScriptableData);
 
       chunkObjects.Add(o);
 

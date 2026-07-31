@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public ChunkObjectsManagerScriptable chunkObjectsManager;
   public NPCManagerScriptable NPCManager;
   public ChunkSpritesManagerScriptable chunkSpritesManager;
-  public CustomChunkScriptable customChunkScriptable;
+  public CustomChunksManagerScriptable customChunkManager;
 
   [Header("Misc")]
   public Transform rotationConstraint;

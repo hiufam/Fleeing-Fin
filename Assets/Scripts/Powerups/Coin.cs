@@ -25,9 +25,39 @@ public class Coin : Powerup
     totalFrames = simpleAnimator.frames.Length;
   }
 
+  void OnEnable()
+  {
+    Enable();
+  }
+
+  void OnDisable()
+  {
+    Disable();
+  }
+
   public void SetupAnimator(int posX)
   {
     simpleAnimator.ResetAndPlay(Mathf.Abs(posX) % (totalFrames - 1));
+  }
+
+  public override void Enable()
+  {
+    base.Enable();
+  }
+
+  public override void LoadData(object data)
+  {
+    SetupAnimator((int)transform.position.x);
+  }
+
+  public override void LoadInitData(object data)
+  {
+    SetupAnimator((int)transform.position.x);
+  }
+
+  public override void Disable()
+  {
+    base.Disable();
   }
 
   void OnTriggerEnter2D(Collider2D collision)

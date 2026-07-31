@@ -131,7 +131,7 @@ public class Seeker : ChunkObject
     speed = seekerData.speed;
   }
 
-  public override void LoadInitScriptableData(object data)
+  public override void LoadInitData(object data)
   {
   }
 

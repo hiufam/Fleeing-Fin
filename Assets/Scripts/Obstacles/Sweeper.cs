@@ -77,7 +77,7 @@ public class Sweeper : ChunkObject
     transform.rotation = new Quaternion(0, 0, sweeperData.rotationZ, sweeperData.rotationW);
   }
 
-  public override void LoadInitScriptableData(object data)
+  public override void LoadInitData(object data)
   {
     if (data == null) return;
     SweeperVariantDataScriptable dataScriptable = (SweeperVariantDataScriptable)data;

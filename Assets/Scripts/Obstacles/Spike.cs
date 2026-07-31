@@ -52,7 +52,7 @@ public class Spike : ChunkObject
   {
   }
 
-  public override void LoadInitScriptableData(object data)
+  public override void LoadInitData(object data)
   {
   }
 

@@ -24,7 +24,7 @@ public abstract class Powerup : ChunkObject
   {
   }
 
-  public override void LoadInitScriptableData(object data)
+  public override void LoadInitData(object data)
   {
   }
 }
