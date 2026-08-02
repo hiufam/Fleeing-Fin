@@ -1,28 +1,27 @@
 using UnityEngine;
 
-public class RocketLaunchPadSpawner : MonoBehaviour, IObserver
+public class RocketLaunchPadSpawner : MonoBehaviour
 {
 
   [Header("Object")]
   public Player player;
+  public float spawnInterval = 1f;
+  public bool isSpawning = false;
   public float spawnOffsetX = 100f;
   public float spawnOffsetY = 100f; 
-  public float spawnInternal = 1f;
   public RectTransform destinationArea;
   public RocketLaunchPadPool rocketLaunchPadPool;
 
-  private bool gameStart = false;
+  private float spawnTimer = 0f;
   private float verticalRange;
   private float horizontalRange;
-  private float spawnTimer = 0f;
 
-  private GameManager gameManager;
+  private RocketsSpawnerManager rocketsSpawnerManager;
 
 
   void Start()
   {
-    gameManager = GameManager.Instance;
-    gameManager.Attach(this);
+    rocketsSpawnerManager = RocketsSpawnerManager.Instance;
 
     rocketLaunchPadPool = EnemeyObjectPool.Instance.rocketLaunchPadPool;
 
@@ -32,7 +31,7 @@ public class RocketLaunchPadSpawner : MonoBehaviour, IObserver
 
   void Update()
   {
-    if (!gameStart) return;
+    if (!isSpawning) return;
 
     UpdatePosition();
     UpdateSpawnTimer();
@@ -47,7 +46,7 @@ public class RocketLaunchPadSpawner : MonoBehaviour, IObserver
   {
     spawnTimer += Time.deltaTime;
 
-    if (spawnTimer > spawnInternal)
+    if (spawnTimer > spawnInterval)
     {
       Vector2[] pos = ChooseDestination();
 
@@ -99,11 +98,5 @@ public class RocketLaunchPadSpawner : MonoBehaviour, IObserver
 
       return new Vector2[] {new Vector2(spawnX, spawnY), new Vector2(x, y)};
     }
-  }
-
-  public void ObserserUpdate(IObserverableSubject subject)
-  {
-    GameManager gameManager = (GameManager)subject;
-    gameStart = gameManager.gameStart;
   }
 }

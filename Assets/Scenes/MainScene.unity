@@ -2756,9 +2756,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketLaunchPadSpawner
   player: {fileID: 1463458026}
+  spawnInterval: 1
+  isSpawning: 0
   spawnOffsetX: 20
   spawnOffsetY: 10
-  spawnInternal: 1
   destinationArea: {fileID: 507000070}
 --- !u!224 &649070966
 RectTransform:
@@ -5880,7 +5881,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1563128113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7727,6 +7728,7 @@ GameObject:
   - component: {fileID: 2078997414}
   - component: {fileID: 2078997415}
   - component: {fileID: 2078997416}
+  - component: {fileID: 2078997417}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -7764,9 +7766,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   difficulty: 0
+  rocketsSpawnerDifficulty: 0
   gameStart: 0
+  difficultyIncreaseRate: 15
+  rocketsSpawnerDifficultyIncreaseRate: 30
   chunkDifficulties:
+  - objectsDensityScale: 50
+  - objectsDensityScale: 60
   - objectsDensityScale: 70
+  - objectsDensityScale: 75
   heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
@@ -7839,10 +7847,11 @@ MonoBehaviour:
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   chunkWidth: 7
   chunkHeight: 5
-  chunkLoopMultiplier: 8324
+  chunkLoopMultiplier: 30
   removeChunks: 1
   removalDestinationIndex: -16
   removalHeightLoopMultiplier: 0
+  removalPositionUpdateIgnorance: 4
   deleteThreshold: 3
   removalChunkIndex:
     x: 0
@@ -7865,6 +7874,25 @@ MonoBehaviour:
   home: {fileID: 1916978452}
   removalShredder: {fileID: 1409241826}
   removalShredderClone: {fileID: 1563128113}
+--- !u!114 &2078997417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078997410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f47f068d276faba4d874b385c592f5ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketsManager
+  isSpawning: 0
+  duration: 15
+  intervalBetweenSpawners: 15
+  intervalBetweenRockets: 1
+  rocketLaunchPadSpawner: {fileID: 649070965}
+  spawnerEnableTimer: 0
+  spawnerDurationTimer: 0
 --- !u!1 &2094890738
 GameObject:
   m_ObjectHideFlags: 0

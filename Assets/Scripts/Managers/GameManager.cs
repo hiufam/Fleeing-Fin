@@ -4,10 +4,12 @@ using UnityEngine;
 public class GameManager : MonoBehaviour, IObserverableSubject
 {
   public int difficulty = 0;
+  public int rocketsSpawnerDifficulty = 0;
   public bool gameStart = false;
 
   [Header("Difficulty")]
   public int difficultyIncreaseRate = 15;
+  public int rocketsSpawnerDifficultyIncreaseRate = 30;
   public ChunkDifficulty[] chunkDifficulties;
 
   [Header("Stat Displays")]
@@ -62,6 +64,17 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     }
     
     return difficulty;
+  }
+
+  public int GetRocketsSpawnerDifficulty()
+  {
+    if (currentCheckPointIndex != terrainView.prevCheckPointIndex)
+    {
+      currentCheckPointIndex = terrainView.prevCheckPointIndex;
+      rocketsSpawnerDifficulty = currentCheckPointIndex / rocketsSpawnerDifficultyIncreaseRate;
+    }
+    
+    return rocketsSpawnerDifficulty;
   }
 
   public void StartGame()
