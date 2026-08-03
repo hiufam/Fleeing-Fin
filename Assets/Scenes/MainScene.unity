@@ -7769,12 +7769,21 @@ MonoBehaviour:
   rocketsSpawnerDifficulty: 0
   gameStart: 0
   difficultyIncreaseRate: 15
-  rocketsSpawnerDifficultyIncreaseRate: 30
   chunkDifficulties:
   - objectsDensityScale: 50
+  - objectsDensityScale: 55
   - objectsDensityScale: 60
+  - objectsDensityScale: 65
   - objectsDensityScale: 70
   - objectsDensityScale: 75
+  rocketsSpawnerDifficultyIncreaseRate: 30
+  rocketsSpawnerDifficulties:
+  - duration: 10
+    intervalBetweenRockets: 1
+    intervalBetweenSpawners: 30
+  - duration: 15
+    intervalBetweenRockets: 0.5
+    intervalBetweenSpawners: 10
   heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
@@ -7885,10 +7894,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f47f068d276faba4d874b385c592f5ff, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RocketsManager
+  m_EditorClassIdentifier: Assembly-CSharp::RocketsSpawnerManager
   isSpawning: 0
   duration: 15
-  intervalBetweenSpawners: 15
+  intervalBetweenSpawners: 60
   intervalBetweenRockets: 1
   rocketLaunchPadSpawner: {fileID: 649070965}
   spawnerEnableTimer: 0

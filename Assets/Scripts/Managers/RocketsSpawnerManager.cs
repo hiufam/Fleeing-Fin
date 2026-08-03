@@ -1,5 +1,13 @@
-using System.Collections;
+using System;
 using UnityEngine;
+
+[Serializable]
+public struct RocketsSpawnerDifficulty
+{
+  public float duration;
+  public float intervalBetweenRockets;
+  public float intervalBetweenSpawners;
+}
 
 public class RocketsSpawnerManager : MonoBehaviour, IObserver
 {
@@ -40,8 +48,8 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
   {
     gameManager = GameManager.Instance;   
     gameManager.Attach(this);
-
-    rocketLaunchPadSpawner.spawnInterval = intervalBetweenRockets;
+    
+    UpdateDifficulty();
   }
 
   void Update()
@@ -59,8 +67,10 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
       {
         isSpawning = false;
         rocketLaunchPadSpawner.isSpawning = false;
-
+    
         spawnerDurationTimer = 0f;
+
+        UpdateDifficulty();
       }
  
       return;
@@ -74,6 +84,17 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
       rocketLaunchPadSpawner.isSpawning = true;
       spawnerEnableTimer = 0f;
     }
+  }
+
+  private void UpdateDifficulty()
+  {
+    RocketsSpawnerDifficulty difficulty = gameManager.GetRocketsSpawnerDifficulty();
+    
+    duration = difficulty.duration;
+    intervalBetweenSpawners = difficulty.intervalBetweenSpawners;
+    intervalBetweenRockets = difficulty.intervalBetweenRockets;
+
+    rocketLaunchPadSpawner.spawnInterval = intervalBetweenRockets;
   }
 
 

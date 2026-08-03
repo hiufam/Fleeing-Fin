@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,10 +8,13 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public int rocketsSpawnerDifficulty = 0;
   public bool gameStart = false;
 
-  [Header("Difficulty")]
+  [Header("Chunk Difficulty")]
   public int difficultyIncreaseRate = 15;
-  public int rocketsSpawnerDifficultyIncreaseRate = 30;
   public ChunkDifficulty[] chunkDifficulties;
+  
+  [Header("Rockets Spawner Difficulty")]
+  public int rocketsSpawnerDifficultyIncreaseRate = 30;
+  public RocketsSpawnerDifficulty[] rocketsSpawnerDifficulties;
 
   [Header("Stat Displays")]
   public HeartsCount heartsCount;
@@ -53,28 +57,22 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   void Awake()
   {
     terrainView = GetComponent<TerrainView>();
+    terrainView.onNewIndices = (indices) =>
+    {
+      difficulty = Mathf.Max(difficulty, indices.y);
+    };
   }
 
-  public int GetDifficulty()
+  public RocketsSpawnerDifficulty GetRocketsSpawnerDifficulty()
   {
-    if (currentCheckPointIndex != terrainView.prevCheckPointIndex)
-    {
-      currentCheckPointIndex = terrainView.prevCheckPointIndex;
-      difficulty = currentCheckPointIndex / difficultyIncreaseRate;
-    }
-    
-    return difficulty;
+    int difIndex = Mathf.Min(difficulty / rocketsSpawnerDifficultyIncreaseRate, rocketsSpawnerDifficulties.Length - 1);
+    return rocketsSpawnerDifficulties[difIndex];
   }
 
-  public int GetRocketsSpawnerDifficulty()
+  public ChunkDifficulty GetChunkDifficulty()
   {
-    if (currentCheckPointIndex != terrainView.prevCheckPointIndex)
-    {
-      currentCheckPointIndex = terrainView.prevCheckPointIndex;
-      rocketsSpawnerDifficulty = currentCheckPointIndex / rocketsSpawnerDifficultyIncreaseRate;
-    }
-    
-    return rocketsSpawnerDifficulty;
+    int difIndex = Mathf.Min(difficulty / difficultyIncreaseRate, chunkDifficulties.Length - 1);
+    return chunkDifficulties[difIndex];
   }
 
   public void StartGame()

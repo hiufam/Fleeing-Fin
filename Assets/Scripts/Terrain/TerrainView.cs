@@ -48,6 +48,8 @@ public class TerrainView : MonoBehaviour
   public ChunkCache[] chunksCache = new ChunkCache[9];
   public Dictionary<ObjectType, ChunkObjectsPool> chunkObjectsPools = new();
   
+  public Action<int2> onNewIndices;
+
   private float chunkRectWidth;
   private float chunkRectHeight;
   private int2 prevRemovalChunkIndex;
@@ -128,9 +130,9 @@ public class TerrainView : MonoBehaviour
     playerAbsoluteChunkIndex = GetActualPositionChunkIndices(playerChunkIndex);
     
     UpdateTerrainLoop();
-    UpdateRemovalPosition();
     UpdateScenery(); 
     UpdateChunks();
+    UpdateRemovalPosition();
     UpdateChunkRemoval();
 
     challengeManager.CheckChallenge(playerAbsoluteChunkIndex.y);
@@ -335,7 +337,8 @@ public class TerrainView : MonoBehaviour
     }
 
     if (removalShredderClone.gameObject.activeSelf)
-    {      removalTransformClone.position = new Vector2(
+    {      
+      removalTransformClone.position = new Vector2(
         removalTransform.position.x, 
         removalTransform.position.y - maxLoopHeight
       );
@@ -391,6 +394,8 @@ public class TerrainView : MonoBehaviour
     if (playerChunkIndex.x != prevPlayerChunkIndex.x || 
         playerChunkIndex.y != prevPlayerChunkIndex.y)
     {
+      onNewIndices?.Invoke(playerAbsoluteChunkIndex);
+
       GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex);
       return;
     }

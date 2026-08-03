@@ -102,7 +102,6 @@ public class Chunk : MonoBehaviour
   private ChallengeManager challengeManager;
   private WallColliders wallColliders;
   private Collider2D[] colliders;
-  private ChunkDifficulty[] chunkDifficulties;
   private CustomChunkScriptable[] customChunks;
   private ChunkObjectsManagerScriptable objectsManager;
   private ChunkSpritesManagerScriptable spritesManager;
@@ -130,7 +129,6 @@ public class Chunk : MonoBehaviour
     challengeManager = ChallengeManager.Instance;
 
     saveZonePerChunks = terrainView.saveZonePerChunks;
-    chunkDifficulties = gameManager.chunkDifficulties;
     objectsManager = gameManager.chunkObjectsManager;
     spritesManager = gameManager.chunkSpritesManager;
     NPCManager = gameManager.NPCManager;
@@ -156,7 +154,7 @@ public class Chunk : MonoBehaviour
     int heightMultipler = terrainView.heightLoopMultiplier;
     int chunkMultiplier = terrainView.chunkLoopMultiplier;
 
-    int chunkColorIndex = Mathf.Abs((chunkIndex + heightMultipler * chunkMultiplier) / saveZonePerChunks) % 5;
+    int chunkColorIndex = Mathf.Abs((chunkIndex + heightMultipler * chunkMultiplier) / saveZonePerChunks) % 4;
 
     // wallRenderer.material.SetVector("_TargetColor", wallColors[chunkColorIndex]);
     // wallRenderer.material.SetVector("_TargetColor2", wallColors[chunkColorIndex]);
@@ -295,11 +293,9 @@ public class Chunk : MonoBehaviour
 
   private void SetupDifficulty()
   {
-    if (!gameManager || chunkDifficulties.Length == 0) return;
+    if (!gameManager) return;
 
-    int difficultyIndex = Mathf.Min(gameManager.GetDifficulty(), chunkDifficulties.Length - 1);
-    ChunkDifficulty chunkDifficulty = chunkDifficulties[difficultyIndex];
-
+    ChunkDifficulty chunkDifficulty = gameManager.GetChunkDifficulty();
     minimumDistanceBetweenObjects = Mathf.Max(20f * (1f - chunkDifficulty.objectsDensityScale / 100f), 0.1f);
   }
 
