@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb7ef80bc0eaeb449c6d89b52af476c, type: 3}
+  m_Name: Challenge Set 5
+  m_EditorClassIdentifier: Assembly-CSharp::ChallengeSetScriptable
+  loop: 1
+  scramble: 1
+  seeding: 1
+  interval: 2
+  challenges:
+  - {fileID: 11400000, guid: 088dd4a016823e24e8d86687169cfe5d, type: 2}
+  - {fileID: 11400000, guid: e29ce93e92934af41bc59ec61136a4d2, type: 2}
+  - {fileID: 11400000, guid: 30cfcabd5ade16f47bf44631e1ad6cbb, type: 2}

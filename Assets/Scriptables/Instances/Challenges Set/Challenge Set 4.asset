@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb7ef80bc0eaeb449c6d89b52af476c, type: 3}
+  m_Name: Challenge Set 4
+  m_EditorClassIdentifier: Assembly-CSharp::ChallengeSetScriptable
+  loop: 1
+  scramble: 0
+  seeding: 2
+  interval: 2
+  challenges:
+  - {fileID: 11400000, guid: c68448353c1695b4fb59e48c7b65dcc8, type: 2}
+  - {fileID: 11400000, guid: 18b883e1080352a45ae2060c2e6e4639, type: 2}
+  - {fileID: 11400000, guid: 9f099e4e56c53e945ae26c0da5f742ea, type: 2}
+  - {fileID: 11400000, guid: 1714e5102fef3be4f8adc56f07571051, type: 2}
+  - {fileID: 11400000, guid: ba0ebc2214f80da41b223eb19b2af541, type: 2}
+  - {fileID: 11400000, guid: bcf8672d571d75d4b81d9d927f70c50f, type: 2}
+  - {fileID: 11400000, guid: e2fb668bf403cae48a2bd9c7162f915b, type: 2}
+  - {fileID: 11400000, guid: 9f099e4e56c53e945ae26c0da5f742ea, type: 2}
+  - {fileID: 11400000, guid: fd01f1abbcba5d249b8baf3a8e20d1df, type: 2}
+  - {fileID: 11400000, guid: bcf8672d571d75d4b81d9d927f70c50f, type: 2}

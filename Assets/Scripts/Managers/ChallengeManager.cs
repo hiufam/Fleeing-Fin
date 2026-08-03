@@ -22,6 +22,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
   public float timeBetweenChanllengeItems = 1f;
   public ChallengeArea challengeArea;
   public ChallengeSetScriptable[] challengeSets;
+  public ChallengeScriptable[] challenges;
 
   [Header("Other")]
   public EnemeyObjectPool enemeyObjectPool;
@@ -113,8 +114,8 @@ public class ChallengeManager : MonoBehaviour, IObserver
 
     challengeArea.EnableContainment();
 
-    // SpawnChallengeItems(challenges[0]);
-    StartCoroutine(ChallengeClock(challengeSets[0]));
+    int challengeIndex = UnityEngine.Random.Range(0, challengeSets.Length);
+    StartCoroutine(ChallengeClock(challengeSets[challengeIndex]));
   }
 
   public void EndChallenge()
@@ -192,7 +193,24 @@ public class ChallengeManager : MonoBehaviour, IObserver
     };
   }
 
+  private ChallengeScriptable PickRandomChallenge()
+  {
+    int index = UnityEngine.Random.Range(0, challenges.Length);
+    return challenges[index];
+  }
   
+  private void NullFirst(int?[] array, int target)
+  {
+    for (int i = 0; i < array.Length; i++)
+    {
+      if (array[i] == target)
+      {
+        array[i] = null;
+        return;
+      }
+    }
+  }
+
   private IEnumerator ChallengeClock(ChallengeSetScriptable challengeSet)
   {
     float elapsedTime = 0f;
@@ -202,7 +220,17 @@ public class ChallengeManager : MonoBehaviour, IObserver
     float setTime = setInterval;
     int setIndex = 0;
     int setLength = challengeSet.challenges.Length;
-    ChallengeScriptable[] challenge = challengeSet.challenges;
+    ChallengeScriptable[] setChallenges = challengeSet.challenges;
+    
+    int seeding = challengeSet.seeding;
+    int seedingCount = seeding;
+    int?[] seedIndices = new int?[seeding];
+
+    for (int i = 0; i < seedIndices.Length; i++)
+    {
+      int insertionIndex = UnityEngine.Random.Range(0, setChallenges.Length);
+      seedIndices[i] = insertionIndex;
+    }
 
     while (elapsedTime < challengeTime)
     {
@@ -212,13 +240,36 @@ public class ChallengeManager : MonoBehaviour, IObserver
 
       if (setTime > setInterval)
       {
+        if (seedingCount > 0 && seedIndices.Contains(setIndex))
+        {
+          SpawnChallengeItems(PickRandomChallenge());
+          NullFirst(seedIndices, setIndex);
+
+          seedingCount--;
+
+          setTime = 0f;
+          continue;
+        }
+
         if (setIndex < setLength)
         {
-          SpawnChallengeItems(challenge[setIndex]);
+          SpawnChallengeItems(setChallenges[setIndex]);
         }
         
         if (loop)
         {
+          // Re-seeding
+          if (setIndex + 1 == setLength)
+          {
+            for (int i = 0; i < seedIndices.Length; i++)
+            {
+              int insertionIndex = UnityEngine.Random.Range(0, setChallenges.Length);
+              seedIndices[i] = insertionIndex;
+            }
+
+            seedingCount = seeding;
+          }
+
           setIndex = (setIndex + 1) % setLength;
         }
         else
