@@ -7856,7 +7856,7 @@ MonoBehaviour:
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   chunkWidth: 7
   chunkHeight: 5
-  chunkLoopMultiplier: 30
+  chunkLoopMultiplier: 45
   removeChunks: 1
   removalDestinationIndex: -16
   removalHeightLoopMultiplier: 0

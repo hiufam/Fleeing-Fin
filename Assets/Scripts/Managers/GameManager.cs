@@ -5,16 +5,23 @@ using UnityEngine;
 public class GameManager : MonoBehaviour, IObserverableSubject
 {
   public int difficulty = 0;
-  public int rocketsSpawnerDifficulty = 0;
   public bool gameStart = false;
 
   [Header("Chunk Difficulty")]
+  public int chunkDifficulty = 0;
   public int difficultyIncreaseRate = 15;
   public ChunkDifficulty[] chunkDifficulties;
   
   [Header("Rockets Spawner Difficulty")]
+  public int rocketsSpawnerDifficulty = 0;
   public int rocketsSpawnerDifficultyIncreaseRate = 30;
   public RocketsSpawnerDifficulty[] rocketsSpawnerDifficulties;
+
+  [Header("Rocket Difficulty")]
+  public int rocketDifficulty = 0;
+  public int rocketDifficultyIncreaseRate = 15;
+  public RocketDifficulty[] rocketDifficulties;
+
 
   [Header("Stat Displays")]
   public HeartsCount heartsCount;
@@ -66,13 +73,25 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public RocketsSpawnerDifficulty GetRocketsSpawnerDifficulty()
   {
     int difIndex = Mathf.Min(difficulty / rocketsSpawnerDifficultyIncreaseRate, rocketsSpawnerDifficulties.Length - 1);
+    rocketsSpawnerDifficulty = difIndex;
+
     return rocketsSpawnerDifficulties[difIndex];
   }
 
   public ChunkDifficulty GetChunkDifficulty()
   {
     int difIndex = Mathf.Min(difficulty / difficultyIncreaseRate, chunkDifficulties.Length - 1);
+    chunkDifficulty = difIndex;
+
     return chunkDifficulties[difIndex];
+  }
+
+  public RocketDifficulty GetRocketDifficulty()
+  {
+    int difIndex = Mathf.Min(difficulty / rocketDifficultyIncreaseRate, rocketDifficulties.Length - 1);
+    rocketDifficulty = difIndex;
+
+    return rocketDifficulties[difIndex];
   }
 
   public void StartGame()

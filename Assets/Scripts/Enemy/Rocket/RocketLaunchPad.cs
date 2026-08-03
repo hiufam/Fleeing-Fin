@@ -38,6 +38,7 @@ public class RocketLaunchPad : Enemy
   private float currentSpeed = 0f;
   private float attackTimer = 0f;
   private float despawnTimer = 0f;
+  private GameManager gameManager;
 
   public override EnemyType Type => EnemyType.RocketLaunchPad;
 
@@ -45,6 +46,8 @@ public class RocketLaunchPad : Enemy
   {
     player =  Player.GetPlayers()[0];
     playerTransform = player.transform;
+
+    gameManager = GameManager.Instance;
 
     rocketPool = EnemeyObjectPool.Instance.rocketPool;
 
@@ -62,10 +65,6 @@ public class RocketLaunchPad : Enemy
   void OnDisable()
   {
     Deactivate();
-  }
-
-  void Start()
-  {
   }
 
   void FixedUpdate()
@@ -156,7 +155,23 @@ public class RocketLaunchPad : Enemy
 
     rocket.Setup(this);
     rocket.onDestruct = () => rocketPool.pool.Release(poolRocket);
+
+    UpdateDifficulty();
   }
+
+  private void UpdateDifficulty()
+  {
+    RocketDifficulty difficulty = gameManager.GetRocketDifficulty();
+    
+    if (rocket)
+    {
+      rocket.speed = difficulty.speed;
+      rocket.damage = difficulty.damage;
+    }
+
+    attackTime = difficulty.attackTime;
+  }
+
 
   private void UpdateHolderRotation()
   {

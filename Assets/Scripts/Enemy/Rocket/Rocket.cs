@@ -1,6 +1,15 @@
 using System;
 using UnityEngine;
 
+[Serializable]
+public struct RocketDifficulty
+{
+  public float damage;
+  public float speed;  
+  public float attackTime;
+}
+
+
 public class Rocket : Enemy
 {
   [Header("Attribute")]
