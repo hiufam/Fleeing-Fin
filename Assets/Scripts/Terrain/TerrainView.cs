@@ -336,6 +336,7 @@ public class TerrainView : MonoBehaviour
       playerTransform.position = (Vector2)removalTransform.position + new Vector2(0, 1f);
     }
 
+    // Handle case where removal not visible after player teleported to the beginning of the loop
     if (removalShredderClone.gameObject.activeSelf)
     {      
       removalTransformClone.position = new Vector2(
@@ -344,6 +345,7 @@ public class TerrainView : MonoBehaviour
       );
     }
 
+    // Update check point
     if (playerAbsoluteChunkIndex.y >= nextCheckPointIndex) {
       prevCheckPointIndex = nextCheckPointIndex;
 
@@ -351,41 +353,28 @@ public class TerrainView : MonoBehaviour
       
       // Assure removal is below save zone 
       removalDestinationIndex = prevCheckPointIndex - 1;
+      removalShredder.RemoveDestination();
     }
 
     if (removalAbsoluteChunkIndex.y >= removalDestinationIndex)
     {
       removalShredder.speed = removalShredder.newSpeed;
-    }
-
-    if (removalShredder.destination != null && removalAbsoluteChunkIndex.y >= removalDestinationIndex)
-    {
-      removalShredder.speed = removalShredder.newSpeed;
       removalShredder.RemoveDestination();
     }
-
-    if (removalShredder.destination == null && removalAbsoluteChunkIndex.y < removalDestinationIndex)
+    else
     {
       // If player can still see removal, not update its position
+      if (removalShredder.destination != null) return;
       if (playerAbsoluteChunkIndex.y - removalAbsoluteChunkIndex.y < removalPositionUpdateIgnorance) return;
       
       if (!loop)
       {
         removalShredder.SetDestination(new Vector2(0, removalDestinationIndex * chunkRectHeight));
+        return;
       }
-      else
-      {
-        if (removalHeightLoopMultiplier < heightLoopMultiplier)
-        {
-          removalShredder.speed = 100f;
-        }
-        
-        if (removalHeightLoopMultiplier == heightLoopMultiplier)
-        {
-          removalShredder.speed = removalShredder.newSpeed;
-          removalShredder.SetDestination(new Vector2(0, removalDestinationIndex % chunkLoopMultiplier * chunkRectHeight));
-        }
-      }
+
+      removalShredder.speed = removalShredder.newSpeed;
+      removalShredder.SetDestination(new Vector2(0, removalDestinationIndex % chunkLoopMultiplier * chunkRectHeight));
     }
   }
 

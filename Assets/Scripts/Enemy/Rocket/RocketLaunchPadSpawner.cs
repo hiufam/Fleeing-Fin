@@ -31,8 +31,6 @@ public class RocketLaunchPadSpawner : MonoBehaviour
 
   void Update()
   {
-    if (!isSpawning) return;
-
     UpdatePosition();
     UpdateSpawnTimer();
   }
@@ -44,6 +42,8 @@ public class RocketLaunchPadSpawner : MonoBehaviour
 
   private void UpdateSpawnTimer()
   {
+    if (!isSpawning) return;
+
     spawnTimer += Time.deltaTime;
 
     if (spawnTimer > spawnInterval)

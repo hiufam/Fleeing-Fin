@@ -7776,13 +7776,13 @@ MonoBehaviour:
   - objectsDensityScale: 65
   - objectsDensityScale: 70
   - objectsDensityScale: 75
-  rocketsSpawnerDifficultyIncreaseRate: 30
+  rocketsSpawnerDifficultyIncreaseRate: 15
   rocketsSpawnerDifficulties:
   - duration: 10
     intervalBetweenRockets: 1
     intervalBetweenSpawners: 30
   - duration: 15
-    intervalBetweenRockets: 0.5
+    intervalBetweenRockets: 0.8
     intervalBetweenSpawners: 10
   heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
