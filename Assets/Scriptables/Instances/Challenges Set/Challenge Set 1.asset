@@ -16,9 +16,13 @@ MonoBehaviour:
   scrabbleAfterFirstLoop: 0
   interval: 2
   challenges:
-  - {fileID: 11400000, guid: c68448353c1695b4fb59e48c7b65dcc8, type: 2}
-  - {fileID: 11400000, guid: 63bb9fbaf036d7049a2a0393859d923c, type: 2}
-  - {fileID: 11400000, guid: 18b883e1080352a45ae2060c2e6e4639, type: 2}
-  - {fileID: 11400000, guid: f5456b3d79f97fd4d89ac2b5502706a3, type: 2}
-  - {fileID: 11400000, guid: 1714e5102fef3be4f8adc56f07571051, type: 2}
-  - {fileID: 11400000, guid: 78de9dd8d94712a49a720f31498da547, type: 2}
+  - {fileID: 11400000, guid: 9f099e4e56c53e945ae26c0da5f742ea, type: 2}
+  - {fileID: 11400000, guid: d70ed617fc34dfd489b1d1c98b4f05ca, type: 2}
+  - {fileID: 11400000, guid: bcf8672d571d75d4b81d9d927f70c50f, type: 2}
+  - {fileID: 11400000, guid: 6621364eca1e4f94db3df4ee406244f5, type: 2}
+  - {fileID: 11400000, guid: fd01f1abbcba5d249b8baf3a8e20d1df, type: 2}
+  - {fileID: 11400000, guid: 7c6367384d9489f40bb28f66005fed6e, type: 2}
+  - {fileID: 11400000, guid: 088dd4a016823e24e8d86687169cfe5d, type: 2}
+  - {fileID: 11400000, guid: e29ce93e92934af41bc59ec61136a4d2, type: 2}
+  - {fileID: 11400000, guid: 915a0283e2a463b43b08b5db50669d4b, type: 2}
+  - {fileID: 11400000, guid: e2151c4e84a41e542a8a91ed00ff2399, type: 2}

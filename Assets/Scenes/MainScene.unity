@@ -7766,8 +7766,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   difficulty: 0
-  rocketsSpawnerDifficulty: 0
   gameStart: 0
+  chunkDifficulty: 0
   difficultyIncreaseRate: 15
   chunkDifficulties:
   - objectsDensityScale: 50
@@ -7776,14 +7776,24 @@ MonoBehaviour:
   - objectsDensityScale: 65
   - objectsDensityScale: 70
   - objectsDensityScale: 75
+  rocketsSpawnerDifficulty: 0
   rocketsSpawnerDifficultyIncreaseRate: 15
   rocketsSpawnerDifficulties:
   - duration: 10
     intervalBetweenRockets: 1
-    intervalBetweenSpawners: 30
+    intervalBetweenSpawners: 10
   - duration: 15
     intervalBetweenRockets: 0.8
     intervalBetweenSpawners: 10
+  rocketDifficulty: 0
+  rocketDifficultyIncreaseRate: 15
+  rocketDifficulties:
+  - damage: 1
+    speed: 16
+    attackTime: 1
+  - damage: 1
+    speed: 32
+    attackTime: 0.5
   heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
@@ -7828,7 +7838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeManager
   challengeZoneSize: 5
-  challengeInterval: 60
+  challengeInterval: 2
   allowChallenge: 1
   challengeCompleted: 1
   isDoingChallenge: 0
