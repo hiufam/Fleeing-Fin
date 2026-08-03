@@ -9,7 +9,7 @@ public enum DestinationCheck
   Horizontal,
 }
 
-public class Shredder : MonoBehaviour
+public class Shredder : MonoBehaviour, IObserver
 {
   [Header("Attributes")]
   public float speed = 5f;
@@ -28,30 +28,33 @@ public class Shredder : MonoBehaviour
   public Vector2 direction = Vector2.up; // WARNING: Remember to normalize
   public Vector2? destination = null;
 
-  private TerrainView terrainView;
+  private bool gameStart = false;
   private float distanceTotal;
   private float currentSpeed = 0f;
   private Vector2 origin;
   private Transform playerTransform;
   private Action onReachDestination;
 
+  private TerrainView terrainView;
+  private GameManager gameManager;
 
   void Start()
   {
     terrainView = TerrainView.Instance;
+    gameManager = GameManager.Instance;
+
+    gameManager.Attach(this);
+    gameStart = gameManager.gameStart;
+
     playerTransform = player.transform;
 
     newSpeed = speed;
   }
 
-  // Update is called once per frame
-  void Update()
-  {
-
-  }
-
   void FixedUpdate()
   {
+    if (!gameStart) return;
+
     UpdateMovement();
     if (destination != null)
     {
@@ -154,5 +157,11 @@ public class Shredder : MonoBehaviour
     {
       healthComponent.AffectHealth(-damage, this.gameObject);
     }
+  }
+
+  public void ObserserUpdate(IObserverableSubject subject)
+  {
+    GameManager gameManager = (GameManager)subject;
+    gameStart = gameManager.gameStart;
   }
 }

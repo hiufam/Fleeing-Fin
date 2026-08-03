@@ -54,6 +54,8 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
 
   void Update()
   {
+    if (!gameStart) return;
+
     UpdateTimers();
   }
 

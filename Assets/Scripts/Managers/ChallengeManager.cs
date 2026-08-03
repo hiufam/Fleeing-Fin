@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.Rendering.Universal.Internal;
 
-public class ChallengeManager : MonoBehaviour
+public class ChallengeManager : MonoBehaviour, IObserver
 {
   [Header("Challenge Chunk")]
   public int challengeZoneSize = 10;
@@ -26,11 +26,14 @@ public class ChallengeManager : MonoBehaviour
   [Header("Other")]
   public EnemeyObjectPool enemeyObjectPool;
 
+  private bool gameStart = false;
   private int challengeZoneYLocalMaxStartIndex;
   private int challengeZoneYStartIndex;
   private int lastestChallengeCompleted = 0; // for safe gate
   private float challengeGenerateTimer = 0f;
+
   private TerrainView terrainView;
+  private GameManager gameManager;
 
   private List<ChallengeItem> challengeItems = new();
 
@@ -58,6 +61,9 @@ public class ChallengeManager : MonoBehaviour
   void Start()
   {
     terrainView = TerrainView.Instance;
+    gameManager = GameManager.Instance;
+
+    gameManager.Attach(this);
 
     // Start from 1 because 0 index is reserved for safe zone
     challengeZoneYLocalMaxStartIndex = terrainView.saveZonePerChunks - challengeZoneSize - 1;
@@ -74,7 +80,7 @@ public class ChallengeManager : MonoBehaviour
 
   public void UpdateChallengeGenerateTimer(int yIndex)
   {
-    if (!allowChallenge || !challengeCompleted || isDoingChallenge) 
+    if (!gameStart || !allowChallenge || !challengeCompleted || isDoingChallenge) 
       return;
 
     challengeGenerateTimer += Time.deltaTime;
@@ -227,5 +233,11 @@ public class ChallengeManager : MonoBehaviour
     }
 
     EndChallenge();
+  }
+
+  public void ObserserUpdate(IObserverableSubject subject)
+  {
+    GameManager gameManager = (GameManager)subject;
+    gameStart = gameManager.gameStart;
   }
 }
