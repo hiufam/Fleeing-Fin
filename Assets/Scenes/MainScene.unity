@@ -7849,6 +7849,10 @@ MonoBehaviour:
   timeBetweenChanllengeItems: 1
   challengeArea: {fileID: 1387932681}
   challengeSets:
+  - {fileID: 11400000, guid: ba959072cab11b04f99c5fea1d29a0e8, type: 2}
+  - {fileID: 11400000, guid: 04cdb0490deebb34b90f52c7dc776020, type: 2}
+  - {fileID: 11400000, guid: fe8d6d6c8cfa5ff448edf3a6f83dbbd4, type: 2}
+  - {fileID: 11400000, guid: 002b9619702867243af03bf7f88221de, type: 2}
   - {fileID: 11400000, guid: 48619973644a3ea46a2065d74b0601b4, type: 2}
   challenges:
   - {fileID: 11400000, guid: c68448353c1695b4fb59e48c7b65dcc8, type: 2}

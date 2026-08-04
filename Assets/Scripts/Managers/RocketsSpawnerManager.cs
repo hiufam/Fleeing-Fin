@@ -13,6 +13,7 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
 {
   [Header("Attributes")]
   public bool isSpawning = false;
+  public bool enable = true;
   public float duration = 15f;
   public float intervalBetweenSpawners = 60f;
   public float intervalBetweenRockets = 1f;
@@ -54,9 +55,24 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
 
   void Update()
   {
-    if (!gameStart) return;
+    if (!gameStart || !enable) return;
 
     UpdateTimers();
+  }
+
+  public void Disable()
+  {
+    enable = false;
+
+    isSpawning = false;
+    rocketLaunchPadSpawner.isSpawning = false;
+    
+    spawnerDurationTimer = 0f;
+  }
+
+  public void Enable()
+  {
+    enable = true;
   }
 
   private void UpdateTimers()

@@ -5,7 +5,6 @@ using System.Linq;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Pool;
-using UnityEngine.Rendering.Universal.Internal;
 
 public class ChallengeManager : MonoBehaviour, IObserver
 {
@@ -35,6 +34,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
 
   private TerrainView terrainView;
   private GameManager gameManager;
+  private RocketsSpawnerManager rocketsSpawnerManager;
 
   private List<ChallengeItem> challengeItems = new();
 
@@ -62,6 +62,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
   void Start()
   {
     terrainView = TerrainView.Instance;
+    rocketsSpawnerManager = RocketsSpawnerManager.Instance;
     gameManager = GameManager.Instance;
 
     gameManager.Attach(this);
@@ -113,6 +114,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     isDoingChallenge = true;
 
     challengeArea.EnableContainment();
+    rocketsSpawnerManager.Disable();
 
     int challengeIndex = UnityEngine.Random.Range(0, challengeSets.Length);
     StartCoroutine(ChallengeClock(challengeSets[challengeIndex]));
@@ -128,6 +130,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     Debug.Log(string.Format("Challenge Completed: {0}", lastestChallengeCompleted));
 
     challengeArea.RemoveContainment();
+    rocketsSpawnerManager.Enable();
   }
 
   private void SpawnChallengeItems(ChallengeScriptable challenge)

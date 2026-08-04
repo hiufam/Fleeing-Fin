@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeSetScriptable
   loop: 1
   scramble: 1
-  seeding: 1
+  seeding: 2
   interval: 2
   challenges:
   - {fileID: 11400000, guid: 088dd4a016823e24e8d86687169cfe5d, type: 2}
