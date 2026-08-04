@@ -22,6 +22,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public int rocketDifficultyIncreaseRate = 15;
   public RocketDifficulty[] rocketDifficulties;
 
+  [Header("Challenge Difficulty")]
+  public int challengeDifficulty = 0;
+  public int challengeDifficultyIncreaseRate = 15;
+  public ChallengeDifficulty[] challengeDifficulties;
+
 
   [Header("Stat Displays")]
   public HeartsCount heartsCount;
@@ -92,6 +97,14 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     rocketDifficulty = difIndex;
 
     return rocketDifficulties[difIndex];
+  }
+
+  public ChallengeDifficulty GetChallengeDifficulty()
+  {
+    int difIndex = Mathf.Min(difficulty / challengeDifficultyIncreaseRate, challengeDifficulties.Length - 1);
+    challengeDifficulty = difIndex;
+
+    return challengeDifficulties[difIndex];
   }
 
   public void StartGame()

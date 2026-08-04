@@ -7794,6 +7794,15 @@ MonoBehaviour:
   - damage: 1
     speed: 32
     attackTime: 0.5
+  challengeDifficulty: 0
+  challengeDifficultyIncreaseRate: 15
+  challengeDifficulties:
+  - sideRockets: 0
+    obstaclesSpawnChance: 0
+    obstacles: 
+  - sideRockets: 0
+    obstaclesSpawnChance: 0.2
+    obstacles: 01000000
   heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
@@ -7931,6 +7940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketsSpawnerManager
   isSpawning: 0
+  enable: 1
   duration: 15
   intervalBetweenSpawners: 60
   intervalBetweenRockets: 1

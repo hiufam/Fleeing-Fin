@@ -6,15 +6,29 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Pool;
 
+[Serializable]
+public struct ChallengeDifficulty
+{
+  public bool sideRockets;
+  public float obstaclesSpawnChance;
+
+  [Range(1, 100)] 
+  [Tooltip("DO NOT set it to above 90.")]
+  public float overrideObjectsDensityScale;
+  public ObjectType[] obstacles;
+}
+
 public class ChallengeManager : MonoBehaviour, IObserver
 {
   [Header("Challenge Chunk")]
   public int challengeZoneSize = 10;
   public float challengeInterval = 1f;
   public bool allowChallenge = false;
+  public bool allowObstacles = false;
   public bool challengeCompleted = true;
   public bool isDoingChallenge = false;
   public int2 currentChallengeChunkIndicesRange = int2.zero;
+  public ChallengeDifficulty difficulty;
 
   [Header("Challenge Attributes")]
   public float challengeTime = 10f;
@@ -105,6 +119,11 @@ public class ChallengeManager : MonoBehaviour, IObserver
 
     currentChallengeChunkIndicesRange[0] = nextChallengeStartIndex;
     currentChallengeChunkIndicesRange[1] = nextChallengeStartIndex + challengeZoneSize - 1;
+
+    // Set up difficulty
+    difficulty = gameManager.GetChallengeDifficulty();
+    allowObstacles = UnityEngine.Random.value <= difficulty.obstaclesSpawnChance;
+
   
     Debug.Log(string.Format("Challenge start at: {0} and {1}", currentChallengeChunkIndicesRange[0], currentChallengeChunkIndicesRange[1]));
   }
@@ -123,6 +142,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
   public void EndChallenge()
   {
     isDoingChallenge = false;
+    allowObstacles = false;
     allowChallenge = true;
     challengeCompleted = true;
     lastestChallengeCompleted = currentChallengeChunkIndicesRange[1];

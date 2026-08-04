@@ -246,7 +246,6 @@ public class Chunk : MonoBehaviour
 
   public void SetupObjects(ChunkData data = null)
   {
-    if (isSafeZone || isChallenge) return;
     
     if (data != null)
     {
@@ -254,18 +253,35 @@ public class Chunk : MonoBehaviour
     }
     else
     {
+      if (isSafeZone) return;
+
+      // Challenge Chunk
+      if (isChallenge)
+      {        
+        if (challengeManager.allowObstacles)
+        {
+          float overrideObjectsDensityScale = challengeManager.difficulty.overrideObjectsDensityScale;
+          minimumDistanceBetweenObjects = Mathf.Max(20f * (1f - overrideObjectsDensityScale / 100f), 0.1f);
+          
+          SetupNewObjects(challengeManager.difficulty.obstacles);
+        }
+
+        return;
+      }
+
+      // Custom Chunk
       if (isCustomChunk)
       {
         int randomIndex = UnityEngine.Random.Range(0, customChunks.Length);
 
         CustomChunkScriptable customChunk = customChunks[randomIndex];
         SpawnCustomChunk(customChunk);
+
+        return;
       }
-      else
-      {
-        SetupNewObjects();
-        SetupNewNPCs(); 
-      }
+      
+      SetupNewObjects();
+      SetupNewNPCs(); 
     }    
   }
 
@@ -299,14 +315,14 @@ public class Chunk : MonoBehaviour
     minimumDistanceBetweenObjects = Mathf.Max(20f * (1f - chunkDifficulty.objectsDensityScale / 100f), 0.1f);
   }
 
-  private void SetupNewObjects()
+  private void SetupNewObjects(ObjectType[] allowTypes = null)
   {
     Vector2 chunkBottomLeft = (Vector2)rectTransform.position + originPadding;
 
     PoissonDiskSampling(minimumDistanceBetweenObjects, randomSampling).ForEach((p) =>
     {
       Vector2 spawnPosition = p + chunkBottomLeft;
-      ChunkItem? ChunkItem = PickItem();
+      ChunkItem? ChunkItem = PickItem(allowTypes);
 
       if (ChunkItem == null) return;
       
@@ -566,7 +582,7 @@ public class Chunk : MonoBehaviour
 
     grid[xIndex, yIndex] = point;
   }
-  private ChunkItem? PickItem()
+  private ChunkItem? PickItem(ObjectType[] allowTypes = null)
   {
     int totalWeight = 0;
 
@@ -577,6 +593,9 @@ public class Chunk : MonoBehaviour
 
       if ((chunkObjectsCount.TryGetValue(objectType, out int value) && value >= maxInstancesCount) || maxInstancesCount == 0)
         return false;
+      
+      if (allowTypes != null && allowTypes.Length > 0 && !allowTypes.Contains(objectType))
+        return false;  
 
       return true;
     }).ToArray();
