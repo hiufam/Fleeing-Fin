@@ -131,9 +131,16 @@ public class TerrainView : MonoBehaviour
     
     UpdateTerrainLoop();
     UpdateScenery(); 
-    UpdateChunks();
     UpdateRemovalPosition();
     UpdateChunkRemoval();
+
+    if (playerChunkIndex.x != prevPlayerChunkIndex.x || playerChunkIndex.y != prevPlayerChunkIndex.y)
+    {
+      UpdateChunks();
+      UpdateShredderProperties();
+
+      onNewIndices?.Invoke(playerAbsoluteChunkIndex);
+    }
 
     challengeManager.CheckChallenge(playerAbsoluteChunkIndex.y);
     challengeManager.UpdateChallengeGenerateTimer(playerAbsoluteChunkIndex.y);
@@ -328,6 +335,14 @@ public class TerrainView : MonoBehaviour
     }
   }
 
+  // NOTE: I think we should move this somewhere else :skull:
+  private void UpdateShredderProperties()
+  {
+    ShredderDifficulty shredderDifficulty = gameManager.GetShredderDifficulty();
+
+    removalShredder.speed = shredderDifficulty.speed;
+  }
+
   private void UpdateRemovalPosition()
   { 
     // Handle case where player below removal
@@ -358,7 +373,6 @@ public class TerrainView : MonoBehaviour
 
     if (removalAbsoluteChunkIndex.y >= removalDestinationIndex)
     {
-      removalShredder.speed = removalShredder.newSpeed;
       removalShredder.RemoveDestination();
     }
     else
@@ -373,21 +387,14 @@ public class TerrainView : MonoBehaviour
         return;
       }
 
-      removalShredder.speed = removalShredder.newSpeed;
-      removalShredder.SetDestination(new Vector2(0, removalDestinationIndex % chunkLoopMultiplier * chunkRectHeight));
+      removalShredder.SetDestination(new Vector2(0, (removalDestinationIndex + 0.5f) % chunkLoopMultiplier * chunkRectHeight));
     }
   }
 
   private void UpdateChunks()
   {
-    if (playerChunkIndex.x != prevPlayerChunkIndex.x || 
-        playerChunkIndex.y != prevPlayerChunkIndex.y)
-    {
-      onNewIndices?.Invoke(playerAbsoluteChunkIndex);
-
-      GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex);
-      return;
-    }
+    GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex);
+    return;
   }
 
   private IEnumerator ChangeHeightLoopMultiplier(int value)

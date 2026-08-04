@@ -27,6 +27,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public int challengeDifficultyIncreaseRate = 15;
   public ChallengeDifficulty[] challengeDifficulties;
 
+  [Header("Shredder Difficulty")]
+  public int shredderDifficulty = 0;
+  public int shredderDifficultyIncreaseRate = 15;
+  public ShredderDifficulty[] shredderDifficulties;
+
 
   [Header("Stat Displays")]
   public HeartsCount heartsCount;
@@ -72,6 +77,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     terrainView.onNewIndices = (indices) =>
     {
       difficulty = Mathf.Max(difficulty, indices.y);
+      // NOTE: should I put notify along with get difficulties here ?
     };
   }
 
@@ -105,6 +111,14 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     challengeDifficulty = difIndex;
 
     return challengeDifficulties[difIndex];
+  }
+
+  public ShredderDifficulty GetShredderDifficulty()
+  {
+    int difIndex = Mathf.Min(difficulty / shredderDifficultyIncreaseRate, shredderDifficulties.Length - 1);
+    shredderDifficulty = difIndex;
+
+    return shredderDifficulties[difIndex];
   }
 
   public void StartGame()

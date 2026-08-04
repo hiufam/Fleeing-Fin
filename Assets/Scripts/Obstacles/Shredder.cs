@@ -9,11 +9,16 @@ public enum DestinationCheck
   Horizontal,
 }
 
+[Serializable]
+public struct ShredderDifficulty
+{
+  public float speed;
+} 
+
 public class Shredder : MonoBehaviour, IObserver
 {
   [Header("Attributes")]
   public float speed = 5f;
-  public float newSpeed;
   public float damage = 1f;
   public float speedModifier = 50f;
   public DestinationCheck destinationCheck = DestinationCheck.Vertical;
@@ -47,8 +52,6 @@ public class Shredder : MonoBehaviour, IObserver
     gameStart = gameManager.gameStart;
 
     playerTransform = player.transform;
-
-    newSpeed = speed;
   }
 
   void FixedUpdate()
