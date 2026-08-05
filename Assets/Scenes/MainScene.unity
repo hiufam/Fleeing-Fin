@@ -7766,13 +7766,13 @@ MonoBehaviour:
   chunkDifficulty: 0
   chunkDifficultyScriptable: {fileID: 11400000, guid: 489a4dc675b562f4fa9e333ec1b4ad22, type: 2}
   rocketsSpawnerDifficulty: 0
-  rocketsSpawnerDifficultyScriptable: {fileID: 11400000, guid: 06e6f34e0b6bd7a45a99ac76eed879de, type: 2}
+  rocketsSpawnerDifficultyScriptable: {fileID: 11400000, guid: b9f5b1b91be00fc48bdb4c23e187493f, type: 2}
   rocketDifficulty: 0
-  rocketDifficultyScriptable: {fileID: 11400000, guid: 6ab3ac27ff6595044ab43186374b8bb1, type: 2}
+  rocketDifficultyScriptable: {fileID: 11400000, guid: c8739e9a7116545418fe606b7d67b477, type: 2}
   challengeDifficulty: 0
-  challengeDifficultyScriptable: {fileID: 11400000, guid: 39c04b73f1ecf9d47a1b72c0a0771038, type: 2}
+  challengeDifficultyScriptable: {fileID: 11400000, guid: a61109946af961747a0ed55c54558231, type: 2}
   shredderDifficulty: 0
-  shredderDifficultyScriptable: {fileID: 11400000, guid: 3a9d3344467ec12429e1ce824c5a8782, type: 2}
+  shredderDifficultyScriptable: {fileID: 11400000, guid: ebf775bcfdd98a14394c181def8cdf74, type: 2}
   heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
@@ -7817,7 +7817,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeManager
   challengeZoneSize: 5
-  challengeInterval: 2
+  challengeInterval: 85
   allowChallenge: 1
   allowObstacles: 0
   challengeCompleted: 1

@@ -387,7 +387,7 @@ public class TerrainView : MonoBehaviour
         return;
       }
 
-      removalShredder.SetDestination(new Vector2(0, (removalDestinationIndex + 0.5f) % chunkLoopMultiplier * chunkRectHeight));
+      removalShredder.SetDestination(new Vector2(0, (removalDestinationIndex + 0.1f) % chunkLoopMultiplier * chunkRectHeight));
     }
   }
 
