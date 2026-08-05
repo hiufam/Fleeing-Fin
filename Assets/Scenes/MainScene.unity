@@ -3241,7 +3241,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shredder
   speed: 10
-  newSpeed: 0
   damage: 1
   speedModifier: 50
   destinationCheck: 1
@@ -5081,7 +5080,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sweeper
   speed: 5
-  newSpeed: 0
   damage: 1
   speedModifier: 50
   destinationCheck: 0
@@ -5895,7 +5893,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sweeper
   speed: 5
-  newSpeed: 0
   damage: 1
   speedModifier: 50
   destinationCheck: 0
@@ -6529,7 +6526,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shredder
   speed: 10
-  newSpeed: 0
   damage: 1
   speedModifier: 50
   destinationCheck: 1
@@ -7768,41 +7764,15 @@ MonoBehaviour:
   difficulty: 0
   gameStart: 0
   chunkDifficulty: 0
-  difficultyIncreaseRate: 15
-  chunkDifficulties:
-  - objectsDensityScale: 50
-  - objectsDensityScale: 55
-  - objectsDensityScale: 60
-  - objectsDensityScale: 65
-  - objectsDensityScale: 70
-  - objectsDensityScale: 75
+  chunkDifficultyScriptable: {fileID: 11400000, guid: 489a4dc675b562f4fa9e333ec1b4ad22, type: 2}
   rocketsSpawnerDifficulty: 0
-  rocketsSpawnerDifficultyIncreaseRate: 15
-  rocketsSpawnerDifficulties:
-  - duration: 10
-    intervalBetweenRockets: 1
-    intervalBetweenSpawners: 10
-  - duration: 15
-    intervalBetweenRockets: 0.8
-    intervalBetweenSpawners: 10
+  rocketsSpawnerDifficultyScriptable: {fileID: 11400000, guid: 06e6f34e0b6bd7a45a99ac76eed879de, type: 2}
   rocketDifficulty: 0
-  rocketDifficultyIncreaseRate: 15
-  rocketDifficulties:
-  - damage: 1
-    speed: 16
-    attackTime: 1
-  - damage: 1
-    speed: 32
-    attackTime: 0.5
+  rocketDifficultyScriptable: {fileID: 11400000, guid: 6ab3ac27ff6595044ab43186374b8bb1, type: 2}
   challengeDifficulty: 0
-  challengeDifficultyIncreaseRate: 15
-  challengeDifficulties:
-  - sideRockets: 0
-    obstaclesSpawnChance: 0
-    obstacles: 
-  - sideRockets: 0
-    obstaclesSpawnChance: 0.2
-    obstacles: 01000000
+  challengeDifficultyScriptable: {fileID: 11400000, guid: 39c04b73f1ecf9d47a1b72c0a0771038, type: 2}
+  shredderDifficulty: 0
+  shredderDifficultyScriptable: {fileID: 11400000, guid: 3a9d3344467ec12429e1ce824c5a8782, type: 2}
   heartsCount: {fileID: 875591393}
   chunkObjectsManager: {fileID: 11400000, guid: 2e89f64dc5c4a6f4c8cbaded249a98b0, type: 2}
   NPCManager: {fileID: 11400000, guid: cec1657030c73ae4191a12e4f1e674b9, type: 2}
@@ -7849,11 +7819,17 @@ MonoBehaviour:
   challengeZoneSize: 5
   challengeInterval: 2
   allowChallenge: 1
+  allowObstacles: 0
   challengeCompleted: 1
   isDoingChallenge: 0
   currentChallengeChunkIndicesRange:
     x: 0
     y: 0
+  difficulty:
+    sideRockets: 0
+    obstaclesSpawnChance: 0
+    overrideObjectsDensityScale: 0
+    obstacles: 
   challengeTime: 20
   timeBetweenChanllengeItems: 1
   challengeArea: {fileID: 1387932681}

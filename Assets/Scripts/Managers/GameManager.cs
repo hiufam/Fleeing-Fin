@@ -9,28 +9,23 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;
-  public int difficultyIncreaseRate = 15;
-  public ChunkDifficulty[] chunkDifficulties;
+  public ChunkDifficultyScriptable chunkDifficultyScriptable;
   
   [Header("Rockets Spawner Difficulty")]
   public int rocketsSpawnerDifficulty = 0;
-  public int rocketsSpawnerDifficultyIncreaseRate = 30;
-  public RocketsSpawnerDifficulty[] rocketsSpawnerDifficulties;
+  public RocketsSpawnerDifficultyScriptable rocketsSpawnerDifficultyScriptable;
 
   [Header("Rocket Difficulty")]
   public int rocketDifficulty = 0;
-  public int rocketDifficultyIncreaseRate = 15;
-  public RocketDifficulty[] rocketDifficulties;
+  public RocketDifficultyScriptable rocketDifficultyScriptable;
 
   [Header("Challenge Difficulty")]
   public int challengeDifficulty = 0;
-  public int challengeDifficultyIncreaseRate = 15;
-  public ChallengeDifficulty[] challengeDifficulties;
+  public ChallengeDifficultyScriptable challengeDifficultyScriptable;
 
   [Header("Shredder Difficulty")]
   public int shredderDifficulty = 0;
-  public int shredderDifficultyIncreaseRate = 15;
-  public ShredderDifficulty[] shredderDifficulties;
+  public ShredderDifficultyScriptable shredderDifficultyScriptable;
 
 
   [Header("Stat Displays")]
@@ -45,6 +40,17 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   [Header("Misc")]
   public Transform rotationConstraint;
 
+  private int difficultyIncreaseRate = 15;
+  private ChunkDifficulty[] chunkDifficulties;
+  private int rocketsSpawnerDifficultyIncreaseRate = 30;
+  private RocketsSpawnerDifficulty[] rocketsSpawnerDifficulties;
+  private int rocketDifficultyIncreaseRate = 15;
+  private RocketDifficulty[] rocketDifficulties;
+  private int challengeDifficultyIncreaseRate = 15;
+  private ChallengeDifficulty[] challengeDifficulties;
+  private int shredderDifficultyIncreaseRate = 15;
+  private ShredderDifficulty[] shredderDifficulties;
+  
   private int mCoin = 0;
   private int mHealth = 0;
   private int currentCheckPointIndex = 0;
@@ -79,6 +85,21 @@ public class GameManager : MonoBehaviour, IObserverableSubject
       difficulty = Mathf.Max(difficulty, indices.y);
       // NOTE: should I put notify along with get difficulties here ?
     };
+
+    difficultyIncreaseRate = chunkDifficultyScriptable.difficultyIncreaseRate;  
+    chunkDifficulties = chunkDifficultyScriptable.chunkDifficulties;
+  
+    rocketsSpawnerDifficultyIncreaseRate = rocketsSpawnerDifficultyScriptable.rocketsSpawnerDifficultyIncreaseRate;
+    rocketsSpawnerDifficulties = rocketsSpawnerDifficultyScriptable.rocketsSpawnerDifficulties;
+
+    rocketDifficultyIncreaseRate = rocketDifficultyScriptable.rocketDifficultyIncreaseRate;
+    rocketDifficulties = rocketDifficultyScriptable.rocketDifficulties;
+
+    challengeDifficultyIncreaseRate = challengeDifficultyScriptable.challengeDifficultyIncreaseRate;
+    challengeDifficulties = challengeDifficultyScriptable.challengeDifficulties;
+
+    shredderDifficultyIncreaseRate = shredderDifficultyScriptable.shredderDifficultyIncreaseRate;
+    shredderDifficulties = shredderDifficultyScriptable.shredderDifficulties;
   }
 
   public RocketsSpawnerDifficulty GetRocketsSpawnerDifficulty()
