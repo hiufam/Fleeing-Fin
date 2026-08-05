@@ -234,7 +234,7 @@ public class TerrainView : MonoBehaviour
 
   private void UpdateScenery()
   {
-    if (heightLoopMultiplier == 0)
+    if (heightLoopMultiplier == 0 && playerAbsoluteChunkIndex.y < 6)
     {
       home.SetActive(true);
     }
