@@ -21,6 +21,7 @@ public class Shredder : MonoBehaviour, IObserver
   public float speed = 5f;
   public float damage = 1f;
   public float speedModifier = 50f;
+  public float closingSpeed = 5f; // used for moving to next destination
   public DestinationCheck destinationCheck = DestinationCheck.Vertical;
 
   [Header("Misc")]
@@ -129,10 +130,10 @@ public class Shredder : MonoBehaviour, IObserver
   {
     float distanceTraveled = finalDistance - (distanceTotal - Vector2.Distance(transform.localPosition, origin));
 
-    if (distanceTraveled < 0 ) currentSpeed = speed + speedModifier;
+    if (distanceTraveled < 0 ) currentSpeed = closingSpeed + speedModifier;
     else
     {
-      currentSpeed = speed + speedModifier * animationCurve.Evaluate(distanceTraveled / finalDistance);    
+      currentSpeed = closingSpeed + speedModifier * animationCurve.Evaluate(distanceTraveled / finalDistance);    
     }
 
     transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.deltaTime * dir;

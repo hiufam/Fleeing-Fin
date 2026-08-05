@@ -263,6 +263,12 @@ public class TerrainView : MonoBehaviour
       removalChunkIndex = GetRemovalPositionChunkIndices(removalTransform.position);
       removalAbsoluteChunkIndex = GetRemovalActualPositionChunkIndices(removalChunkIndex);
 
+      // When removal is moved back to beginning
+      if (removalShredder.destination != null)
+      {
+        removalShredder.SetDestination(new Vector2(0, (removalDestinationIndex + 0.1f) % chunkLoopMultiplier * chunkRectHeight));
+      }
+
       if (heightLoopMultiplier > removalHeightLoopMultiplier)
       {
         removalShredderClone.gameObject.SetActive(true);
