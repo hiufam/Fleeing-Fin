@@ -12,9 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35fa625be64fd324daeedc3cee9841a3, type: 3}
   m_Name: ChallengeDifficultyScriptable
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeDifficultyScriptable
-  challengeDifficultyIncreaseRate: 15
+  challengeDifficultyIncreaseRate: 150
   challengeDifficulties:
   - sideRockets: 0
-    obstaclesSpawnChance: 0.1
+    obstaclesSpawnChance: 0.3
     overrideObjectsDensityScale: 40
     obstacles: 01000000
+  - sideRockets: 0
+    obstaclesSpawnChance: 0.5
+    overrideObjectsDensityScale: 50
+    obstacles: 0100000000000000
+  - sideRockets: 0
+    obstaclesSpawnChance: 0.6
+    overrideObjectsDensityScale: 50
+    obstacles: 0100000000000000

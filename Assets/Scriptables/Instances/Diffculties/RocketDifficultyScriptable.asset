@@ -12,8 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a1a44dc4038ed24fa6962388cb00f1f, type: 3}
   m_Name: RocketDifficultyScriptable
   m_EditorClassIdentifier: Assembly-CSharp::RocketDifficultyScriptable
-  rocketDifficultyIncreaseRate: 15
+  rocketDifficultyIncreaseRate: 75
   rocketDifficulties:
   - damage: 1
     speed: 16
     attackTime: 1
+  - damage: 1
+    speed: 17
+    attackTime: 0.9
+  - damage: 1
+    speed: 18
+    attackTime: 0.8
+  - damage: 1
+    speed: 19
+    attackTime: 0.8
+  - damage: 1
+    speed: 20
+    attackTime: 0.8
+  - damage: 1
+    speed: 24
+    attackTime: 0.8

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf18874657676cb4588eb4f0dd8c909b, type: 3}
   m_Name: ChunkDifficultyScriptable
   m_EditorClassIdentifier: Assembly-CSharp::ChunkDifficultyScriptable
-  difficultyIncreaseRate: 150
+  difficultyIncreaseRate: 75
   chunkDifficulties:
   - objectsDensityScale: 50
   - objectsDensityScale: 55

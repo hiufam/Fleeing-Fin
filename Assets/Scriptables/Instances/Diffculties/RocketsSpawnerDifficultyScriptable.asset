@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a57cc12c4147c4f48b98991abf77b439, type: 3}
   m_Name: RocketsSpawnerDifficultyScriptable
   m_EditorClassIdentifier: Assembly-CSharp::RocketsSpawnerDifficultyScriptable
-  rocketsSpawnerDifficultyIncreaseRate: 30
+  rocketsSpawnerDifficultyIncreaseRate: 180
   rocketsSpawnerDifficulties:
   - duration: 10
     intervalBetweenRockets: 1
+    intervalBetweenSpawners: 60
+  - duration: 15
+    intervalBetweenRockets: 0.8
     intervalBetweenSpawners: 60

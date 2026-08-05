@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dd901f45f893534ca78d9aac074254a, type: 3}
   m_Name: ShredderDifficultyScriptable
   m_EditorClassIdentifier: Assembly-CSharp::ShredderDifficultyScriptable
-  shredderDifficultyIncreaseRate: 15
+  shredderDifficultyIncreaseRate: 150
   shredderDifficulties:
   - speed: 5
+  - speed: 6
+  - speed: 7
+  - speed: 8
+  - speed: 9
   - speed: 10
