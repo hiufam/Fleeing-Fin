@@ -1,7 +1,14 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
+
+[Serializable]
+public struct SeekerDifficulty
+{
+  public float speed;
+}
 
 public struct SeekerData
 {
@@ -51,6 +58,8 @@ public class Seeker : ChunkObject
   private ParticleSystem smokeTrailingParticlesInstance;
   private ParticleSystem electricSparkParticlesInstance;
 
+  private GameManager gameManager;
+
   private Rigidbody2D rb;
   private SpriteRenderer spriteRenderer;
   private float attackCountDownTimer = 0f;
@@ -60,11 +69,14 @@ public class Seeker : ChunkObject
   void OnEnable()
   {
     Enable();
+    UpdateDifficulty();
   }
 
   // Start is called once before the first execution of Update after the MonoBehaviour is created
   void Awake()
   {
+    gameManager = GameManager.Instance;
+
     // Create detection outline
     detectionOutline.center = transform.position;
     detectionOutline.radius = detectionRange.radius;
@@ -174,6 +186,13 @@ public class Seeker : ChunkObject
   public override void Disable()
   {
     DisableForDeath();
+  }
+
+  private void UpdateDifficulty()
+  {
+    SeekerDifficulty difficulty = gameManager.GetSeekerDifficulty();
+    
+    speed = difficulty.speed;
   }
 
   private void UpdateDespawnTimer()

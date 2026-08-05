@@ -27,6 +27,10 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public int shredderDifficulty = 0;
   public ShredderDifficultyScriptable shredderDifficultyScriptable;
 
+  [Header("Seeker Difficulty")]
+  public int seekerDifficulty = 0;
+  public SeekerDifficultyScriptable seekerDifficultyScriptable;
+
 
   [Header("Stat Displays")]
   public HeartsCount heartsCount;
@@ -50,6 +54,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   private ChallengeDifficulty[] challengeDifficulties;
   private int shredderDifficultyIncreaseRate = 15;
   private ShredderDifficulty[] shredderDifficulties;
+  private int seekerDifficultyIncreaseRate = 15;
+  private SeekerDifficulty[] seekerDifficulties;
   
   private int mCoin = 0;
   private int mHealth = 0;
@@ -100,6 +106,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
     shredderDifficultyIncreaseRate = shredderDifficultyScriptable.shredderDifficultyIncreaseRate;
     shredderDifficulties = shredderDifficultyScriptable.shredderDifficulties;
+
+    seekerDifficultyIncreaseRate = seekerDifficultyScriptable.seekerDifficultyIncreaseRate;
+    seekerDifficulties = seekerDifficultyScriptable.seekerDifficulties;
   }
 
   public RocketsSpawnerDifficulty GetRocketsSpawnerDifficulty()
@@ -140,6 +149,15 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     shredderDifficulty = difIndex;
 
     return shredderDifficulties[difIndex];
+  }
+
+  
+  public SeekerDifficulty GetSeekerDifficulty()
+  {
+    int difIndex = Mathf.Min(difficulty / seekerDifficultyIncreaseRate, seekerDifficulties.Length - 1);
+    seekerDifficulty = difIndex;
+
+    return seekerDifficulties[difIndex];
   }
 
   public void StartGame()
