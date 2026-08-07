@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 {
   public int difficulty = 0;
   public bool gameStart = false;
+  public bool gamePaused = false;
 
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;
@@ -60,8 +62,12 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   private int mCoin = 0;
   private int mHealth = 0;
   private int currentCheckPointIndex = 0;
-  private List<IObserver> observers = new List<IObserver>();
+
+  private Player player;
   private TerrainView terrainView;
+  private UIManager uiManager;
+
+  private List<IObserver> observers = new List<IObserver>();
 
   private static GameManager instance;
 
@@ -85,6 +91,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   void Awake()
   {
+    player = Player.GetPlayers()[0];
+
+    uiManager = GetComponent<UIManager>();
     terrainView = GetComponent<TerrainView>();
     terrainView.onNewIndices = (indices) =>
     {
@@ -158,6 +167,36 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     seekerDifficulty = difIndex;
 
     return seekerDifficulties[difIndex];
+  }
+
+  public void PauseGame()
+  {
+    uiManager.pauseScreen.SetActive(true);
+    player.DisablePlayerInput();
+
+    Time.timeScale = 0f;
+    gamePaused = true;
+
+    Notify();
+  }
+
+  public void UnPauseGame()
+  { 
+    Time.timeScale = 1f;
+    gamePaused = false;
+    
+    // Do this so button animation can play (Stupid way)
+    StartCoroutine(UnPauseGameCoroutine());
+    
+    Notify();
+  }
+
+  private IEnumerator UnPauseGameCoroutine()
+  {
+    yield return new WaitForSeconds(0.1f);
+    
+    player.EnablePlayerInput();
+    uiManager.pauseScreen.SetActive(false);
   }
 
   public void StartGame()

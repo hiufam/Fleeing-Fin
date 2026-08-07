@@ -38,6 +38,7 @@ public class Player : MonoBehaviour, IObserver
 
 
   private bool gameStart = false;
+  private bool gamePaused = false;
   private float movementX;
   private float movementY;
   private float bgDrag = 0.01f;
@@ -78,7 +79,7 @@ public class Player : MonoBehaviour, IObserver
     damageFlash = GetComponent<DamageFlash>();
 
     // Input
-    InitPlayerInput();
+    EnablePlayerInput();
 
     // Init 
     gameManager = GameManager.Instance;
@@ -132,6 +133,32 @@ public class Player : MonoBehaviour, IObserver
     return pos;
   }
 
+  public void EnablePlayerInput()
+  {
+    if (playerInput)
+    {
+      playerInput.actions.Disable();
+      playerInput.actions.FindActionMap("Player").Enable();
+
+      if (Application.isMobilePlatform)
+      {
+        playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.current);
+      } 
+      else
+      {
+        playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Mouse.current, Keyboard.current);
+      }
+    }
+  }
+
+  public void DisablePlayerInput()
+  {
+    if (playerInput)
+    {
+      playerInput.actions.FindActionMap("Player").Disable();
+    }
+  }
+
   private void EquipWeapon(Weapon weapon)
   {
     if (weapon == null) return;
@@ -161,6 +188,11 @@ public class Player : MonoBehaviour, IObserver
       Gizmos.DrawLine(transform.position, rb.linearVelocity + (Vector2)transform.position);
       
     }
+  }
+
+  private void OnPause()
+  {
+    gameManager.PauseGame();
   }
 
   private void OnMove(InputValue movementValue)
@@ -268,7 +300,7 @@ public class Player : MonoBehaviour, IObserver
   
   private void UpdateArmRotation()
   {
-    if (!gameStart) return;
+    if (!gameStart || gamePaused) return;
 
     if (playerInput.currentControlScheme == "Gamepad")
     {
@@ -351,25 +383,6 @@ public class Player : MonoBehaviour, IObserver
     cl.excludeLayers = 0;
   }
 
-
-  private void InitPlayerInput()
-  {
-    if (playerInput)
-    {
-      playerInput.actions.Disable();
-      playerInput.actions.FindActionMap("Player").Enable();
-
-      if (Application.isMobilePlatform)
-      {
-        playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.current);
-      } 
-      else
-      {
-        playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Mouse.current, Keyboard.current);
-      }
-    }
-  }
-
   private void UpdateSpriteAndRotation()
   {
     if (rb.linearVelocityX > 0)
@@ -389,6 +402,8 @@ public class Player : MonoBehaviour, IObserver
   public void ObserserUpdate(IObserverableSubject subject)
   {
     GameManager gameManager = (GameManager)subject;
+
     gameStart = gameManager.gameStart;
+    gamePaused = gameManager.gamePaused;
   }
 }
