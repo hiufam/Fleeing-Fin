@@ -241,10 +241,10 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 4
+      x: 133
+      y: 35
       width: 18
-      height: 16
+      height: 17
     spriteID: b564fd8b066b1f14f8e6b8f450090a4d
     spriteBone: []
     spriteOutline: []
@@ -262,7 +262,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 35
+      x: 4
       y: 4
       width: 18
       height: 16
@@ -283,7 +283,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 68
+      x: 35
       y: 4
       width: 18
       height: 16
@@ -304,11 +304,53 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 100
+      x: 68
       y: 4
       width: 18
       height: 16
     spriteID: e9807cb34a704c54cb8acdce8abdb9a4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: Buttons_8
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 100
+      y: 4
+      width: 18
+      height: 16
+    spriteID: 7c98dd00a00930843b3240c76895fe53
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: Buttons_9
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 133
+      y: 4
+      width: 18
+      height: 16
+    spriteID: 67ea92870973bdb408079218d6c30a2c
     spriteBone: []
     spriteOutline: []
     vertices: []
