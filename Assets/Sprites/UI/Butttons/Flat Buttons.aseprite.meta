@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: af4f9c89c10f6454c9b394cc8d5eaadc
+guid: 90597a546ff7c604c83da775d57db4b1
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -102,7 +102,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 639217483164350716
+  platformSettingsDirtyTick: 639219661857055182
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -127,9 +127,9 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Placeholder
+  - name: Flat Buttons
     originalName: 
-    pivot: {x: 0.5833334, y: -1.4444444}
+    pivot: {x: 0.5, y: -0.26190478}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,9 +137,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 12
-      height: 9
-    spriteID: ec28df458d844c94d9b1175539dbb739
+      width: 32
+      height: 42
+    spriteID: a974c49a28ce4af4b9eff734fb10751a
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -149,19 +149,61 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
   spriteSheetImportData:
-  - name: Placeholder_0
+  - name: Flat Buttons_0
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
-    border: {x: 2, y: 2, z: 2, w: 2}
+    border: {x: 1, y: 1, z: 1, w: 1}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 37
+      width: 32
+      height: 9
+    spriteID: 3d82768bf12625d4b9797e429fda3003
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: Flat Buttons_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 1, y: 1, z: 1, w: 1}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 20
+      width: 32
+      height: 9
+    spriteID: bdc28d4a61e8c6945a9a461e21dd4f47
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: Flat Buttons_2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 1, y: 1, z: 1, w: 1}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 12
-      height: 12
-    spriteID: 11503ca99322aa042a0416ddf330b0db
+      width: 32
+      height: 9
+    spriteID: 4503c37e0f3c51f4c8f63dd51ca9e725
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -174,25 +216,25 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 3275609023
+      value0: 738868352
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: Placeholder
+    name: Flat Buttons
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: Placeholder
+    - name: Flat Buttons
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 10
-        y: 10
-        width: 12
-        height: 12
-      spriteId: ec28df458d844c94d9b1175539dbb739
+        x: 16
+        y: 11
+        width: 32
+        height: 42
+      spriteId: a974c49a28ce4af4b9eff734fb10751a
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -250,5 +292,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 32, y: 32}
-  previousTextureSize: {x: 32, y: 32}
+  canvasSize: {x: 64, y: 64}
+  previousTextureSize: {x: 64, y: 64}
