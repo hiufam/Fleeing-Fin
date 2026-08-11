@@ -1,14 +1,13 @@
 using System;
 using UnityEngine;
 
-public class Button : MonoBehaviour, IObserver
+public class Button : MonoBehaviour
 {
   private static readonly int PressHash = Animator.StringToHash("Press");
   private static readonly int DefaultHash = Animator.StringToHash("Default");
 
 
   public Action OnPressEvent;
-  public Action OnObserverNotified;
 
   private Animator animator;
 
@@ -29,10 +28,5 @@ public class Button : MonoBehaviour, IObserver
   {
     animator.ResetTrigger(PressHash);
     animator.SetTrigger(DefaultHash);
-  }
-
-  public void ObserserUpdate(IObserverableSubject subject)
-  {
-    OnObserverNotified?.Invoke();
   }
 }

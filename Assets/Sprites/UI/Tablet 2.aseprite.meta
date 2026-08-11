@@ -153,14 +153,14 @@ ScriptedImporter:
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
-    border: {x: 27, y: 10, z: 49, w: 11}
+    border: {x: 27, y: 10, z: 49, w: 12}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
       y: 4
       width: 113
-      height: 49
+      height: 50
     spriteID: f4bf7bb11e475284da95a102e95d136d
     spriteBone: []
     spriteOutline: []

@@ -11,32 +11,38 @@ public struct ToggleButtonElement
   public Button button;
 }
 
+[Serializable]
+public struct ToggleButton
+{
+  public Button button;
+  public GameObject toggleElement;
+}
+
 public class ToggleButtonsGroup : MonoBehaviour, IObserverableSubject
 {
   public int activeIndex = -1;
-  public Button[] buttons;
+  public ToggleButton[] toggleButtons;
   public List<IObserver> observers = new();
   
-  private ToggleButtonElement[] toggleButtons;
+  private ToggleButtonElement[] toggleButtonsElement;
 
   void Start()
   {
-    toggleButtons = new ToggleButtonElement[buttons.Length];
+    toggleButtonsElement = new ToggleButtonElement[toggleButtons.Length];
     int index = 0;
    
-    foreach (var button in buttons)
+    foreach (var toggleButton in toggleButtons)
     {      
-      toggleButtons[index] = new ToggleButtonElement()
+      toggleButtonsElement[index] = new ToggleButtonElement()
       {
         index = index,
-        button = button,
+        button = toggleButton.button,
       };
       
-      Attach(button);    
       index++;
     }
 
-    foreach (var toggleButton in toggleButtons)
+    foreach (var toggleButton in toggleButtonsElement)
     {
       toggleButton.button.OnPressEvent = () => OnToggleButtonPress(toggleButton.index);
     }
@@ -68,13 +74,15 @@ public class ToggleButtonsGroup : MonoBehaviour, IObserverableSubject
     else
     {
       activeIndex = index;
+      toggleButtons[index].toggleElement.SetActive(true);
     }
 
-    for (int i = 0; i < buttons.Length; i++)
+    for (int i = 0; i < toggleButtons.Length; i++)
     {
       if (i != activeIndex)
       {
-        buttons[i].OnDefault();
+        toggleButtons[i].button.OnDefault();
+        toggleButtons[i].toggleElement.SetActive(false);
       }
     }
 
