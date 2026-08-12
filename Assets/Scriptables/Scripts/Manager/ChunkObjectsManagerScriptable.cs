@@ -12,7 +12,7 @@ public class Items {
 }
 
 // BIG NOTE: IF ANYTHING BELONG TO A CHUNK, BUT IT INSIDE THE SCRIPTABLE
-[CreateAssetMenu(fileName = "ChunkObjectsManagerScriptable", menuName = "Scriptable Objects/ChunkObjectsManagerScriptable")]
+[CreateAssetMenu(fileName = "ChunkObjectsManagerScriptable", menuName = "Scriptable Objects/Manager/ChunkObjectsManagerScriptable")]
 public class ChunkObjectsManagerScriptable : ScriptableObject
 {
   public List<Items> items;

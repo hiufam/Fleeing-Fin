@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72f4a5dadaa00fa46b0cce8a7e8f847e, type: 3}
+  m_Name: 4_DamageNuke
+  m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
+  id: 4
+  icon: {fileID: -4116105873004202197, guid: 175871567cff53b46941aab112f9e60c, type: 3}
+  prefab: {fileID: 4987064692070369453, guid: cb825344db5d0d24fbfc9203c384a2c6, type: 3}
+  description: 

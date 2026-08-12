@@ -7,7 +7,7 @@ public class NPCItem {
   public NPC prefab;
 }
 
-[CreateAssetMenu(fileName = "NPCManagerScriptable", menuName = "Scriptable Objects/NPCManagerScriptable")]
+[CreateAssetMenu(fileName = "NPCManagerScriptable", menuName = "Scriptable Objects/Manager/NPCManagerScriptable")]
 public class NPCManagerScriptable : ScriptableObject
 {
   public List<NPCItem> items;

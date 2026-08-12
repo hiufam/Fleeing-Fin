@@ -9,7 +9,7 @@ public class ChunkSprite {
   public WallColliders WallColliders;
 }
 
-[CreateAssetMenu(fileName = "ChunkSpritesManagerScriptable", menuName = "Scriptable Objects/ChunkSpritesManagerScriptable")]
+[CreateAssetMenu(fileName = "ChunkSpritesManagerScriptable", menuName = "Scriptable Objects/Manager/ChunkSpritesManagerScriptable")]
 public class ChunkSpritesManagerScriptable : ScriptableObject
 {
   public List<ChunkSprite> chunkSprites;

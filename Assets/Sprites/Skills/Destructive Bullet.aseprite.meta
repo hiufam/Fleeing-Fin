@@ -149,7 +149,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
   spriteSheetImportData:
-  - name: Damage Bullet_0
+  - name: Destructive Bullet_0
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
@@ -161,7 +161,7 @@ ScriptedImporter:
       y: 4
       width: 17
       height: 17
-    spriteID: d1a4ed206133b5742bdde7fa9df8d73a
+    spriteID: d8ddccfd2424a4749a2ddf69dd893482
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -184,7 +184,7 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: Damage Bullet
+    - name: Destructive Bullet
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
