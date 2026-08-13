@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour, IObserverableSubject
@@ -61,9 +62,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   
   private int mCoin = 0;
   private int mHealth = 0;
+  private double mHeightLatest = 0;
   private int currentCheckPointIndex = 0;
 
   private Player player;
+  private Transform playerTransform;
   private TerrainView terrainView;
   private UIManager uiManager;
 
@@ -92,6 +95,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   void Awake()
   {
     player = Player.GetPlayers()[0];
+    playerTransform = player.transform;
 
     uiManager = GetComponent<UIManager>();
     terrainView = GetComponent<TerrainView>();
@@ -221,9 +225,15 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     return mCoin;
   }
 
+  public double GetHeightCount()
+  {
+    mHeightLatest = playerTransform.position.y;
+    return mHeightLatest;
+  }
+
   public void SetHealth(int health)
   {
-    heartsCount.textMesh.text = $"x{health}";
+    heartsCount.textMesh.text = $"{health}";
   }
 
   public void Attach(IObserver observer)

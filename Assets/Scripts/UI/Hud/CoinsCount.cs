@@ -3,18 +3,29 @@ using UnityEngine;
 
 public class CoinsCount : MonoBehaviour
 {
-  private TextMeshProUGUI textMesh;
+  public int leftPadding = 8;
+  public int width = 10;
+
+  public TextMeshProUGUI textMesh;
+
+  private RectTransform rectTransform;
+
   private GameManager gameManager;
 
   void Start()
   {
     gameManager = GameManager.Instance;
-    textMesh = GetComponent<TextMeshProUGUI>();
+    rectTransform = GetComponent<RectTransform>();
   }
 
   // Update is called once per frame
   void Update()
   {
-    textMesh.text = gameManager.GetCoinCount().ToString();
+    int coinCounts = gameManager.GetCoinCount();
+    string countText = coinCounts.ToString(); 
+    
+    textMesh.text = countText;
+
+    rectTransform.sizeDelta = new Vector2(countText.Length * width + leftPadding, rectTransform.sizeDelta.y);
   }
 }
