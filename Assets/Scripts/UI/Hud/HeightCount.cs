@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class HeightCount : MonoBehaviour
 {
-  public int leftPadding = 8;
+  public int leftPadding = 6;
   public int width = 10;
 
   public TextMeshProUGUI textMesh;
