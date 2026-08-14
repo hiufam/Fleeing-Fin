@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 
@@ -37,8 +39,11 @@ public class Player : MonoBehaviour, IObserver
   public Sprite moveSprite;
 
 
+  private int UILayer = 5;
+
   private bool gameStart = false;
   private bool gamePaused = false;
+  private bool wasWindowUnfocused = false;
   private float movementX;
   private float movementY;
   private float bgDrag = 0.01f;
@@ -46,6 +51,7 @@ public class Player : MonoBehaviour, IObserver
   private Rigidbody2D rb;
   private Collider2D cl;
   private SpriteRenderer sprite;
+  private Vector2 touchPosition;
   private Vector2 lookVector = Vector2.right;
   private Vector2 mobileLookVector = Vector2.down; // Make so look for movement take priority
   private PlayerInput playerInput;
@@ -110,7 +116,7 @@ public class Player : MonoBehaviour, IObserver
   {
     UpdateArmRotation();
     UpdateDamageInvulnerabilityTimer();
-    
+
     fakeShadow.UpdateShadowLocation(flipX: sprite.flipX);
   }
 
@@ -125,6 +131,15 @@ public class Player : MonoBehaviour, IObserver
     }
 
     UpdateSpriteAndRotation();
+  }
+
+  // Prevent from refocusing back to application to immediately start the game
+  private void OnApplicationFocus(bool hasFocus)
+  {
+    if (!hasFocus)
+    {
+      wasWindowUnfocused = true;
+    }
   }
 
   public Vector2 GetFuturePosition(float futureTime = 0.4f)
@@ -143,7 +158,7 @@ public class Player : MonoBehaviour, IObserver
       if (Application.isMobilePlatform)
       {
         playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.current);
-      } 
+      }
       else
       {
         playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Mouse.current, Keyboard.current);
@@ -186,7 +201,7 @@ public class Player : MonoBehaviour, IObserver
 
       // Draw line from this object's position to the target's position
       Gizmos.DrawLine(transform.position, rb.linearVelocity + (Vector2)transform.position);
-      
+
     }
   }
 
@@ -204,7 +219,7 @@ public class Player : MonoBehaviour, IObserver
   }
 
   private void OnLook(InputValue value)
-  { 
+  {
     if (playerInput.currentControlScheme == "Gamepad")
     {
       Vector2 lookVector = value.Get<Vector2>().normalized;
@@ -212,16 +227,27 @@ public class Player : MonoBehaviour, IObserver
       {
         mobileLookVector = lookVector;
         this.lookVector = mobileLookVector;
-        
+
         arm.transform.right = lookVector;
       }
     }
   }
-
+  private void OnTouch(InputValue inputValue)
+  {
+    touchPosition = inputValue.Get<Vector2>();
+  }
   private void OnAttack(InputValue inputValue)
   {
     if (!gameStart)
     {
+      if (wasWindowUnfocused)
+      {
+        wasWindowUnfocused = false;
+        return;
+      }
+
+      if (IsPointerOverUIElement(touchPosition)) return;
+
       StartGame();
       return;
     }
@@ -236,7 +262,7 @@ public class Player : MonoBehaviour, IObserver
     shotgun.UseMain(lookVector, gameObject, () =>
     {
       Vector2 forceVector = -1 * shotgun.knockbackForce * lookVector;
-      rb.AddForce(forceVector);   
+      rb.AddForce(forceVector);
     });
   }
 
@@ -273,12 +299,12 @@ public class Player : MonoBehaviour, IObserver
     aquarium.Explode(this);
     shockwave.CallShockWave();
 
-    spriteRenderer.sortingLayerName = "Player"; 
+    spriteRenderer.sortingLayerName = "Player";
     spriteRenderer.sortingOrder = 1;
 
     if (shotgun.TryGetComponent(out SpriteRenderer weaponSpriteRenderer))
     {
-      weaponSpriteRenderer.sortingLayerName = "Player"; 
+      weaponSpriteRenderer.sortingLayerName = "Player";
       weaponSpriteRenderer.sortingOrder = 2;
     }
 
@@ -286,7 +312,8 @@ public class Player : MonoBehaviour, IObserver
     EquipWeapon(altWeapon);
   }
 
-  private void UpdateDamageInvulnerabilityTimer() {
+  private void UpdateDamageInvulnerabilityTimer()
+  {
     if (!healthComponent.isInvulnerable) return;
 
     damageInvulnerabilityTimer += Time.deltaTime;
@@ -297,7 +324,7 @@ public class Player : MonoBehaviour, IObserver
       return;
     }
   }
-  
+
   private void UpdateArmRotation()
   {
     if (!gameStart || gamePaused) return;
@@ -311,13 +338,13 @@ public class Player : MonoBehaviour, IObserver
     {
       Vector2 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
       lookVector = (pos - (Vector2)transform.position).normalized;
-      
+
       arm.transform.right = lookVector;
     }
 
     if (lookVector.x > 0)
     {
-      shotgun.spriteRenderer.flipY = false;      
+      shotgun.spriteRenderer.flipY = false;
     }
     if (lookVector.x < 0)
     {
@@ -345,7 +372,7 @@ public class Player : MonoBehaviour, IObserver
   {
     if (source.TryGetComponent(out ChunkObject chunkObject))
     {
-      if (chunkObject.Type == ObjectType.Spike || 
+      if (chunkObject.Type == ObjectType.Spike ||
           chunkObject.Type == ObjectType.Sweeper ||
           chunkObject.Type == ObjectType.Seeker
         )
@@ -366,7 +393,8 @@ public class Player : MonoBehaviour, IObserver
     }));
   }
 
-  private void EnterInvulnerable() {
+  private void EnterInvulnerable()
+  {
     healthComponent.isInvulnerable = true;
     // Since damage flash for 0.25 second and 2 second of invulnerability
     damageFlash.CallDamageFlash(isLoop: true, loopCount: 8);
@@ -379,7 +407,7 @@ public class Player : MonoBehaviour, IObserver
   {
     healthComponent.isInvulnerable = false;
     damageInvulnerabilityTimer = 0f;
-  
+
     cl.excludeLayers = 0;
   }
 
@@ -405,5 +433,38 @@ public class Player : MonoBehaviour, IObserver
 
     gameStart = gameManager.gameStart;
     gamePaused = gameManager.gamePaused;
+  }
+
+
+  // Source: https://discussions.unity.com/t/how-to-detect-if-mouse-is-over-ui/821330
+  //Returns 'true' if we touched or hovering on Unity UI element.
+  public bool IsPointerOverUIElement(Vector3 clickPos)
+  {
+    return IsPointerOverUIElement(GetEventSystemRaycastResults(clickPos));
+  }
+
+
+  //Returns 'true' if we touched or hovering on Unity UI element.
+  private bool IsPointerOverUIElement(List<RaycastResult> eventSystemRaysastResults)
+  {
+    for (int index = 0; index < eventSystemRaysastResults.Count; index++)
+    {
+      RaycastResult curRaysastResult = eventSystemRaysastResults[index];
+      if (curRaysastResult.gameObject.layer == UILayer)
+        return true;
+    }
+    return false;
+  }
+
+
+  //Gets all event system raycast results of current mouse or touch position.
+  static List<RaycastResult> GetEventSystemRaycastResults(Vector3 clickPos)
+  {
+    PointerEventData eventData = new PointerEventData(EventSystem.current);
+    eventData.position = clickPos;
+
+    List<RaycastResult> raysastResults = new List<RaycastResult>();
+    EventSystem.current.RaycastAll(eventData, raysastResults);
+    return raysastResults;
   }
 }
