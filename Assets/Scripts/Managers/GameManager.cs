@@ -1,7 +1,5 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour, IObserverableSubject
@@ -9,6 +7,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public int difficulty = 0;
   public bool gameStart = false;
   public bool gamePaused = false;
+  public Player player;
 
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;
@@ -65,7 +64,6 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   private double mHeightLatest = 0;
   private int currentCheckPointIndex = 0;
 
-  private Player player;
   private Transform playerTransform;
   private TerrainView terrainView;
   private UIManager uiManager;
@@ -94,9 +92,6 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   void Awake()
   {
-    player = Player.GetPlayers()[0];
-    playerTransform = player.transform;
-
     uiManager = GetComponent<UIManager>();
     terrainView = GetComponent<TerrainView>();
     terrainView.onNewIndices = (indices) =>
@@ -122,6 +117,12 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
     seekerDifficultyIncreaseRate = seekerDifficultyScriptable.seekerDifficultyIncreaseRate;
     seekerDifficulties = seekerDifficultyScriptable.seekerDifficulties;
+  }
+
+  void Start()
+  {
+    player = Player.GetPlayers()[0];
+    playerTransform = player.transform;
   }
 
   public RocketsSpawnerDifficulty GetRocketsSpawnerDifficulty()

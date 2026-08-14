@@ -1,10 +1,14 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+
+[Serializable]
+public struct PlayerSaveData
+{
+  public double height;
+}
+
 [RequireComponent(typeof(Rigidbody2D))]
 
 public class Player : MonoBehaviour, IObserver
@@ -37,9 +41,6 @@ public class Player : MonoBehaviour, IObserver
 
   [Header("Move State")]
   public Sprite moveSprite;
-
-
-  private int UILayer = 5;
 
   private bool gameStart = false;
   private bool gamePaused = false;
@@ -246,7 +247,7 @@ public class Player : MonoBehaviour, IObserver
         return;
       }
 
-      if (IsPointerOverUIElement(touchPosition)) return;
+      if (UI.IsPointerOverUIElement(touchPosition)) return;
 
       StartGame();
       return;
@@ -435,36 +436,28 @@ public class Player : MonoBehaviour, IObserver
     gamePaused = gameManager.gamePaused;
   }
 
-
-  // Source: https://discussions.unity.com/t/how-to-detect-if-mouse-is-over-ui/821330
-  //Returns 'true' if we touched or hovering on Unity UI element.
-  public bool IsPointerOverUIElement(Vector3 clickPos)
+  void OnSave()
   {
-    return IsPointerOverUIElement(GetEventSystemRaycastResults(clickPos));
+    SaveManager.Save();
   }
 
-
-  //Returns 'true' if we touched or hovering on Unity UI element.
-  private bool IsPointerOverUIElement(List<RaycastResult> eventSystemRaysastResults)
+  void OnLoad()
   {
-    for (int index = 0; index < eventSystemRaysastResults.Count; index++)
-    {
-      RaycastResult curRaysastResult = eventSystemRaysastResults[index];
-      if (curRaysastResult.gameObject.layer == UILayer)
-        return true;
-    }
-    return false;
+    SaveManager.Load();
   }
 
-
-  //Gets all event system raycast results of current mouse or touch position.
-  static List<RaycastResult> GetEventSystemRaycastResults(Vector3 clickPos)
+  // Source: https://www.youtube.com/watch?v=1mf730eb5Wo
+  #region Load and Save
+  
+  public void Save(ref PlayerSaveData data)
   {
-    PointerEventData eventData = new PointerEventData(EventSystem.current);
-    eventData.position = clickPos;
-
-    List<RaycastResult> raysastResults = new List<RaycastResult>();
-    EventSystem.current.RaycastAll(eventData, raysastResults);
-    return raysastResults;
+    data.height = gameManager.GetHeightCount();
   }
+
+  public void Load(PlayerSaveData data)
+  {
+    Debug.Log("Max height: " +  data.height);
+  }
+
+  #endregion
 }
