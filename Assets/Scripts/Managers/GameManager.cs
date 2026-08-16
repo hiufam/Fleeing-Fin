@@ -34,9 +34,6 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public SeekerDifficultyScriptable seekerDifficultyScriptable;
 
 
-  [Header("Stat Displays")]
-  public HeartsCount heartsCount;
-
   [Header("Managers")]
   public ChunkObjectsManagerScriptable chunkObjectsManager;
   public NPCManagerScriptable NPCManager;
@@ -60,7 +57,6 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   private SeekerDifficulty[] seekerDifficulties;
   
   private int mCoin = 0;
-  private int mHealth = 0;
   private double mHeightLatest = 0;
   private int currentCheckPointIndex = 0;
 
@@ -213,7 +209,14 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public void ResetGame()
   {
     gameStart = false;
+    uiManager.RestartGame();
+
     Notify();
+  }
+
+  public void EndGame()
+  {
+    uiManager.EndGame();
   }
 
   public void ChangeCoinCount(int change)
@@ -232,9 +235,13 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     return mHeightLatest;
   }
 
-  public void SetHealth(int health)
+  public void HealthObserver(int health)
   {
-    heartsCount.textMesh.text = $"{health}";
+    uiManager.SetHealth(health);
+    if (health == 0)
+    {
+      EndGame();
+    }
   }
 
   public void Attach(IObserver observer)

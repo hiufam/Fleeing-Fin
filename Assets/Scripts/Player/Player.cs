@@ -91,7 +91,7 @@ public class Player : MonoBehaviour, IObserver
     // Init 
     gameManager = GameManager.Instance;
     gameManager.Attach(this);
-    gameManager.SetHealth((int)healthComponent.maxHealth);
+    gameManager.HealthObserver((int)healthComponent.maxHealth);
 
     // Initialize states
     moveState = new PlayerMoveState(this);
@@ -102,7 +102,7 @@ public class Player : MonoBehaviour, IObserver
     healthComponent.OnLoseHealth = (source) => OnHit(source);
     healthComponent.OnAffectHealth = (source, finalValue) =>
     {
-      gameManager.SetHealth((int)finalValue);
+      gameManager.HealthObserver((int)finalValue);
     };
 
     shieldComponent.OnLoseShield = (source) => OnHitShield(source);
@@ -239,6 +239,8 @@ public class Player : MonoBehaviour, IObserver
   }
   private void OnAttack(InputValue inputValue)
   {
+    if (UI.IsPointerOverUIElement(touchPosition)) return;
+
     if (!gameStart)
     {
       if (wasWindowUnfocused)
@@ -246,8 +248,6 @@ public class Player : MonoBehaviour, IObserver
         wasWindowUnfocused = false;
         return;
       }
-
-      if (UI.IsPointerOverUIElement(touchPosition)) return;
 
       StartGame();
       return;

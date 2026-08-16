@@ -5,7 +5,7 @@ public class Tablet : MonoBehaviour
   private static readonly int EnableHash = Animator.StringToHash("Enable");
   private static readonly int DisableHash = Animator.StringToHash("Disable");
 
-  public GameObject background;
+  public ScreenBackground background;
 
   private Animator animator;
 
@@ -16,15 +16,17 @@ public class Tablet : MonoBehaviour
 
   public void Open()
   {
-    background.SetActive(true);
     animator.ResetTrigger(DisableHash);
     animator.SetTrigger(EnableHash);
+
+    background.Enable();
   }  
 
   public void Close()
   {
-    background.SetActive(false);
     animator.ResetTrigger(EnableHash);
     animator.SetTrigger(DisableHash);
+
+    background.Disable();
   }
 }
