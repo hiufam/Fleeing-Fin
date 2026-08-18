@@ -71,7 +71,7 @@ public class Sweeper : ChunkObject
 
     if (sweeperData.leftPlasmaoBoxDisable || sweeperData.rightPlasmaBoxtDisable)
     {
-      Disable();
+      DisableChunkObject();
     }
 
     transform.rotation = new Quaternion(0, 0, sweeperData.rotationZ, sweeperData.rotationW);
@@ -88,9 +88,9 @@ public class Sweeper : ChunkObject
     spinDirection = !isClockwise ? -1 : 1;
   }
 
-  public override void Enable()
+  public override void EnableChunkObject()
   {
-    base.Enable();
+    base.EnableChunkObject();
 
     isSpin = true;
     spinDirection = !isClockwise ? -1 : 1;
@@ -102,7 +102,7 @@ public class Sweeper : ChunkObject
  
   void OnEnable()
   {
-    Enable();
+    EnableChunkObject();
   }
 
   void Awake()
@@ -110,14 +110,14 @@ public class Sweeper : ChunkObject
     if (leftPlasmaBox.TryGetComponent(out HealthComponent healthComponent)) {
       healthComponent.OnNoHealth += () =>
       {
-        Disable();
+        DisableChunkObject();
       };
     }
 
     if (rightPlasmaBox.TryGetComponent(out HealthComponent healthComponent2)) {
       healthComponent2.OnNoHealth += () =>
       {
-        Disable();
+        DisableChunkObject();
       };
     }
 
@@ -194,9 +194,9 @@ public class Sweeper : ChunkObject
     idText.text = gameObject.GetEntityId().ToString();
   }
 
-  public override void Disable()
+  public override void DisableChunkObject()
   {
-    base.Disable();
+    base.DisableChunkObject();
 
     if (!leftPlasmaBox.isDisabled) 
       leftPlasmaBox.Disable();

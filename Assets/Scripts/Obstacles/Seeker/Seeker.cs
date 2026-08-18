@@ -45,7 +45,7 @@ public class Seeker : ChunkObject
   public override ObjectType Type => ObjectType.Seeker;
 
   [Header("Debugging")]
-  public bool enableDebugger = false;
+  public bool enableEnableChunkObjectDebugger = false;
   public TextMeshPro healthText;
   public TextMeshPro idText;
   public TextMeshPro attackTimeText;
@@ -68,7 +68,7 @@ public class Seeker : ChunkObject
 
   void OnEnable()
   {
-    Enable();
+    EnableChunkObject();
     UpdateDifficulty();
   }
 
@@ -97,7 +97,7 @@ public class Seeker : ChunkObject
     spriteRenderer = GetComponent<SpriteRenderer>();
 
     healthComponent.OnNoHealth = DisableForDeath;
-    healthComponent.OnLoseHealth = (source) =>
+    healthComponent.OnHealthLose = (source) =>
     {
       if (!gameObject.activeSelf) return;
       damageFlash.CallDamageFlash();
@@ -110,7 +110,7 @@ public class Seeker : ChunkObject
     UpdateChunkPosition();
     UpdateDespawnTimer();
 
-    if (enableDebugger)
+    if (enableEnableChunkObjectDebugger)
     {
       healthText.text = healthComponent.GetHealth().ToString();
       attackTimeText.text = (attackCountDown - attackCountDownTimer).ToString();
@@ -161,9 +161,9 @@ public class Seeker : ChunkObject
     AttackCountDownUpdate();
   }
 
-  public override void Enable()
+  public override void EnableChunkObject()
   {
-    base.Enable();
+    base.EnableChunkObject();
     
     despawnTimer = 0f;
 
@@ -183,7 +183,7 @@ public class Seeker : ChunkObject
     ResetAttack();
   }
 
-  public override void Disable()
+  public override void DisableChunkObject()
   {
     DisableForDeath();
   }
@@ -197,7 +197,7 @@ public class Seeker : ChunkObject
 
   private void UpdateDespawnTimer()
   {
-    if (active) return;
+    if (chunkObjectActive) return;
 
     despawnTimer += Time.deltaTime;
     if (despawnTimer > despawnTimeAfterDisabled)
@@ -209,7 +209,7 @@ public class Seeker : ChunkObject
   // If entity move to different CACHED chunk, update its chunk and itself
   private void UpdateChunkPosition()
   {
-    if (player == null || hasAttacked || !active) return;
+    if (player == null || hasAttacked || !chunkObjectActive) return;
 
     int2 relativeIndices = TerrainView.Instance.GetPositionChunkIndices(transform.position);
     int2 indices = TerrainView.Instance.GetActualPositionChunkIndices(relativeIndices);
@@ -259,7 +259,7 @@ public class Seeker : ChunkObject
 
   private void DisableForDeath()
   {
-    base.Disable();
+    base.DisableChunkObject();
 
     RemoveFromPool();
     RemoveFromChunk();
@@ -273,7 +273,7 @@ public class Seeker : ChunkObject
 
   private void DisableAfterAttack()
   {
-    base.Disable();
+    base.DisableChunkObject();
 
     healthComponent.SetHealth(0);
     spriteRenderer.color = Color.gray;

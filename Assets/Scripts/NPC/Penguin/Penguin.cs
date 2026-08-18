@@ -69,14 +69,14 @@ public class Penguin : NPC
 
   void FixedUpdate()
   {
-    if (active)
+    if (chunkObjectActive)
     {
       stateContext.FixedUpdateState();
     }
 
     if (isDebugging)
     {
-      activeTextDisplay.text = active.ToString();
+      activeTextDisplay.text = chunkObjectActive.ToString();
 
       if (stateContext.state != null)
         stateTextDisplay.text = stateContext.state.ToString();
@@ -85,17 +85,17 @@ public class Penguin : NPC
 
   void OnEnable()
   {
-    Enable();
+    EnableChunkObject();
   }
 
   void OnDisable()
   {
-    Disable();
+    DisableChunkObject();
   }
 
   void OnCollisionEnter2D(Collision2D collision)
   {
-    if (!active) return;
+    if (!chunkObjectActive) return;
 
     GameObject gameObject = collision.gameObject;
     if (gameObject.layer == 0) // Default Layer
@@ -139,19 +139,16 @@ public class Penguin : NPC
     spriteRenderer.sprite = skins[skinIndex];
   }
 
-  public override void Enable()
+  public override void EnableChunkObject()
   {
-    base.Enable();
+    base.EnableChunkObject();
 
-    animator.speed = 1f;
-    transform.rotation = Quaternion.identity;
-    rb.angularVelocity = 0f;
-    rb.linearVelocity = Vector2.zero;
+    Reanimate();
   }
 
-  public override void Disable()
+  public override void DisableChunkObject()
   {
-    base.Disable();
+    base.DisableChunkObject();
 
     animator.speed = 0f;
     penguinPlatform = null;
@@ -161,11 +158,19 @@ public class Penguin : NPC
   {
     base.Destruct();
 
-    Disable();
+    DisableChunkObject();
     StartCoroutine(Despawn());
 
     if (Chunk != null)
       RemoveFromChunk();
+  }
+
+  public void Reanimate()
+  {
+    animator.speed = 1f;
+    transform.rotation = Quaternion.identity;
+    rb.angularVelocity = 0f;
+    rb.linearVelocity = Vector2.zero;
   }
 
   private void PickSkin()

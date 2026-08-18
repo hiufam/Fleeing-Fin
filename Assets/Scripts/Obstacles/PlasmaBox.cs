@@ -44,7 +44,7 @@ public class PlasmaBox : MonoBehaviour
 
       damageFlash.ResetFlash();
     };
-    healthComponent.OnLoseHealth = (source) =>
+    healthComponent.OnHealthLose = (source) =>
     {
       if (!sweeper.gameObject.activeSelf) return;
 

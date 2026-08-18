@@ -20,7 +20,7 @@ public enum ObjectType
 
 public abstract class ChunkObject : MonoBehaviour
 {
-  public bool active = true;
+  public bool chunkObjectActive = true;
   public Chunk Chunk { get; set; }
   public abstract ObjectType Type { get; } 
   public abstract object GetData();
@@ -32,15 +32,15 @@ public abstract class ChunkObject : MonoBehaviour
   public abstract void LoadInitData(object data);
   
   // Must manually be called
-  public virtual void Enable()
+  public virtual void EnableChunkObject()
   {
-    active = true;
+    chunkObjectActive = true;
   }
 
   // Must manually be called
-  public virtual void Disable()
+  public virtual void DisableChunkObject()
   {
-    active = false;
+    chunkObjectActive = false;
   }
 
   protected TerrainView terrainView;

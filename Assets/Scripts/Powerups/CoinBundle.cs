@@ -26,17 +26,17 @@ public class CoinBundle : Powerup
 
   void OnEnable()
   {
-    Enable();
+    EnableChunkObject();
   }
 
-  public override void Enable()
+  public override void EnableChunkObject()
   {
-    base.Enable();
+    base.EnableChunkObject();
   }
 
-  public override void Disable()
+  public override void DisableChunkObject()
   {
-    base.Disable();
+    base.DisableChunkObject();
 
     RemoveFromChunk();
     RemoveFromPool();
@@ -135,7 +135,7 @@ public class CoinBundle : Powerup
       {
         coinAmount = Math.Max(coinAmount - 1, 0);
 
-        if (coinAmount == 0) Disable();
+        if (coinAmount == 0) DisableChunkObject();
       };
 
       coins[i] = coin;

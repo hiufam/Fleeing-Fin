@@ -10,10 +10,9 @@ public class HealthComponent : MonoBehaviour
   public bool isDead = false;
 
   public Action OnNoHealth;
-  public Action<GameObject> OnLoseHealth;
-  public Action OnGainHealth;
-  public Action<GameObject, float> OnAffectHealth;
-
+  public Action<GameObject> OnHealthLose;
+  public Action OnHealthGain;
+  public Action<GameObject, float> OnHealthChange;
 
   void Start()
   {
@@ -29,6 +28,8 @@ public class HealthComponent : MonoBehaviour
   {
     isDead = false;
     health = maxHealth;
+
+    OnHealthChange?.Invoke(null, health);
   }
 
   public void SetHealth(float value, bool revive = false)
@@ -37,6 +38,8 @@ public class HealthComponent : MonoBehaviour
       isDead = false;
 
     health = value;
+
+    OnHealthChange?.Invoke(null, health);
   }
 
   public void AffectHealth(float value, GameObject source = null)
@@ -64,8 +67,8 @@ public class HealthComponent : MonoBehaviour
     // Set health
     if (health >= 0)
     {
-      if (affectedValue < 0) OnLoseHealth?.Invoke(source);
-      if (affectedValue > 0) OnGainHealth?.Invoke();
+      if (affectedValue < 0) OnHealthLose?.Invoke(source);
+      if (affectedValue > 0) OnHealthGain?.Invoke();
       
       health += affectedValue;
     }
@@ -83,6 +86,6 @@ public class HealthComponent : MonoBehaviour
       }
     }
 
-    OnAffectHealth?.Invoke(source, health);
+    OnHealthChange?.Invoke(source, health);
   }
 }

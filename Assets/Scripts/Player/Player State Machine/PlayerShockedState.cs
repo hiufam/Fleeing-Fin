@@ -16,5 +16,10 @@ public class PlayerShockedState : State
     {
       spriteRenderer.sprite = player.shockedSprite;      
     }
+
+    if (player.ragdoll.TryGetComponent(out SpriteRenderer ragDdollSpriteRenderer))
+    {
+      ragDdollSpriteRenderer.sprite = player.shockedSprite;      
+    }  
   }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -230,6 +231,18 @@ public class TerrainView : MonoBehaviour
     }
 
     return null;
+  }
+
+  public async Task ResetAsync()
+  {
+    foreach (var chunkData in chunksCache)
+    {
+      Destroy(chunkData.chunk.gameObject);
+    }
+
+    chunksBuffer = new List<ChunkData>();
+    chunksCache = new ChunkCache[9];
+
   }
 
   private void UpdateScenery()

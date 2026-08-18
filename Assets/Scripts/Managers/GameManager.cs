@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,6 +9,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public bool gameStart = false;
   public bool gamePaused = false;
   public Player player;
+  public Shredder removalShredder;
+  public Aquarium aquarium;
 
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;
@@ -203,12 +206,23 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public void StartGame()
   {
     gameStart = true;
+    removalShredder.autoMove = true;
+    aquarium.Explode(player.gameObject);
+
     Notify();
   }
 
-  public void ResetGame()
+  // async to handle terrainView first
+  public async void ResetGame()
   {
     gameStart = false;
+    
+    await terrainView.ResetAsync();
+    
+    player.Reset();
+    removalShredder.Reset();
+    aquarium.Reset();
+
     uiManager.RestartGame();
 
     Notify();
@@ -216,7 +230,12 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   public void EndGame()
   {
-    uiManager.EndGame();
+    gameStart = false;
+    removalShredder.autoMove = false;
+    
+    StartCoroutine(Deplay(() => uiManager.EndGame(), deplayTime: 1f));
+
+    Notify();
   }
 
   public void ChangeCoinCount(int change)
@@ -253,11 +272,25 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   {
     observers.Remove(observer);
   }
+
   public void Notify()
   {
     foreach (var observer in observers)
     {
       observer.ObserserUpdate(this);
     }
+  }
+
+  private IEnumerator Deplay(Action action, float deplayTime = 1f)
+  {
+    float elapsedTime = 0f;
+    
+    while (elapsedTime < deplayTime)
+    {
+      elapsedTime += Time.deltaTime;
+      yield return null;
+    }
+
+    action?.Invoke();
   }
 }

@@ -1,6 +1,9 @@
+using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations;
+using UnityEngine.Pool;
 
 public class Aquarium : MonoBehaviour
 {
@@ -10,12 +13,14 @@ public class Aquarium : MonoBehaviour
   [SerializeField] private ParticleSystem waterParticles;
   
   [Header("Object")]
+  public Sprite defaultSprite;
   public Sprite damagedSprite;
   public SpriteRenderer backgroundSpriteRenderer;
 
   [Header("Misc")]
   public GameObject[] debris;
   public FakeShadow fakeShadow;
+  public Transform[] guardPositionTransforms;
 
   private SpriteRenderer spriteRenderer;
   private SpriteRenderer shadowSpriteRenderer;
@@ -24,32 +29,54 @@ public class Aquarium : MonoBehaviour
   private ParticleSystem[] smokeParticlesInstances;
   private Vector3 time2Scale = new Vector3(2, 2, 1);
   private Vector3[] debrisOrigins;
+  private Vector3[] guardPositions;
   private TerrainView terrainView;
-
+  private ChunkObjectsPool penguinsPool;
 
   void Awake()
   {
-    terrainView = TerrainView.Instance;
-
     spriteRenderer = GetComponent<SpriteRenderer>();
     shadowSpriteRenderer = fakeShadow.GetComponent<SpriteRenderer>();
     animator = GetComponent<SimpleAnimator>();
   
+  }
+
+  private void Start()
+  {
+    terrainView = TerrainView.Instance;
+    guardPositions = guardPositionTransforms.Select(t => t.transform.position).ToArray();
+
     debrisOrigins = debris.Select(o => o.transform.position).ToArray();
     smokeParticlesInstances = new ParticleSystem[debris.Length];
   }
 
   public void Reset()
   {
+    penguinsPool = terrainView.chunkObjectsPools.GetValueOrDefault(ObjectType.NPC);
+
     for (int i = 0; i < debris.Length; i++)
     {
       var item = debris[i];
       item.SetActive(false);
       item.transform.position = debrisOrigins[i];
     }
+
+    spriteRenderer.sprite = defaultSprite;
+    shadowSpriteRenderer.sprite = defaultSprite;
+    spriteRenderer.color = Color.white;
+    backgroundSpriteRenderer.enabled = true;
+
+    Debug.Log(penguinsPool);
+    foreach (Vector3 pos in guardPositions)
+    {
+      ChunkObject obj = penguinsPool.pool.Get();
+      obj.transform.position = pos;
+    }
+
+    animator.Play();
   }
 
-  public void Explode(Player player)
+  public void Explode(GameObject go)
   {
     foreach (var item in debris)
     {
@@ -63,7 +90,7 @@ public class Aquarium : MonoBehaviour
     backgroundSpriteRenderer.enabled = false;
     animator.Stop();
 
-    EjectPlayer(player);
+    EjectObject(go);
 
     SpawnWaterParticles();
     SpawnExplosionParticles(transform.position, time2Scale);
@@ -71,9 +98,9 @@ public class Aquarium : MonoBehaviour
     SpawnExplosionParticles((Vector2)transform.position + Vector2.right);
   }  
 
-  private void EjectPlayer(Player player)
+  private void EjectObject(GameObject go)
   {
-    if (player.TryGetComponent(out Rigidbody2D rigidbody2D))
+    if (go.TryGetComponent(out Rigidbody2D rigidbody2D))
     {
       rigidbody2D.simulated = true;
       rigidbody2D.AddForce(Vector2.up * 1000f);

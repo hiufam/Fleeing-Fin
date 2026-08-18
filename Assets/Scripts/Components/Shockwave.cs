@@ -36,7 +36,7 @@ public class Shockwave : MonoBehaviour
       }
       else
       {
-        chunkObject.Disable();  
+        chunkObject.DisableChunkObject();  
       }
     }
 

@@ -120,5 +120,10 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
   {
     GameManager gameManager = (GameManager)subject;
     gameStart = gameManager.gameStart;
+
+    if (gameStart == false)
+    {
+      Disable();
+    }
   }
 } 

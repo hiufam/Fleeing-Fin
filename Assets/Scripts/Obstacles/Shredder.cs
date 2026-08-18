@@ -23,6 +23,7 @@ public class Shredder : MonoBehaviour, IObserver
   public float speedModifier = 50f;
   public float closingSpeed = 5f; // used for moving to next destination
   public DestinationCheck destinationCheck = DestinationCheck.Vertical;
+  public Vector2 originPosition;
 
   [Header("Misc")]
   public bool autoMove = true;
@@ -57,8 +58,6 @@ public class Shredder : MonoBehaviour, IObserver
 
   void FixedUpdate()
   {
-    if (!gameStart) return;
-
     UpdateMovement();
     if (destination != null)
     {
@@ -100,6 +99,11 @@ public class Shredder : MonoBehaviour, IObserver
     {
       Hit(gameObject);
     }
+  }
+
+  public void Reset()
+  {
+    transform.position = originPosition;
   }
 
   public void SetDestination(Vector2 des, Action onReachDestination = null)

@@ -14,6 +14,11 @@ public class PlayerMoveState : State
     if (player.TryGetComponent(out SpriteRenderer spriteRenderer))
     {
       spriteRenderer.sprite = player.moveSprite;      
+    }
+    
+    if (player.ragdoll.TryGetComponent(out SpriteRenderer ragDdollSpriteRenderer))
+    {
+      ragDdollSpriteRenderer.sprite = player.moveSprite;      
     }  
   }
 }

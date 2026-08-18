@@ -9,9 +9,9 @@ public class ShieldComponent : MonoBehaviour
 
 
   public Action OnNoShield;
-  public Action<GameObject> OnLoseShield;
-  public Action OnGainShield;
-  public Action<GameObject, float> OnAffectShield;
+  public Action<GameObject> OnShieldLose;
+  public Action OnShieldGain;
+  public Action<GameObject, float> OnShieldChange;
 
   public float GetShield()
   {
@@ -21,19 +21,23 @@ public class ShieldComponent : MonoBehaviour
   public void ResetShield()
   {
     shield = maxShield;
+
+    OnShieldChange?.Invoke(null, shield);
   }
 
   public void SetShield(float value)
   {
     shield = value;
+
+    OnShieldChange?.Invoke(null, shield);
   }
 
   public void AffectShield(float value, GameObject source = null)
   {
     if (shield >= 0)
     {
-      if (value < 0) OnLoseShield?.Invoke(source);
-      if (value > 0) OnGainShield?.Invoke();
+      if (value < 0) OnShieldLose?.Invoke(source);
+      if (value > 0) OnShieldGain?.Invoke();
 
       shield += value;
     }
@@ -45,6 +49,6 @@ public class ShieldComponent : MonoBehaviour
       OnNoShield?.Invoke();
     }
 
-    OnAffectShield?.Invoke(source, shield);
+    OnShieldChange?.Invoke(source, shield);
   }
 }

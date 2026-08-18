@@ -27,12 +27,12 @@ public class Coin : Powerup
 
   void OnEnable()
   {
-    Enable();
+    EnableChunkObject();
   }
 
   void OnDisable()
   {
-    Disable();
+    DisableChunkObject();
   }
 
   public void SetupAnimator(int posX)
@@ -40,9 +40,9 @@ public class Coin : Powerup
     simpleAnimator.ResetAndPlay(Mathf.Abs(posX) % (totalFrames - 1));
   }
 
-  public override void Enable()
+  public override void EnableChunkObject()
   {
-    base.Enable();
+    base.EnableChunkObject();
   }
 
   public override void LoadData(object data)
@@ -55,9 +55,9 @@ public class Coin : Powerup
     SetupAnimator((int)transform.position.x);
   }
 
-  public override void Disable()
+  public override void DisableChunkObject()
   {
-    base.Disable();
+    base.DisableChunkObject();
   }
 
   void OnTriggerEnter2D(Collider2D collision)

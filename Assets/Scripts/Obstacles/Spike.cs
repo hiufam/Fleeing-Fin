@@ -12,7 +12,7 @@ public class Spike : ChunkObject
 
   void OnTriggerEnter2D(Collider2D collision)
   {
-    if (!active) return;
+    if (!chunkObjectActive) return;
 
     GameObject gameObject = collision.gameObject;
     Hit(gameObject);
@@ -26,20 +26,20 @@ public class Spike : ChunkObject
 
   void OnEnable()
   {
-    Enable();
+    EnableChunkObject();
   }
 
-  public override void Disable()
+  public override void DisableChunkObject()
   {
-    base.Disable();
+    base.DisableChunkObject();
 
     simpleAnimator.Stop();
     spriteRenderer.sprite = disabledSprite;
   }
 
-  public override void Enable()
+  public override void EnableChunkObject()
   {
-    base.Enable();
+    base.EnableChunkObject();
 
     simpleAnimator.Play();
   }

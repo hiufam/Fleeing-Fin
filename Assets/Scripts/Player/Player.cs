@@ -16,6 +16,8 @@ public class Player : MonoBehaviour, IObserver
   [Header("Attributes")]
   [SerializeField] private float damageInvulnerabilityTime = 2f;
   [SerializeField] private float damageFreezeTime = 0.2f;
+  public Vector2 originPosition;
+  public Vector2 shotgunOriginPosition;
   public float speed = 1;
 
   [Header("Items")]
@@ -25,11 +27,14 @@ public class Player : MonoBehaviour, IObserver
   public Weapon altWeapon;
 
   [Header("Misc")]
-  [SerializeField] private FakeShadow fakeShadow;
+  public FakeShadow fakeShadow;
+  public CustomCamera customCamera;
   public Transform itemMount;
   public Transform arm;
-  public Aquarium aquarium;
   public Scroller backgroundImage;
+
+  [Header("Death")]
+  public GameObject ragdoll;
 
   // State Machine
   public StateContext stateContext;
@@ -70,11 +75,6 @@ public class Player : MonoBehaviour, IObserver
 
   void Awake()
   {
-    players[0] = this;
-  }
-
-  void Start()
-  {
     // Components
     playerInput = GetComponent<PlayerInput>();
     rb = GetComponent<Rigidbody2D>();
@@ -85,6 +85,11 @@ public class Player : MonoBehaviour, IObserver
     shieldComponent = GetComponent<ShieldComponent>();
     damageFlash = GetComponent<DamageFlash>();
 
+    players[0] = this;
+  }
+
+  void Start()
+  {
     // Input
     EnablePlayerInput();
 
@@ -92,25 +97,21 @@ public class Player : MonoBehaviour, IObserver
     gameManager = GameManager.Instance;
     gameManager.Attach(this);
     gameManager.HealthObserver((int)healthComponent.maxHealth);
+    
+    customCamera.StartFollow(gameObject);
 
     // Initialize states
+    // NOTE: Should I add invulnerable state ?
     moveState = new PlayerMoveState(this);
     shockedState = new PlayerShockedState(this);
     stateContext = new StateContext(moveState);
-    // NOTE: Should I add invulnerable state ?
 
-    healthComponent.OnLoseHealth = (source) => OnHit(source);
-    healthComponent.OnAffectHealth = (source, finalValue) =>
-    {
-      gameManager.HealthObserver((int)finalValue);
-    };
+    healthComponent.OnHealthLose = (source) => OnHit(source);
+    healthComponent.OnNoHealth = () => EndGame();
+    healthComponent.OnHealthChange = (source, finalValue) => HealthCheck((int)finalValue);
 
-    shieldComponent.OnLoseShield = (source) => OnHitShield(source);
-    shieldComponent.OnAffectShield = (source, finalValue) =>
-    {
-      if (finalValue > 0) shieldBubble.Enable();
-      else shieldBubble.Disable();
-    };
+    shieldComponent.OnShieldLose = (source) => OnHitShield(source);
+    shieldComponent.OnShieldChange = (source, finalValue) => ShieldCheck((int)finalValue);
   }
 
   void Update()
@@ -173,6 +174,40 @@ public class Player : MonoBehaviour, IObserver
     {
       playerInput.actions.FindActionMap("Player").Disable();
     }
+  }
+
+  public void Reset()
+  {
+    EnablePlayerInput();
+
+    transform.position = originPosition;
+    shotgun.transform.position = shotgunOriginPosition;
+    shotgun.transform.rotation = Quaternion.identity;
+
+    spriteRenderer.sortingLayerName = "Foreground";
+    spriteRenderer.sortingOrder = 0;
+    spriteRenderer.color = Color.white;
+
+    rb.bodyType = RigidbodyType2D.Dynamic;
+    rb.simulated = false;
+
+    cl.enabled = true;
+    fakeShadow.gameObject.SetActive(true);
+
+    ragdoll.SetActive(false);
+    ragdoll.transform.parent = transform;
+    ragdoll.transform.localPosition = Vector2.zero;
+
+    shotgun.gameObject.SetActive(true);
+    if (shotgun.TryGetComponent(out Rigidbody2D shotgunRB))
+    {
+      shotgunRB.simulated = false;
+      shotgunRB.bodyType = RigidbodyType2D.Static;
+    }
+
+    customCamera.StartFollow(gameObject);
+
+    healthComponent.ResetHealth();
   }
 
   private void EquipWeapon(Weapon weapon)
@@ -293,11 +328,20 @@ public class Player : MonoBehaviour, IObserver
     altWeapon.Use(lookVector, onUse: onUse);
   }
 
+  private void HealthCheck(int value)
+  {
+    gameManager.HealthObserver(value);
+  }
+
+  private void ShieldCheck(int value)
+  {
+    if (value > 0) shieldBubble.Enable();
+    else shieldBubble.Disable();
+  }
+
   private void StartGame()
   {
     gameManager.StartGame();
-
-    aquarium.Explode(this);
     shockwave.CallShockWave();
 
     spriteRenderer.sortingLayerName = "Player";
@@ -311,6 +355,82 @@ public class Player : MonoBehaviour, IObserver
 
     EquipWeapon(shotgun);
     EquipWeapon(altWeapon);
+  }
+
+  private void EndGame()
+  {
+    EnableWeaponRagdoll();
+    EnablePlayerRagdoll();
+    
+    Disable();
+    DisablePlayerInput();
+
+    customCamera.StopFollow();
+  }
+
+  private void EnableWeaponRagdoll()
+  {
+    if (shotgun != null)
+    {
+      shotgun.transform.parent = null;
+
+      float forceValue = 500f;
+      float torqueValue = 500f;
+
+      if (shotgun.TryGetComponent(out Rigidbody2D shotgunRB))
+      {
+        shotgunRB.simulated = true;
+
+        shotgunRB.bodyType = RigidbodyType2D.Dynamic;
+        // shotgunRB.gravityScale = 1.5f;
+        // shotgunRB.linearDamping = 0.1f;
+        // shotgunRB.angularDamping = 0f;
+        // shotgunRB.mass = 1f;
+
+        // shotgunRB.AddForce(forceValue * Vector2.up);
+        // shotgunRB.AddTorque(torqueValue); 
+      }
+
+      StartCoroutine(DisableDespawnTimer(shotgun.gameObject));
+    }
+    
+  }
+
+  private void EnablePlayerRagdoll()
+  {
+    if (ragdoll != null)
+    {
+      float forceValue = 1000f;
+      float torqueValue = 500f;
+
+      ragdoll.SetActive(true);
+      ragdoll.transform.parent = null;
+      ragdoll.transform.rotation = transform.rotation;
+
+      if (ragdoll.TryGetComponent(out Rigidbody2D ragdollRB))
+      {
+        ragdollRB.gravityScale = 1.5f;
+        ragdollRB.linearDamping = 0.1f;
+        ragdollRB.angularDamping = 0f;
+        ragdollRB.mass = 1f;
+
+        ragdollRB.linearVelocity = rb.linearVelocity;
+        ragdollRB.angularVelocity = rb.angularVelocity;
+
+        ragdollRB.AddForce(forceValue * Vector2.up);
+        ragdollRB.AddTorque(torqueValue); 
+      }
+
+      StartCoroutine(DisableDespawnTimer(ragdoll));
+    }
+  }
+
+  private void Disable()
+  {
+    spriteRenderer.color = new Color(0, 0, 0, 0);
+    cl.enabled = false;
+    fakeShadow.gameObject.SetActive(false);
+    rb.bodyType = RigidbodyType2D.Static;
   }
 
   private void UpdateDamageInvulnerabilityTimer()
@@ -351,6 +471,21 @@ public class Player : MonoBehaviour, IObserver
     {
       shotgun.spriteRenderer.flipY = true;
     }
+  }
+
+  private IEnumerator DisableDespawnTimer(GameObject go, float aliveTime = 12f)
+  {
+    float elapsedTime = 0f;
+
+    while (elapsedTime < aliveTime)
+    {
+      if (healthComponent.health > 0) yield break;
+
+      elapsedTime += Time.deltaTime;
+      yield return null;
+    }
+
+    go.SetActive(false);
   }
 
   // Source: https://discussions.unity.com/t/how-to-freeze-and-unfreeze-my-game/311091

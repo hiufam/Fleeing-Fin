@@ -13,7 +13,7 @@ public class RocketLaunchPad : Enemy
 
   public bool enableAim = true;
   public bool isActivated = false;
-  public float speed = 10f;
+  public float speed = 20f;
   public float speedModifier = 50f;
   public float attackTime = 1f;
   public float despawnTime = 4f;

@@ -51,6 +51,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
   private RocketsSpawnerManager rocketsSpawnerManager;
 
   private List<ChallengeItem> challengeItems = new();
+  private Coroutine challengeClockInstance;
 
 
   private static ChallengeManager instance;
@@ -136,7 +137,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     rocketsSpawnerManager.Disable();
 
     int challengeIndex = UnityEngine.Random.Range(0, challengeSets.Length);
-    StartCoroutine(ChallengeClock(challengeSets[challengeIndex]));
+    challengeClockInstance = StartCoroutine(ChallengeClock(challengeSets[challengeIndex]));
   }
 
   public void EndChallenge()
@@ -313,5 +314,15 @@ public class ChallengeManager : MonoBehaviour, IObserver
   {
     GameManager gameManager = (GameManager)subject;
     gameStart = gameManager.gameStart;
+
+    if (gameStart == false)
+    {
+      if (challengeClockInstance != null)
+      {
+        StopCoroutine(challengeClockInstance);
+      }
+      EndChallenge();
+
+    }
   }
 }
