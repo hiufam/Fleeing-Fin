@@ -66,7 +66,6 @@ public class Aquarium : MonoBehaviour
     spriteRenderer.color = Color.white;
     backgroundSpriteRenderer.enabled = true;
 
-    Debug.Log(penguinsPool);
     foreach (Vector3 pos in guardPositions)
     {
       ChunkObject obj = penguinsPool.pool.Get();
