@@ -52,6 +52,11 @@ public class PlasmaBox : MonoBehaviour, ICleanable
     };
   }
 
+  private void Start()
+  {
+    ObjectsCleaningManager.Instance.Register(this, gameObject);
+  }
+
   void Update()
   {
     if (isDisabled)

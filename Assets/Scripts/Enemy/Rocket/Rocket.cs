@@ -10,7 +10,7 @@ public struct RocketDifficulty
 }
 
 
-public class Rocket : Enemy
+public class Rocket : Enemy, ICleanable
 {
   [Header("Attribute")]
   public float damage = 1;
@@ -19,7 +19,6 @@ public class Rocket : Enemy
   [SerializeField] private ParticleSystem explosionParticles;
   [SerializeField] private ParticleSystem debrisParticles;
   [SerializeField] private ParticleSystem trailsParticles;
-
 
   [Header("Object")]
   [SerializeField] private SpriteRenderer dischargeSprite;
@@ -31,20 +30,29 @@ public class Rocket : Enemy
   public RocketLaunchPad rocketLaunchPad;
   public Vector2 direction = Vector2.right;
   public Action onDestruct;
+  
 
+  private float lifeTimer = 0f;
+  private RocketPool rocketPool;
   private ParticleSystem debrisParticlesInstance;
   private ParticleSystem explosionParticlesInstance;
 
-  private float lifeTimer = 0f;
   
   public override EnemyType Type => EnemyType.Rocket;
 
-  void OnEnable()
+  private void Start()
+  {
+    rocketPool = EnemeyObjectPool.Instance.rocketPool;
+
+    ObjectsCleaningManager.Instance.Register(this, gameObject);
+  }
+
+  private void OnEnable()
   {
     Init();    
   }
 
-  void Update()
+  private void Update()
   {
     if (!IsActivate) return;
 
@@ -55,18 +63,19 @@ public class Rocket : Enemy
     }
   }
 
-  void FixedUpdate()
+  private void FixedUpdate()
   {
     if (!IsActivate) return;
 
     transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
   }
 
-  void OnTriggerEnter2D(Collider2D collision)
+  private void OnTriggerEnter2D(Collider2D collision)
   {
     Destruct();
     Hit(collision.gameObject);
   }
+
   public void Activate(Vector2 direction)
   {
     IsActivate = true;
@@ -82,6 +91,12 @@ public class Rocket : Enemy
   public void Setup(RocketLaunchPad rocketLaunchPad)
   {
     this.rocketLaunchPad = rocketLaunchPad;
+  }
+
+  public void RemoveSelf()
+  {
+    if (!gameObject.activeSelf) return;
+    rocketPool.pool.Release(this);
   }
 
   private void Init()
