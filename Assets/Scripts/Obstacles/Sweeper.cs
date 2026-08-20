@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using Unity.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 
@@ -44,23 +45,36 @@ public class Sweeper : ChunkObject
   private float spinSpeed;
   private int spinDirection = 1;
   private bool finalSpin = false;
+  private float finalSpeedTime;
 
   public override ObjectType Type =>  ObjectType.Sweeper;
 
-  public override object GetData()
+  private void Awake()
   {
-    return new SweeperData ()
+    if (leftPlasmaBox.TryGetComponent(out HealthComponent healthComponent)) {
+      healthComponent.OnNoHealth += Destruct;
+    }
+
+    if (rightPlasmaBox.TryGetComponent(out HealthComponent healthComponent2)) {
+      healthComponent2.OnNoHealth += Destruct;
+    }
+
+    leftPlasmaBox.onDespawn = () =>
     {
-      isClockwise = isClockwise,
-      leftPlasmaoBoxDisable = leftPlasmaBox.isDisabled,
-      rightPlasmaBoxtDisable = rightPlasmaBox.isDisabled,
-      rotationZ = transform.rotation.z,
-      rotationW = transform.rotation.w,
-      leftPlasmaBoxHealth = leftPlasmaBox.GetHealth(),
-      rightPlasmaBoxHealth = rightPlasmaBox.GetHealth(),
+      leftPlasmaBox.SpawnDebrisParticles();
+      if (!gameObject.activeSelf) return;
+      RemoveFromPool();
+    };
+
+    rightPlasmaBox.onDespawn = () =>
+    {
+      rightPlasmaBox.SpawnDebrisParticles();
+      if (!gameObject.activeSelf) return;
+      RemoveFromPool();
     };
   }
 
+  #region Data Fetching  
   public override void LoadData(object data)
   {
     SweeperData sweeperData = (SweeperData)data;
@@ -88,57 +102,67 @@ public class Sweeper : ChunkObject
     spinDirection = !isClockwise ? -1 : 1;
   }
 
-  public override void EnableChunkObject()
+  public override object GetData()
   {
-    base.EnableChunkObject();
-
-    isSpin = true;
-    spinDirection = !isClockwise ? -1 : 1;
-
-    plasmaBeam.SetActive(true);
-    leftPlasmaBox.gameObject.SetActive(true);
-    rightPlasmaBox.gameObject.SetActive(true);
+    return new SweeperData ()
+    {
+      isClockwise = isClockwise,
+      leftPlasmaoBoxDisable = leftPlasmaBox.isDisabled,
+      rightPlasmaBoxtDisable = rightPlasmaBox.isDisabled,
+      rotationZ = transform.rotation.z,
+      rotationW = transform.rotation.w,
+      leftPlasmaBoxHealth = leftPlasmaBox.GetHealth(),
+      rightPlasmaBoxHealth = rightPlasmaBox.GetHealth(),
+    };
   }
- 
-  void OnEnable()
+  #endregion
+
+  #region Object Creation
+  private void Start()
+  {
+    StartChunkObject();
+  }
+
+  private void OnEnable()
   {
     EnableChunkObject();
   }
 
-  void Awake()
+  private void OnDisable()
   {
-    if (leftPlasmaBox.TryGetComponent(out HealthComponent healthComponent)) {
-      healthComponent.OnNoHealth += () =>
-      {
-        DisableChunkObject();
-      };
-    }
-
-    if (rightPlasmaBox.TryGetComponent(out HealthComponent healthComponent2)) {
-      healthComponent2.OnNoHealth += () =>
-      {
-        DisableChunkObject();
-      };
-    }
-
-    leftPlasmaBox.onDespawn = () =>
-    {
-      leftPlasmaBox.SpawnDebrisParticles();
-      if (!gameObject.activeSelf) return;
-      RemoveFromPool();
-    };
-
-    rightPlasmaBox.onDespawn = () =>
-    {
-      rightPlasmaBox.SpawnDebrisParticles();
-      if (!gameObject.activeSelf) return;
-      RemoveFromPool();
-    };
+    DisableChunkObject();
   }
 
-
-  void Start()
+  private void Update()
   {
+    if (isSpin)
+    {
+      transform.RotateAround(transform.position, spinDirection * Vector3.forward, spinSpeed * Time.deltaTime);
+    }
+
+    // Source: https://www.loekvandenouweland.com/content/using-AnimationCurve-and-Vector3.Lerp-to-animate-an-object-in-unity.html
+    if (finalSpin)
+    {
+      finalSpeedTime += Time.deltaTime;
+      float finalSpinSpeed = Mathf.Lerp(spinSpeed, 0, finalRotateCurve.Evaluate(finalSpeedTime));
+
+      transform.RotateAround(transform.position, spinDirection * Vector3.forward, finalSpinSpeed * Time.deltaTime);
+
+      if (finalSpinSpeed <= 0) finalSpin = false;
+    }
+  
+    // Debugging
+    healthText.text = string.Format("{0}/{1}", leftPlasmaBox.GetHealth(), rightPlasmaBox.GetHealth());
+    idText.text = gameObject.GetEntityId().ToString();
+  }
+  #endregion
+
+
+  #region Overridens 
+  public override void StartChunkObject()
+  {
+    base.StartChunkObject();
+    
     spinSpeed = UnityEngine.Random.Range(minSpinSpeed, maxSpinSpeed);
 
     // Setting sprites positions
@@ -169,34 +193,26 @@ public class Sweeper : ChunkObject
     boxCollider2D.excludeLayers = ~mask;
   }
 
-  private float finalSpeedTime;
-
-  void Update()
+  public override void EnableChunkObject()
   {
-    if (isSpin)
-    {
-      transform.RotateAround(transform.position, spinDirection * Vector3.forward, spinSpeed * Time.deltaTime);
-    }
+    base.EnableChunkObject();
 
-    // Source: https://www.loekvandenouweland.com/content/using-AnimationCurve-and-Vector3.Lerp-to-animate-an-object-in-unity.html
-    if (finalSpin)
-    {
-      finalSpeedTime += Time.deltaTime;
-      float finalSpinSpeed = Mathf.Lerp(spinSpeed, 0, finalRotateCurve.Evaluate(finalSpeedTime));
+    isSpin = true;
+    spinDirection = !isClockwise ? -1 : 1;
 
-      transform.RotateAround(transform.position, spinDirection * Vector3.forward, finalSpinSpeed * Time.deltaTime);
-
-      if (finalSpinSpeed <= 0) finalSpin = false;
-    }
-  
-    // Debugging
-    healthText.text = string.Format("{0}/{1}", leftPlasmaBox.GetHealth(), rightPlasmaBox.GetHealth());
-    idText.text = gameObject.GetEntityId().ToString();
+    plasmaBeam.SetActive(true);
+    leftPlasmaBox.gameObject.SetActive(true);
+    rightPlasmaBox.gameObject.SetActive(true);
   }
 
   public override void DisableChunkObject()
   {
     base.DisableChunkObject();
+  }
+
+  public override void Destruct()
+  {
+    base.Destruct();
 
     if (!leftPlasmaBox.isDisabled) 
       leftPlasmaBox.Disable();
@@ -211,5 +227,8 @@ public class Sweeper : ChunkObject
     finalSpin = true;
 
     RemoveFromChunk();
+
+    DisableChunkObject();
   }
+  #endregion
 }

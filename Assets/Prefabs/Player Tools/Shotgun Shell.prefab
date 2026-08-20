@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7675820454376139300}
   - component: {fileID: 2076411338968418640}
   - component: {fileID: 5764207022077531438}
+  - component: {fileID: 625136897619876863}
   m_Layer: 0
   m_Name: Shotgun Shell
   m_TagString: Untagged
@@ -119,3 +120,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &625136897619876863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6829311977982246753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccaf13f7faa88fb4bbb826a4c7b110c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkObjectCleanable
+  enable: 1
+  cleanType: 0

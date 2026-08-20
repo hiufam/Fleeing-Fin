@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -66,14 +67,31 @@ public class Seeker : ChunkObject
   private float despawnTimer = 0f;
   private bool hasAttacked = false;
 
-  void OnEnable()
+  #region Data Fetching
+  public override object GetData()
   {
-    EnableChunkObject();
-    UpdateDifficulty();
+    SeekerData data = new()
+    {
+      speed = speed
+    };
+
+    return data;
   }
 
+  public override void LoadData(object data)
+  {
+    SeekerData seekerData = (SeekerData)data;
+    speed = seekerData.speed;
+  }
+
+  public override void LoadInitData(object data)
+  {
+  }
+  #endregion
+
+  #region Object Creation
   // Start is called once before the first execution of Update after the MonoBehaviour is created
-  void Awake()
+  private void Awake()
   {
     gameManager = GameManager.Instance;
 
@@ -96,12 +114,23 @@ public class Seeker : ChunkObject
     rb = GetComponent<Rigidbody2D>();
     spriteRenderer = GetComponent<SpriteRenderer>();
 
-    healthComponent.OnNoHealth = DisableForDeath;
-    healthComponent.OnHealthLose = (source) =>
-    {
-      if (!gameObject.activeSelf) return;
-      damageFlash.CallDamageFlash();
-    };
+    healthComponent.OnNoHealth = Destruct;
+    healthComponent.OnHealthLose = Hit;
+  }
+
+  private void Start()
+  {
+    StartChunkObject();
+  }
+
+  private void OnEnable()
+  {
+    EnableChunkObject();
+  }
+
+  private void OnDisable()
+  {
+    DisableChunkObject();
   }
 
   // Update is called once per frame
@@ -126,45 +155,15 @@ public class Seeker : ChunkObject
       Attack(player.gameObject);
     }
   }
+  #endregion
 
-  public override object GetData()
-  {
-    SeekerData data = new()
-    {
-      speed = speed
-    };
-
-    return data;
-  }
-
-  public override void LoadData(object data)
-  {
-    SeekerData seekerData = (SeekerData)data;
-    speed = seekerData.speed;
-  }
-
-  public override void LoadInitData(object data)
-  {
-  }
-
-  public void ResetAttack()
-  {
-    attackCountDownTimer = 0f;
-    hasAttacked = false;
-  }
-
-  public void Attack(GameObject target)
-  {
-    direction = (target.transform.position - transform.position).normalized; 
-    transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
-
-    AttackCountDownUpdate();
-  }
-
+  #region Overridens
   public override void EnableChunkObject()
   {
     base.EnableChunkObject();
-    
+
+    UpdateDifficulty();
+ 
     despawnTimer = 0f;
 
     rb.bodyType = RigidbodyType2D.Static;
@@ -185,7 +184,38 @@ public class Seeker : ChunkObject
 
   public override void DisableChunkObject()
   {
-    DisableForDeath();
+    base.DisableChunkObject();
+  }
+
+  public override void Destruct()
+  {
+    base.Destruct();
+
+    DisableChunkObject();
+
+    RemoveFromPool();
+    RemoveFromChunk();
+
+    SpawnExplosionParticles();
+    SpawnDebisParticles();
+
+    damageFlash.ResetFlash();
+    timerFlash.ResetFlash(); 
+  }
+  #endregion
+
+  public void ResetAttack()
+  {
+    attackCountDownTimer = 0f;
+    hasAttacked = false;
+  }
+
+  public void Attack(GameObject target)
+  {
+    direction = (target.transform.position - transform.position).normalized; 
+    transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
+
+    AttackCountDownUpdate();
   }
 
   private void UpdateDifficulty()
@@ -257,23 +287,9 @@ public class Seeker : ChunkObject
     }
   }
 
-  private void DisableForDeath()
+  private void SelfDeactivate()
   {
-    base.DisableChunkObject();
-
-    RemoveFromPool();
-    RemoveFromChunk();
-
-    SpawnExplosionParticles();
-    SpawnDebisParticles();
-
-    damageFlash.ResetFlash();
-    timerFlash.ResetFlash(); 
-  }
-
-  private void DisableAfterAttack()
-  {
-    base.DisableChunkObject();
+    DisableChunkObject();
 
     healthComponent.SetHealth(0);
     spriteRenderer.color = Color.gray;
@@ -284,7 +300,13 @@ public class Seeker : ChunkObject
     RagdollSimulate();
   }
 
-  void AttackCountDownUpdate()
+  private void Hit(GameObject source)
+  {
+    if (!gameObject.activeSelf) return;
+    damageFlash.CallDamageFlash();
+  }
+
+  private void AttackCountDownUpdate()
   {
     if (hasAttacked) return;
 
@@ -297,14 +319,11 @@ public class Seeker : ChunkObject
       hasAttacked = true;
       timerFlash.StopTimerFlash();
 
-      seekerElectricWave.ActivateAttack(onAttackEnd: () =>
-      {
-        DisableAfterAttack();
-      });
+      seekerElectricWave.ActivateAttack(onAttackEnd: SelfDeactivate);
     }
   }
 
-  void RagdollSimulate()
+  private void RagdollSimulate()
   {
     rb.bodyType = RigidbodyType2D.Dynamic;
     rb.AddForce(new Vector2(0, UnityEngine.Random.Range(100, 200)));

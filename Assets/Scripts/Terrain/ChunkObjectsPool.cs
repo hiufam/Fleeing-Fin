@@ -5,8 +5,7 @@ using UnityEngine.Pool;
 public class ChunkObjectsPool
 {
   public ObjectPool<ChunkObject> pool;
-  private ChunkObject prefab;
-  private TerrainView terrainView;
+  public ChunkObject prefab;
 
   public ChunkObjectsPool(ChunkObject prefab, int maxSize = 150, int defaultCapacity = 10)
   {

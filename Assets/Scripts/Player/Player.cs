@@ -342,7 +342,7 @@ public class Player : MonoBehaviour, IObserver
   private void StartGame()
   {
     gameManager.StartGame();
-    shockwave.CallShockWave();
+    // shockwave.CallShockWave();
 
     spriteRenderer.sortingLayerName = "Player";
     spriteRenderer.sortingOrder = 1;

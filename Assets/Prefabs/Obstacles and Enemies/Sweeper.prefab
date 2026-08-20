@@ -278,7 +278,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5bdbf1a9becba84c9b2b1347be59186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sweeper
-  active: 1
+  chunkObjectActive: 1
   isClockwise: 0
   plasmaBeam: {fileID: 3974906576765794820}
   leftPlasmaBox: {fileID: 2499254992024254324}
@@ -326,7 +326,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c4b48bfcf2c2614497315843368fca6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
+  shieldComponent: {fileID: 0}
   maxHealth: 3
+  health: 3
   isInvulnerable: 0
   isDead: 0
 --- !u!1 &7421632962045596320

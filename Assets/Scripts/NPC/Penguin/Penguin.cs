@@ -45,7 +45,27 @@ public class Penguin : NPC
   private Rigidbody2D rb;
   private Transform spriteTransform;
 
-  void Awake()
+  #region Data Fetching
+  public override object GetData()
+  {
+    return new PenguinData()
+    {
+      skinIndex = skinIndex
+    };
+  }
+
+  public override void LoadData(object data)
+  {
+    if (data == null) return;
+    PenguinData pData = (PenguinData)data;
+
+    skinIndex = pData.skinIndex;
+    spriteRenderer.sprite = skins[skinIndex];
+  }
+  #endregion
+
+  #region Object Creation
+  private void Awake()
   {
     // Components
     rb = GetComponent<Rigidbody2D>();
@@ -66,8 +86,12 @@ public class Penguin : NPC
     }
   }
 
+  private void Start()
+  {
+    StartChunkObject();
+  }
 
-  void FixedUpdate()
+  private void FixedUpdate()
   {
     if (chunkObjectActive)
     {
@@ -83,17 +107,17 @@ public class Penguin : NPC
     }
   }
 
-  void OnEnable()
+  private void OnEnable()
   {
     EnableChunkObject();
   }
 
-  void OnDisable()
+  private void OnDisable()
   {
     DisableChunkObject();
   }
 
-  void OnCollisionEnter2D(Collision2D collision)
+  private void OnCollisionEnter2D(Collision2D collision)
   {
     if (!chunkObjectActive) return;
 
@@ -120,25 +144,9 @@ public class Penguin : NPC
       }
     } 
   }
+  #endregion
 
-  
-  public override object GetData()
-  {
-    return new PenguinData()
-    {
-      skinIndex = skinIndex
-    };
-  }
-
-  public override void LoadData(object data)
-  {
-    if (data == null) return;
-    PenguinData pData = (PenguinData)data;
-
-    skinIndex = pData.skinIndex;
-    spriteRenderer.sprite = skins[skinIndex];
-  }
-
+  #region Chunk Object
   public override void EnableChunkObject()
   {
     base.EnableChunkObject();
@@ -164,6 +172,7 @@ public class Penguin : NPC
     if (Chunk != null)
       RemoveFromChunk();
   }
+  #endregion
 
   public void Reanimate()
   {

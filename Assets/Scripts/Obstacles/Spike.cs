@@ -10,40 +10,7 @@ public class Spike : ChunkObject
 
   public override ObjectType Type => ObjectType.Spike;
 
-  void OnTriggerEnter2D(Collider2D collision)
-  {
-    if (!chunkObjectActive) return;
-
-    GameObject gameObject = collision.gameObject;
-    Hit(gameObject);
-  }
-
-  void Awake()
-  {
-    spriteRenderer = GetComponent<SpriteRenderer>();
-    simpleAnimator = GetComponent<SimpleAnimator>();
-  }
-
-  void OnEnable()
-  {
-    EnableChunkObject();
-  }
-
-  public override void DisableChunkObject()
-  {
-    base.DisableChunkObject();
-
-    simpleAnimator.Stop();
-    spriteRenderer.sprite = disabledSprite;
-  }
-
-  public override void EnableChunkObject()
-  {
-    base.EnableChunkObject();
-
-    simpleAnimator.Play();
-  }
-
+  #region Data Fetching
   public override object GetData()
   {
     return new () {};
@@ -55,6 +22,60 @@ public class Spike : ChunkObject
   public override void LoadInitData(object data)
   {
   }
+  #endregion
+
+  #region Object Creation
+  private void Awake()
+  {
+    spriteRenderer = GetComponent<SpriteRenderer>();
+    simpleAnimator = GetComponent<SimpleAnimator>();
+  }
+
+  private void Start()
+  {
+    StartChunkObject();
+  }
+  private void OnEnable()
+  {
+    EnableChunkObject();
+  }
+  private void OnDisable()
+  {
+    DisableChunkObject();
+  }
+
+  private void OnTriggerEnter2D(Collider2D collision)
+  {
+    if (!chunkObjectActive) return;
+
+    GameObject gameObject = collision.gameObject;
+    Hit(gameObject);
+  }
+  #endregion
+
+  #region Overridens
+  public override void DisableChunkObject()
+  {
+    base.DisableChunkObject();
+  }
+
+  public override void EnableChunkObject()
+  {
+    base.EnableChunkObject();
+
+    simpleAnimator.Play();
+  }
+
+  public override void Destruct()
+  {
+    base.Destruct();
+
+    simpleAnimator.Stop();
+    spriteRenderer.sprite = disabledSprite;
+    
+    DisableChunkObject();
+  }
+  #endregion
 
   private void Hit(GameObject gameObject)
   {

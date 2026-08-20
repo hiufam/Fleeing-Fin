@@ -66,6 +66,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   private Transform playerTransform;
   private TerrainView terrainView;
   private UIManager uiManager;
+  private ObjectsCleaningManager cleaningManager;
 
   private List<IObserver> observers = new List<IObserver>();
 
@@ -93,6 +94,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   {
     uiManager = GetComponent<UIManager>();
     terrainView = GetComponent<TerrainView>();
+    cleaningManager = GetComponent<ObjectsCleaningManager>();
+
     terrainView.onNewIndices = (indices) =>
     {
       difficulty = Mathf.Max(difficulty, indices.y);
@@ -212,11 +215,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     Notify();
   }
 
-  // async to handle terrainView first
   public async void ResetGame()
   {
     gameStart = false;
     
+    await cleaningManager.CleanAsync();
     await terrainView.ResetAsync();
     
     player.Reset();

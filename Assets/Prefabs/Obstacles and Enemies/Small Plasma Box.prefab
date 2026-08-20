@@ -204,7 +204,7 @@ MonoBehaviour:
   debrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
   fakeShadow: {fileID: 1624994097247502964}
   isDisabled: 0
-  despawnTimeAfterDisabled: 2
+  despawnTimeAfterDisabled: 10
   initLocalPosition: {x: 0, y: 0}
 --- !u!114 &5177295204763883497
 MonoBehaviour:

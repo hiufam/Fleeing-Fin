@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -18,12 +20,23 @@ public enum ObjectType
   ShockwavePowerup,
 }
 
-public abstract class ChunkObject : MonoBehaviour
+public abstract class ChunkObject : MonoBehaviour, ICleanable, IDestructable
 {
+  public string objectPoolName;
   public bool chunkObjectActive = true;
   public Chunk Chunk { get; set; }
+  public int2 chunkId;
   public abstract ObjectType Type { get; } 
   public abstract object GetData();
+
+  public void Init(Vector3 position, Chunk chunk)
+  {
+    transform.position = position;
+    Chunk = chunk;  
+
+    chunkId.x = chunk.x;
+    chunkId.y = chunk.y;
+  }
 
   // This will load everytime the object is created from existing data, will not be called when the object first created
   public abstract void LoadData(object data);
@@ -43,13 +56,29 @@ public abstract class ChunkObject : MonoBehaviour
     chunkObjectActive = false;
   }
 
-  protected TerrainView terrainView;
-  protected ObjectPool<ChunkObject> chunkObjectsPool;
+  // Must manually be called
+  public virtual void StartChunkObject()
+  {
+    GetCleaningManager().Register(this, gameObject);
+  }
 
-  protected ObjectPool<ChunkObject> GetObjectsPool()
+  public virtual void Destruct() {}
+
+
+  public void RemoveSelf()
+  {
+    RemoveFromChunk();
+    RemoveFromPool();
+  }
+
+  protected static TerrainView terrainView;
+  protected static ObjectsCleaningManager cleaningManager;
+  protected ChunkObjectsPool chunkObjectsPool;
+
+  protected ChunkObjectsPool GetObjectsPool()
   {
     if (chunkObjectsPool != null) return chunkObjectsPool;
-    chunkObjectsPool = GetTerrainView().chunkObjectsPools.GetValueOrDefault(Type).pool;
+    chunkObjectsPool = GetTerrainView().chunkObjectsPools.GetValueOrDefault(Type);
 
     return chunkObjectsPool;
   }
@@ -62,14 +91,25 @@ public abstract class ChunkObject : MonoBehaviour
     return terrainView;
   }
 
+  protected ObjectsCleaningManager GetCleaningManager()
+  {
+    if (cleaningManager != null) return cleaningManager;
+    cleaningManager = ObjectsCleaningManager.Instance;
+
+    return cleaningManager;
+  }
+
   protected void RemoveFromChunk()
   {
+    if (Chunk == null) return;
     Chunk.chunkObjects.Remove(this);
+    Chunk = null;
   }
 
   protected void RemoveFromPool()
   {
-    GetObjectsPool().Release(this);
+    if (!gameObject.activeSelf) return;
+    GetObjectsPool().pool.Release(this);
   }
 }
 

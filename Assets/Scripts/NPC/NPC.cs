@@ -10,6 +10,4 @@ public abstract class NPC : ChunkObject
   public override void LoadInitData(object data)
   {
   }
-
-  public virtual void Destruct() {}
 }

@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccc504b4d54889e4fb7922f7dc8ba1c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Penguin
-  active: 1
+  chunkObjectActive: 1
   speed: 3
   skins:
   - {fileID: -6873895679171451485, guid: 63adf61c21663324d8312b9a9ad430a3, type: 3}

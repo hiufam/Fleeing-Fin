@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlasmaBox : MonoBehaviour
+public class PlasmaBox : MonoBehaviour, ICleanable
 {
   [Header("Particles")]
   [SerializeField] private ParticleSystem explosionParticles;
@@ -130,5 +130,10 @@ public class PlasmaBox : MonoBehaviour
   {
     smokeTrailingParticlesInstance = Instantiate(smokeTrailingParticles, transform.position, Quaternion.identity);
     smokeTrailingParticlesInstance.transform.SetParent(gameObject.transform);
+  }
+
+  public void RemoveSelf()
+  {
+    gameObject.SetActive(false);
   }
 }

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using Newtonsoft.Json;
 using NUnit.Framework;
 using Unity.Mathematics;
 using UnityEngine;
@@ -333,8 +335,7 @@ public class Chunk : MonoBehaviour
       
       ChunkObject o = chunkObjectsPool.pool.Get();
 
-      o.transform.position = spawnPosition;
-      o.Chunk = this;
+      o.Init(spawnPosition, this);
       o.LoadInitData(ChunkItem.Value.initScriptableData);
 
       chunkObjects.Add(o);
@@ -378,9 +379,7 @@ public class Chunk : MonoBehaviour
 
         ChunkObjectsPool chunkObjectsPool = terrainView.chunkObjectsPools.GetValueOrDefault(ObjectType.NPC);
         ChunkObject o = chunkObjectsPool.pool.Get();
-
-        o.transform.position = spawnPostion;
-        o.Chunk = this;
+        o.Init(spawnPostion, this);
 
         chunkObjects.Add(o);
       }
@@ -458,8 +457,7 @@ public class Chunk : MonoBehaviour
       ChunkObject o = chunkObjectsPool.pool.Get();
       Vector2 spawnPosition = new Vector2(od.position.x, od.position.y) + chunkBottomLeft;
 
-      o.transform.position = spawnPosition;
-      o.Chunk = this;
+      o.Init(spawnPosition, this);
 
       chunkObjects.Add(o);
 
@@ -468,8 +466,23 @@ public class Chunk : MonoBehaviour
       else 
         chunkObjectsCount[objectType] = 1; 
 
-      // Loading data to object if any
-      o.LoadData(od.data);
+      try
+      {
+        o.LoadData(od.data);
+        // Loading data to object if any
+      }
+      catch (System.Exception)
+      {
+        Debug.Log(o.gameObject.name + " " + od.type);
+        
+
+        foreach(PropertyDescriptor descriptor in TypeDescriptor.GetProperties(od.data))
+        {
+          string name = descriptor.Name;
+          object value = descriptor.GetValue(od.data);
+          Console.WriteLine("{0}={1}", name, value);
+        }
+      }
     }
 
     // Debugging
