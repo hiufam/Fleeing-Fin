@@ -223,7 +223,7 @@ public class TerrainView : MonoBehaviour
     return null;
   }
 
-  public async Task ResetAsync()
+  public void Reset()
   {
     foreach (var chunkData in chunksCache)
     {

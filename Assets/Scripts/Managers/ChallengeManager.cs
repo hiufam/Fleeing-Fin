@@ -376,7 +376,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     GameManager gameManager = (GameManager)subject;
     gameStart = gameManager.gameStart;
 
-    if (gameStart == false) Halt();
-    else Restart();
+    if (gameStart == false && running) Halt();
+    if (gameStart == true && !running) Restart();
   }
 }

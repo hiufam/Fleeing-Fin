@@ -212,15 +212,14 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     Notify();
   }
 
-  public async void ResetGame()
+  public void ResetGame()
   {
     gameStart = false;
+
+    cleaningManager.Clean();
     
     player.Reset();
-
-    await cleaningManager.CleanAsync();
-    await terrainView.ResetAsync();
-    
+    terrainView.Reset();
     removalShredder.Reset();
     aquarium.Reset();
 

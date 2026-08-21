@@ -42,7 +42,7 @@ public class ObjectsCleaningManager : MonoBehaviour
     });
   }
 
-  public async Task CleanAsync()
+  public void Clean()
   {
     foreach (var cleanData in cleanDatas)
     {
