@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour, IObserverableSubject
@@ -96,11 +97,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     terrainView = GetComponent<TerrainView>();
     cleaningManager = GetComponent<ObjectsCleaningManager>();
 
-    terrainView.onNewIndices = (indices) =>
-    {
-      difficulty = Mathf.Max(difficulty, indices.y);
-      // NOTE: should I put notify along with get difficulties here ?
-    };
+    terrainView.onAbsoluteIndicesChange += UpdateDifficulty;
 
     difficultyIncreaseRate = chunkDifficultyScriptable.difficultyIncreaseRate;  
     chunkDifficulties = chunkDifficultyScriptable.chunkDifficulties;
@@ -219,10 +216,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   {
     gameStart = false;
     
+    player.Reset();
+
     await cleaningManager.CleanAsync();
     await terrainView.ResetAsync();
     
-    player.Reset();
     removalShredder.Reset();
     aquarium.Reset();
 
@@ -282,6 +280,12 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     {
       observer.ObserserUpdate(this);
     }
+  }
+
+  private void UpdateDifficulty(int2 indices)
+  {
+    // NOTE: should I put notify along with get difficulties here ?
+    difficulty = Mathf.Max(difficulty, indices.y);
   }
 
   private IEnumerator Deplay(Action action, float deplayTime = 1f)

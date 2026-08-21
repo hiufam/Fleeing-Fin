@@ -49,7 +49,7 @@ public class TerrainView : MonoBehaviour
   public ChunkCache[] chunksCache = new ChunkCache[9];
   public Dictionary<ObjectType, ChunkObjectsPool> chunkObjectsPools = new();
   
-  public Action<int2> onNewIndices;
+  public Action<int2> onAbsoluteIndicesChange;
 
   private float chunkRectWidth;
   private float chunkRectHeight;
@@ -134,17 +134,7 @@ public class TerrainView : MonoBehaviour
     UpdateScenery(); 
     UpdateRemovalPosition();
     UpdateChunkRemoval();
-
-    if (playerChunkIndex.x != prevPlayerChunkIndex.x || playerChunkIndex.y != prevPlayerChunkIndex.y)
-    {
-      UpdateChunks();
-      UpdateShredderProperties();
-
-      onNewIndices?.Invoke(playerAbsoluteChunkIndex);
-    }
-
-    challengeManager.CheckChallenge(playerAbsoluteChunkIndex.y);
-    challengeManager.UpdateChallengeGenerateTimer(playerAbsoluteChunkIndex.y);
+    UpdateOnPlayerChunkIndicesChange();
 
     prevRemovalChunkIndex = removalChunkIndex;
 
@@ -428,6 +418,17 @@ public class TerrainView : MonoBehaviour
     }
 
     heightLoopMultiplier += value;
+  }
+
+  private void UpdateOnPlayerChunkIndicesChange()
+  {
+    if (playerChunkIndex.x != prevPlayerChunkIndex.x || playerChunkIndex.y != prevPlayerChunkIndex.y)
+    {
+      UpdateChunks();
+      UpdateShredderProperties();
+
+      onAbsoluteIndicesChange?.Invoke(playerAbsoluteChunkIndex);
+    }
   }
 
   private void UpdateChunkRemoval()

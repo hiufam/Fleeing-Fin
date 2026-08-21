@@ -20,9 +20,12 @@ public struct ChallengeDifficulty
 
 public class ChallengeManager : MonoBehaviour, IObserver
 {
+  [Header("Attributes")]
+  public bool running = false;
+
   [Header("Challenge Chunk")]
   public int challengeZoneSize = 10;
-  public float challengeInterval = 1f;
+  public float generateTimer = 1f;
   public bool allowChallenge = false;
   public bool allowObstacles = false;
   public bool challengeCompleted = true;
@@ -44,14 +47,15 @@ public class ChallengeManager : MonoBehaviour, IObserver
   private int challengeZoneYLocalMaxStartIndex;
   private int challengeZoneYStartIndex;
   private int lastestChallengeCompleted = 0; // for safe gate
-  private float challengeGenerateTimer = 0f;
 
+  private int2 playerAbsoluteChunkInduces;
   private TerrainView terrainView;
   private GameManager gameManager;
   private RocketsSpawnerManager rocketsSpawnerManager;
 
   private List<ChallengeItem> challengeItems = new();
   private Coroutine challengeClockInstance;
+  private Coroutine challangeGenerationTimerInstance;
 
 
   private static ChallengeManager instance;
@@ -82,36 +86,89 @@ public class ChallengeManager : MonoBehaviour, IObserver
 
     gameManager.Attach(this);
 
+    terrainView.onAbsoluteIndicesChange += PlayerIndicesObserver;
+
     // Start from 1 because 0 index is reserved for safe zone
     challengeZoneYLocalMaxStartIndex = terrainView.saveZonePerChunks - challengeZoneSize - 1;
   }
 
-  public void CheckChallenge(int yIndex)
+  public void Halt()
   {
+    Debug.Log("Challenge: Halted");
+
+    running = false;
+
+    if (challengeClockInstance != null) 
+      StopCoroutine(challengeClockInstance);
+    
+    if (challangeGenerationTimerInstance != null) 
+      StopCoroutine(challangeGenerationTimerInstance);
+
+    EndChallenge();
+  }
+
+  public void Begin()
+  {
+    running = true;
+
+    StartChallengeGenerator();
+  }
+
+
+  public void Reset()
+  {
+    lastestChallengeCompleted = 0; // for safe gate
+    allowChallenge = true;
+    challengeCompleted = true;
+    isDoingChallenge = false;
+  }
+
+  public void Restart()
+  {
+    Debug.Log("Challenge: Restart");
+
+    Reset();
+    Begin();
+  }
+  public void PlayerIndicesObserver(int2 indices)
+  {
+    playerAbsoluteChunkInduces = indices;
+    CheckChallenge(indices);
+  }
+
+  public void CheckChallenge(int2 indices)
+  {
+    int yIndex = indices.y;
+
     if (!isDoingChallenge &&
       yIndex > lastestChallengeCompleted &&
       yIndex >= currentChallengeChunkIndicesRange[0] &&
-      yIndex <= currentChallengeChunkIndicesRange[1])
-      StartChallenge();
+      yIndex <= currentChallengeChunkIndicesRange[1]
+    ) StartChallenge();
   }
 
-  public void UpdateChallengeGenerateTimer(int yIndex)
+  public IEnumerator StartChallengeGenerateTimer()
   {
     if (!gameStart || !allowChallenge || !challengeCompleted || isDoingChallenge) 
-      return;
+      yield break;
 
-    challengeGenerateTimer += Time.deltaTime;
+    float elapsedTime = 0f;
 
-    if (challengeGenerateTimer > challengeInterval)
-      GenerateChallenge(yIndex);
+    while (elapsedTime < generateTimer)
+    {
+      elapsedTime += Time.deltaTime;
+      yield return null;
+    }
+    GenerateChallenge(playerAbsoluteChunkInduces.y);
+  }
+
+  public void StartChallengeGenerator()
+  {
+    challangeGenerationTimerInstance = StartCoroutine(StartChallengeGenerateTimer());
   }
 
   public void GenerateChallenge(int yIndex)
   {
-    allowChallenge = false;
-    challengeCompleted = false;
-    challengeGenerateTimer = 0f;
-
     // Start with 1 because 0 is reserved for safe zone
     challengeZoneYStartIndex = UnityEngine.Random.Range(1, challengeZoneYLocalMaxStartIndex + 1);
     
@@ -121,12 +178,9 @@ public class ChallengeManager : MonoBehaviour, IObserver
     currentChallengeChunkIndicesRange[0] = nextChallengeStartIndex;
     currentChallengeChunkIndicesRange[1] = nextChallengeStartIndex + challengeZoneSize - 1;
 
-    // Set up difficulty
-    difficulty = gameManager.GetChallengeDifficulty();
-    allowObstacles = UnityEngine.Random.value <= difficulty.obstaclesSpawnChance;
-
+    UpdateDifficulty();
   
-    Debug.Log(string.Format("Challenge start at: {0} and {1}", currentChallengeChunkIndicesRange[0], currentChallengeChunkIndicesRange[1]));
+    Debug.Log(string.Format("Challenge: zone started at {0} and end at {1}", currentChallengeChunkIndicesRange[0], currentChallengeChunkIndicesRange[1]));
   }
 
   public void StartChallenge()
@@ -134,7 +188,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     isDoingChallenge = true;
 
     challengeArea.EnableContainment();
-    rocketsSpawnerManager.Disable();
+    rocketsSpawnerManager.Halt();
 
     int challengeIndex = UnityEngine.Random.Range(0, challengeSets.Length);
     challengeClockInstance = StartCoroutine(ChallengeClock(challengeSets[challengeIndex]));
@@ -148,10 +202,20 @@ public class ChallengeManager : MonoBehaviour, IObserver
     challengeCompleted = true;
     lastestChallengeCompleted = currentChallengeChunkIndicesRange[1];
 
-    Debug.Log(string.Format("Challenge Completed: {0}", lastestChallengeCompleted));
+    Debug.Log(string.Format("Challenge: Completed {0}", lastestChallengeCompleted));
 
     challengeArea.RemoveContainment();
-    rocketsSpawnerManager.Enable();
+
+    // Restarting
+    rocketsSpawnerManager.Begin();
+    Begin();
+  }
+
+  private void UpdateDifficulty()
+  {
+    difficulty = gameManager.GetChallengeDifficulty();
+
+    allowObstacles = UnityEngine.Random.value <= difficulty.obstaclesSpawnChance;
   }
 
   private void SpawnChallengeItems(ChallengeScriptable challenge)
@@ -211,10 +275,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
 
     go.SetDestination(item.movePositions[0], Vector2.down);
     go.enableAim = false;
-    go.onDespawn = () =>
-    {
-      enemyPool.Release(go);
-    };
+    go.onDespawn = () => enemyPool.Release(go);
   }
 
   private ChallengeScriptable PickRandomChallenge()
@@ -315,14 +376,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     GameManager gameManager = (GameManager)subject;
     gameStart = gameManager.gameStart;
 
-    if (gameStart == false)
-    {
-      if (challengeClockInstance != null)
-      {
-        StopCoroutine(challengeClockInstance);
-      }
-      EndChallenge();
-
-    }
+    if (gameStart == false) Halt();
+    else Restart();
   }
 }

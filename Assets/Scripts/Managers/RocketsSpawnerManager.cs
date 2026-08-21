@@ -12,14 +12,16 @@ public struct RocketsSpawnerDifficulty
 public class RocketsSpawnerManager : MonoBehaviour, IObserver
 {
   [Header("Attributes")]
+  public bool running = true;
+
+  [Header("Spawner Attributes")]
   public bool isSpawning = false;
-  public bool enable = true;
   public float duration = 15f;
   public float intervalBetweenSpawners = 60f;
   public float intervalBetweenRockets = 1f;
   public RocketLaunchPadSpawner rocketLaunchPadSpawner;
 
-  [Header("Private")]
+  [Header("Debug")]
   public float spawnerEnableTimer = 0f;
   public float spawnerDurationTimer = 0f;
   private bool gameStart;
@@ -55,24 +57,35 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
 
   void Update()
   {
-    if (!gameStart || !enable) return;
+    if (!gameStart || !running) return;
 
     UpdateTimers();
   }
 
-  public void Disable()
+  public void Halt()
   {
-    enable = false;
-
-    isSpawning = false;
-    rocketLaunchPadSpawner.isSpawning = false;
-    
+    running = false;
     spawnerDurationTimer = 0f;
+    rocketLaunchPadSpawner.isSpawning = false;
   }
 
-  public void Enable()
+  public void Begin()
   {
-    enable = true;
+    running = true;
+  }
+
+  public void Reset()
+  {
+    isSpawning = false;
+    rocketLaunchPadSpawner.isSpawning = false;
+    spawnerDurationTimer = 0f;
+    spawnerEnableTimer = 0f;
+  }
+
+  public void Restart()
+  {
+    Reset();
+    Begin(); 
   }
 
   private void UpdateTimers()
@@ -87,8 +100,6 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
         rocketLaunchPadSpawner.isSpawning = false;
     
         spawnerDurationTimer = 0f;
-
-        UpdateDifficulty();
       }
  
       return;
@@ -98,6 +109,8 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
 
     if (spawnerEnableTimer > intervalBetweenSpawners)
     {
+      UpdateDifficulty();
+
       isSpawning = true;
       rocketLaunchPadSpawner.isSpawning = true;
       spawnerEnableTimer = 0f;
@@ -121,9 +134,7 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
     GameManager gameManager = (GameManager)subject;
     gameStart = gameManager.gameStart;
 
-    if (gameStart == false)
-    {
-      Disable();
-    }
+    if (gameStart == false) Halt();
+    else Restart();
   }
 } 

@@ -14803,7 +14803,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   shieldComponent: {fileID: 1463458034}
-  maxHealth: 1
+  maxHealth: 3
   health: 3
   isInvulnerable: 0
   isDead: 0
@@ -23233,8 +23233,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d2b9a10ead8d3746839889562fb1afe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeManager
+  running: 0
   challengeZoneSize: 5
-  challengeInterval: 70
+  generateTimer: 70
   allowChallenge: 1
   allowObstacles: 0
   challengeCompleted: 1
@@ -23332,8 +23333,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f47f068d276faba4d874b385c592f5ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketsSpawnerManager
+  running: 1
   isSpawning: 0
-  enable: 1
   duration: 15
   intervalBetweenSpawners: 60
   intervalBetweenRockets: 1

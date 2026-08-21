@@ -14,6 +14,7 @@ public class RocketLaunchPad : Enemy
   public bool enableAim = true;
   public bool isActivated = false;
   public float speed = 20f;
+  public float destinationTolerance = 0.2f;
   public float speedModifier = 50f;
   public float attackTime = 1f;
   public float despawnTime = 4f;
@@ -96,7 +97,7 @@ public class RocketLaunchPad : Enemy
 
     Move(origin, direction);
 
-    if (Vector2.Distance(transform.localPosition, destination) < 0.1)
+    if (Vector2.Distance(transform.localPosition, destination) < destinationTolerance)
     {
       destinationReached = true;
     }

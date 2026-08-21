@@ -399,7 +399,7 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2840e8605a394ca4fa9d7035a539f291, type: 2}
+  m_fontAsset: {fileID: 0}
   m_sharedMaterial: {fileID: -3827738277835882623, guid: 2840e8605a394ca4fa9d7035a539f291, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
