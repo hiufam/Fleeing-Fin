@@ -37,7 +37,7 @@ public class Shop : MonoBehaviour
 
       GameObject itemPlaceholder = Instantiate(itemPlaceholderPrefab, Vector2.zero, Quaternion.identity);
       
-      itemPlaceholder.transform.parent = itemFrame.transform;
+      itemPlaceholder.transform.SetParent(itemFrame.transform);
       itemPlaceholder.transform.localPosition = Vector2.zero;
       itemPlaceholder.transform.localScale = itemPlaceholderScale;
 
@@ -84,7 +84,7 @@ public class Shop : MonoBehaviour
       {
         GameObject itemFrame = Instantiate(itemFramePrefab, transform.position, Quaternion.identity);
 
-        itemFrame.transform.parent = itemsRow.transform;
+        itemFrame.transform.SetParent(itemsRow.transform);
         itemFrame.transform.localScale = Vector3.one;
         
         itemFrames[i] = itemFrame;
