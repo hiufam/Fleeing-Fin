@@ -194,7 +194,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     challengeClockInstance = StartCoroutine(ChallengeClock(challengeSets[challengeIndex]));
   }
 
-  public void EndChallenge()
+  public void EndChallenge(bool generateNew = false)
   {
     isDoingChallenge = false;
     allowObstacles = false;
@@ -206,9 +206,11 @@ public class ChallengeManager : MonoBehaviour, IObserver
 
     challengeArea.RemoveContainment();
 
-    // Restarting
-    rocketsSpawnerManager.Begin();
-    Begin();
+    if (generateNew)
+    {
+      rocketsSpawnerManager.Begin();
+      StartChallengeGenerator();
+    }
   }
 
   private void UpdateDifficulty()
@@ -368,7 +370,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
       yield return null;
     }
 
-    EndChallenge();
+    EndChallenge(generateNew: true);
   }
 
   public void ObserserUpdate(IObserverableSubject subject)
@@ -376,7 +378,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     GameManager gameManager = (GameManager)subject;
     gameStart = gameManager.gameStart;
 
-    if (gameStart == false && running) Halt();
-    if (gameStart == true && !running) Restart();
+    if (!gameStart && running) Halt();
+    if (gameStart && !running) Restart();
   }
 }
