@@ -29,16 +29,7 @@ public class Shockwave : MonoBehaviour
     Transform goT = go.transform;
 
     if (go.TryGetComponent(out ChunkObject chunkObject))
-    {
-      if (chunkObject.Type == ObjectType.NPC)
-      {
-        ((NPC)chunkObject).Destruct();
-      }
-      else
-      {
-        chunkObject.DisableChunkObject();  
-      }
-    }
+      chunkObject.Destruct();
 
     if (go.TryGetComponent(out Rigidbody2D rb))
     {
