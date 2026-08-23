@@ -215,6 +215,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public void ResetGame()
   {
     gameStart = false;
+    mCoin = 0;
+    mHeightLatest = 0f;
 
     cleaningManager.Clean();
     
@@ -223,7 +225,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     removalShredder.Reset();
     aquarium.Reset();
 
-    uiManager.RestartGame();
+    uiManager.Reset();
 
     Notify();
   }

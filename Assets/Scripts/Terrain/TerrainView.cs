@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // Do this so cached chunk can be linked with buffered chunk data (Why am I doing this ?)
 public class ChunkCache
@@ -234,6 +235,13 @@ public class TerrainView : MonoBehaviour
     chunksCache = new ChunkCache[9];
 
     GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex);
+    
+    // Revert removal destination
+    removalDestinationIndex = -1;
+    
+    // Reseting checkpoints
+    nextCheckPointIndex = saveZonePerChunks;
+    prevCheckPointIndex = 0;
   }
 
   private void UpdateScenery()

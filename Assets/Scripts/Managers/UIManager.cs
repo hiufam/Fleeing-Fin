@@ -14,7 +14,7 @@ public class UIManager : MonoBehaviour
     gameOverScreen.Enable();
   }
 
-  public void RestartGame()
+  public void Reset()
   {
     gameOverScreen.Disable();
   }
