@@ -53,8 +53,8 @@ public class TerrainView : MonoBehaviour
   public Action<int2> onAbsoluteIndicesChange;
 
   [Header("Debugging")]
-  public GameObject checkPointObj;
-  public GameObject playerCheckPoint;
+  // public GameObject checkPointObj;
+  // public GameObject playerCheckPoint;
 
   private float chunkRectWidth;
   private float chunkRectHeight;
@@ -308,7 +308,9 @@ public class TerrainView : MonoBehaviour
           (removalDestinationIndex % (chunkLoopMultiplier * (heightMultiplierDiff + 1)) + 0.1f) * isLoop)
           * chunkRectHeight;
       }
-      checkPointObj.transform.position = new Vector2(0, yDestination);
+
+      // Debug
+      // checkPointObj.transform.position = new Vector2(0, yDestination);
 
       removalShredder.SetDestination(new Vector2(0, yDestination), () =>
       {
@@ -432,7 +434,7 @@ public class TerrainView : MonoBehaviour
       removalShredder.RemoveDestination();
 
       // Debug
-      playerCheckPoint.transform.position = new Vector2(0, removalDestinationIndex * chunkRectHeight % chunkLoopMultiplier);    
+      // playerCheckPoint.transform.position = new Vector2(0, removalDestinationIndex * chunkRectHeight % chunkLoopMultiplier);    
 
       // Handling movement
       // If player can still see removal, not update its position
@@ -450,7 +452,8 @@ public class TerrainView : MonoBehaviour
         (removalDestinationIndex % (chunkLoopMultiplier * (heightMultiplierDiff + 1)) + 0.1f) * isLoop)
         * chunkRectHeight;
       
-      checkPointObj.transform.position = new Vector2(0, yDestination);
+      // Debug
+      // checkPointObj.transform.position = new Vector2(0, yDestination);
 
       removalShredder.SetDestination(new Vector2(0, yDestination), () =>
       {
