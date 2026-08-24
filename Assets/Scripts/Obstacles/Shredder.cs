@@ -35,6 +35,10 @@ public class Shredder : MonoBehaviour, IObserver
   public Vector2 direction = Vector2.up; // WARNING: Remember to normalize
   public Vector2? destination = null;
 
+  [Header("Debug")]
+  public bool enableDebug = false;
+  public Vector2 destinationPos;
+
   private bool gameStart = false;
   private float distanceTotal;
   private float currentSpeed = 0f;
@@ -54,6 +58,15 @@ public class Shredder : MonoBehaviour, IObserver
     gameStart = gameManager.gameStart;
 
     playerTransform = player.transform;
+  }
+
+  private void Update()
+  {
+    if (enableDebug)
+    {
+      if (destination != null)
+        destinationPos = destination.Value;
+    }
   }
 
   void FixedUpdate()

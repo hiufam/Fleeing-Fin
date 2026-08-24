@@ -217,6 +217,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     gameStart = false;
     mCoin = 0;
     mHeightLatest = 0f;
+    difficulty = 0;
 
     cleaningManager.Clean();
     
