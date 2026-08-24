@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 public struct PlayerSaveData
 {
   public double height;
+  public int coins;
 }
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -587,6 +588,7 @@ public class Player : MonoBehaviour, IObserver
   public void Save(ref PlayerSaveData data)
   {
     data.height = gameManager.GetHeightCount();
+    data.coins = gameManager.GetCoinCount();
   }
 
   public void Load(PlayerSaveData data)
