@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 5_DestructiveBullet
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
   id: 5
+  type: 0
   icon: {fileID: 5595324463938424034, guid: 092fffeb6c93d384e8aa479e061f81f1, type: 3}
   prefab: {fileID: 4987064692070369453, guid: 977f11fd8adddf24b9933045d086e630, type: 3}
-  description: 
+  description: Make normal bullet deals damage

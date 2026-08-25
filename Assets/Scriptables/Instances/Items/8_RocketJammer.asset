@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 8_RocketJammer
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
   id: 8
+  type: 0
   icon: {fileID: -6038776099958201894, guid: 73ef329aea7e91b4d9ac4a00e1f1eb09, type: 3}
   prefab: {fileID: 4987064692070369453, guid: f6a3c1f78fd3aee45a7af91ac92dd6af, type: 3}
-  description: 
+  description: Rocket has a chance of being jammed and will not deal damage

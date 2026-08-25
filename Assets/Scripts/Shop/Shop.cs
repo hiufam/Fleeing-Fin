@@ -1,3 +1,5 @@
+using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,32 +10,58 @@ public class Shop : MonoBehaviour
   [Header("UI")]
   public Scrollbar scrollbar;
   public RectTransform itemFrameSection;
-
-  public GameObject itemFramePrefab;
+  public Image itemImage;
+  public TextMeshProUGUI itemDescription;
+  public ShopItemElement itemFramePrefab;
   public GameObject itemPlaceholderPrefab;
 
   private ShopItem[] shopItems;
-  private GameObject[] itemFrames;
-  private Vector3 itemPlaceholderScale = new Vector3(1.5f , 1.5f, 1f);
+  private ShopItemElement[] itemFrames;
+  private ShopItemElement selectedShopItem = null;
+  private Vector3 itemPlaceholderScale = new Vector3(1.2f , 1.2f, 1f);
 
   void Awake()
   {
     shopItems = shopScriptable.shopItems;
-    itemFrames = new GameObject[shopItems.Length];
+    itemFrames = new ShopItemElement[shopItems.Length];
   }
 
   void Start()
   {
-    SetupItemsFrames();
-    SupplyItems();
+    DrawUI();
+    Initialize();
   }
 
-  private void SupplyItems()
+  private void DrawUI()
+  {
+    DrawItemsFrames();
+    DrawItems();
+  }
+
+  private void Initialize()
   {
     for (int i = 0; i < shopItems.Length; i++)
     {
       ShopItem shopItem = shopItems[i];
-      GameObject itemFrame = itemFrames[i];
+      ShopItemElement itemFrame = itemFrames[i];
+      
+      int index = i;
+
+      // Initializations
+      itemFrame.Init(shopItem);
+    
+      // Assign events
+      itemFrame.onItemHighlighted += OnItemHighlighted;
+      itemFrame.onItemSelected += (shopItem) => OnItemSelected(shopItem, index);
+    }
+  }
+
+  private void DrawItems()
+  {
+    for (int i = 0; i < shopItems.Length; i++)
+    {
+      ShopItem shopItem = shopItems[i];
+      ShopItemElement itemFrame = itemFrames[i];
 
       GameObject itemPlaceholder = Instantiate(itemPlaceholderPrefab, Vector2.zero, Quaternion.identity);
       
@@ -49,7 +77,7 @@ public class Shop : MonoBehaviour
     }
   }
 
-  private void SetupItemsFrames(int itemsPerRow = 5)
+  private void DrawItemsFrames(int itemsPerRow = 5)
   {
     int itemsTotal = shopItems.Length;
     int itemRowHeight = 36;
@@ -82,11 +110,12 @@ public class Shop : MonoBehaviour
 
       if (itemsRow != null)
       {
-        GameObject itemFrame = Instantiate(itemFramePrefab, transform.position, Quaternion.identity);
+        ShopItemElement itemFrame = Instantiate(itemFramePrefab, transform.position, Quaternion.identity);
 
+        // Set up appearance
         itemFrame.transform.SetParent(itemsRow.transform);
         itemFrame.transform.localScale = Vector3.one;
-        
+
         itemFrames[i] = itemFrame;
       }
 
@@ -99,5 +128,36 @@ public class Shop : MonoBehaviour
 
     rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, height);
     rectTransform.localPosition = new Vector2(rectTransform.localPosition.x, -height / 2);
+  }
+
+  private void OnItemHighlighted(ShopItemElement shopItemEle)
+  {
+    // ShopItem shopItem = shopItemEle.shopItem;
+
+    // itemImage.sprite = shopItem.item.icon;
+    // itemImage.color = Color.white;
+    // itemDescription.text = shopItem.item.description;
+  }
+
+  private void OnItemSelected(ShopItemElement selectedShopItem, int selectedIndex)
+  {
+    this.selectedShopItem = selectedShopItem;
+
+    Debug.Log(selectedIndex);
+    for (int i = 0; i < shopItems.Length; i++)
+    {
+      ShopItemElement shopItemEle = itemFrames[i];
+
+      if (i != selectedIndex && shopItemEle.isSelected)
+      {
+        shopItemEle.Deselect();
+      }
+    }
+
+    ShopItem shopItem = selectedShopItem.shopItem;
+
+    itemImage.sprite = shopItem.item.icon;
+    itemImage.color = Color.white;
+    itemDescription.text = shopItem.item.description;
   }
 }

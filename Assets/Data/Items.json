@@ -1,0 +1,42 @@
+[
+  {
+    "id": 0,
+    "description": "Increase maximum hearts by 2"
+  },
+  {
+    "id": 1,
+    "description": "Increase maximum shields by 2"
+  },
+  {
+    "id": 2,
+    "description": "Obtain a shield upon reaching new section"
+  },
+  {
+    "id": 3,
+    "description": "A magnet, pulling coin toward you"
+  },
+  {
+    "id": 4,
+    "description": "Upon taking damage, unlease a blast wave, destroying and disabling obstacles and enemies"
+  },
+  {
+    "id": 5,
+    "description": "Make normal bullet deals damage"
+  },
+  {
+    "id": 6,
+    "description": "Increase value of coin by 2"
+  },
+  {
+    "id": 7,
+    "description": "Disable a random obstacle or enemy surrounding you periodically"
+  },
+  {
+    "id": 8,
+    "description": "Rocket has a chance of being jammed and will not deal damage"
+  },
+  {
+    "id": 9,
+    "description": "Decrease falling speed"
+  }
+]
