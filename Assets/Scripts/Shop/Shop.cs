@@ -49,7 +49,7 @@ public class Shop : MonoBehaviour
     }
   }
 
-  private void SetupItemsFrames(int itemsPerRow = 4)
+  private void SetupItemsFrames(int itemsPerRow = 5)
   {
     int itemsTotal = shopItems.Length;
     int itemRowHeight = 36;
@@ -73,7 +73,7 @@ public class Shop : MonoBehaviour
         HorizontalLayoutGroup horizontalLayout = itemsRow.AddComponent<HorizontalLayoutGroup>();
 
         horizontalLayout.spacing = 4;
-        horizontalLayout.childAlignment = TextAnchor.MiddleLeft;
+        horizontalLayout.childAlignment = TextAnchor.MiddleCenter;
         horizontalLayout.childControlWidth = false;
         horizontalLayout.childControlHeight = false;
         horizontalLayout.childForceExpandWidth = false;
@@ -95,7 +95,7 @@ public class Shop : MonoBehaviour
     scrollbar.value = 1;
     
     RectTransform rectTransform = itemFrameSection;
-    float height = (itemRowHeight + paddingBetweenRow) * (int)Mathf.Ceil(itemsTotal / (float)itemsPerRow);
+    float height = (itemRowHeight + paddingBetweenRow) * ((int)Mathf.Ceil(itemsTotal / itemsPerRow) + 1);
 
     rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, height);
     rectTransform.localPosition = new Vector2(rectTransform.localPosition.x, -height / 2);
