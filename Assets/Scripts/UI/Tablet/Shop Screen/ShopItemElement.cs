@@ -1,14 +1,16 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 
-public class ShopItemElement : MonoBehaviour
+public class ShopItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
 {
   public bool isSelected = false;
   public ShopItem shopItem;
   
   public Action<ShopItemElement> onItemHighlighted;
+  public Action<ShopItemElement> onItemUnhighlighed;
   public Action<ShopItemElement> onItemSelected;
 
   private Image frame;
@@ -23,19 +25,20 @@ public class ShopItemElement : MonoBehaviour
     this.shopItem = shopItem;
   }
 
-  public void OnPointerEnter()
+  public void OnPointerEnterEvent()
   {
     frame.color = Color.yellow;
     onItemHighlighted?.Invoke(this);
   }
 
-  public void OnPointerExit()
+  public void OnPointerExitEvent()
   {
     if (isSelected) return;
     frame.color = Color.white;    
+    onItemUnhighlighed?.Invoke(this);
   }
 
-  public void OnSelect()
+  public void OnSelectEvent()
   {
     Select();
     onItemSelected?.Invoke(this);
@@ -47,9 +50,25 @@ public class ShopItemElement : MonoBehaviour
     isSelected = true;
   }
 
-  public void Deselect()
+  public void OnDeselectEvent ()
   {
     frame.color = Color.white;
     isSelected = false;
+  }
+
+  // Using interface so event can be bubbled
+  public void OnPointerDown(PointerEventData eventData)
+  {
+    OnSelectEvent();
+  }
+
+  public void OnPointerEnter(PointerEventData eventData)
+  {
+    OnPointerEnterEvent();
+  }
+
+  public void OnPointerExit(PointerEventData eventData)
+  {
+    OnPointerExitEvent();
   }
 }

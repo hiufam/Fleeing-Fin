@@ -9,12 +9,21 @@ public class Shop : MonoBehaviour
 
   [Header("UI")]
   public Scrollbar scrollbar;
+
+  [Header("UI - Item Display")]
   public RectTransform itemFrameSection;
   public Image itemImage;
-  public TextMeshProUGUI itemDescription;
   public ShopItemElement itemFramePrefab;
   public GameObject itemPlaceholderPrefab;
 
+  [Header("UI - Item Description")]
+  public TextMeshProUGUI itemDescription;
+
+  [Header("UI - Item Price")]
+  public GameObject priceTag;
+  public TextMeshProUGUI priceText;
+  
+  private Color transparent = new Color(0, 0, 0, 0);
   private ShopItem[] shopItems;
   private ShopItemElement[] itemFrames;
   private ShopItemElement selectedShopItem = null;
@@ -52,6 +61,7 @@ public class Shop : MonoBehaviour
     
       // Assign events
       itemFrame.onItemHighlighted += OnItemHighlighted;
+      itemFrame.onItemUnhighlighed += OnItemUnhighlighted;
       itemFrame.onItemSelected += (shopItem) => OnItemSelected(shopItem, index);
     }
   }
@@ -132,25 +142,46 @@ public class Shop : MonoBehaviour
 
   private void OnItemHighlighted(ShopItemElement shopItemEle)
   {
-    // ShopItem shopItem = shopItemEle.shopItem;
+    ShopItem shopItem = shopItemEle.shopItem;
 
-    // itemImage.sprite = shopItem.item.icon;
-    // itemImage.color = Color.white;
-    // itemDescription.text = shopItem.item.description;
+    itemImage.sprite = shopItem.item.icon;
+    itemImage.color = Color.white;
+
+    itemDescription.text = shopItem.item.description;
+
+    priceTag.SetActive(true);
+    priceText.text = shopItem.price.ToString();
+  }
+
+  private void OnItemUnhighlighted(ShopItemElement shopItemEle)
+  {
+    if (selectedShopItem != null)
+    {
+      ShopItem shopItem = selectedShopItem.shopItem;
+
+      itemImage.sprite = shopItem.item.icon;
+      itemImage.color = Color.white;
+      itemDescription.text = shopItem.item.description;
+    }
+    else
+    {
+      itemImage.color = transparent;
+      itemDescription.text = "";
+      priceTag.SetActive(false);
+    }
   }
 
   private void OnItemSelected(ShopItemElement selectedShopItem, int selectedIndex)
   {
     this.selectedShopItem = selectedShopItem;
 
-    Debug.Log(selectedIndex);
     for (int i = 0; i < shopItems.Length; i++)
     {
       ShopItemElement shopItemEle = itemFrames[i];
 
       if (i != selectedIndex && shopItemEle.isSelected)
       {
-        shopItemEle.Deselect();
+        shopItemEle.OnDeselectEvent();
       }
     }
 
