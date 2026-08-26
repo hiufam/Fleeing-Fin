@@ -14,6 +14,10 @@ public struct PlayerSaveData
 
 public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 {
+  [Header("Stats")]
+  public double heightRecord;
+  public int balance;
+
   [Header("Attributes")]
   [SerializeField] private float damageInvulnerabilityTime = 2f;
   [SerializeField] private float damageFreezeTime = 0.2f;
@@ -583,6 +587,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   public void Load(PlayerSaveData data)
   {
+    heightRecord = data.height;
+    balance = data.coins;
   }
 
   #endregion

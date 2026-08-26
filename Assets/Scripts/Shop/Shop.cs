@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Shop : MonoBehaviour
+public class Shop : MonoBehaviour, IObserver
 {
   public ShopScriptable shopScriptable;
 
@@ -22,12 +22,19 @@ public class Shop : MonoBehaviour
   [Header("UI - Item Price")]
   public GameObject priceTag;
   public TextMeshProUGUI priceText;
+
+  [Header("UI - Balance")]
+  public TextMeshProUGUI balanceText;
   
+  public int prevBalance = 0;
+
   private Color transparent = new Color(0, 0, 0, 0);
   private ShopItem[] shopItems;
   private ShopItemElement[] itemFrames;
   private ShopItemElement selectedShopItem = null;
   private Vector3 itemPlaceholderScale = new Vector3(1.2f , 1.2f, 1f);
+  private Player player;
+  private GameManager gameManager;
 
   void Awake()
   {
@@ -37,6 +44,14 @@ public class Shop : MonoBehaviour
 
   void Start()
   {
+    player = Player.GetPlayers()[0];
+
+    gameManager = GameManager.Instance;
+    
+    prevBalance = player.balance;
+
+    gameManager.Attach(this);
+    
     DrawUI();
     Initialize();
   }
@@ -45,6 +60,12 @@ public class Shop : MonoBehaviour
   {
     DrawItemsFrames();
     DrawItems();
+    DrawStats();
+  }
+
+  private void UpdateUI()
+  {
+    UpdateStats();    
   }
 
   private void Initialize()
@@ -64,6 +85,16 @@ public class Shop : MonoBehaviour
       itemFrame.onItemUnhighlighed += OnItemUnhighlighted;
       itemFrame.onItemSelected += (shopItem) => OnItemSelected(shopItem, index);
     }
+  }
+
+  private void DrawStats()
+  {
+    balanceText.text = string.Format("Balance:  {0}", player.balance.ToString());
+  }
+
+  private void UpdateStats()
+  {
+    balanceText.text = string.Format("Balance:  {0}", player.balance.ToString());
   }
 
   private void DrawItems()
@@ -190,5 +221,23 @@ public class Shop : MonoBehaviour
     itemImage.sprite = shopItem.item.icon;
     itemImage.color = Color.white;
     itemDescription.text = shopItem.item.description;
+  }
+
+
+  // NOTE: i don't know how to handle this UI shit
+  public void ObserserUpdate(IObserverableSubject subject)
+  {
+    if (subject.GetType() == typeof(GameManager))
+    {
+      GameManager gameManager = (GameManager)subject;
+      int coinCount = gameManager.GetCoinCount();
+
+      // Update UI if something changes
+      if (coinCount != prevBalance)
+      {
+        prevBalance = coinCount;
+        UpdateUI();
+      }
+    }
   }
 }
