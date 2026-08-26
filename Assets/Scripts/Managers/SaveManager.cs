@@ -5,6 +5,7 @@ using UnityEngine;
 public struct SaveData
 {
   public PlayerSaveData playerSaveData;
+  public SkillsSaveData skillsSaveData;
 }
 
 public class SaveManager
@@ -20,13 +21,19 @@ public class SaveManager
   public static void Save()
   {
     HandleSaveData();
+    string jsonData = JsonUtility.ToJson(saveData, true);
 
-    File.WriteAllText(SaveFileName(), JsonUtility.ToJson(saveData, true));
+    File.WriteAllText(SaveFileName(), jsonData);
   }
 
   private static void HandleSaveData()
   {
     GameManager.Instance.player.Save(ref saveData.playerSaveData);
+    GameManager.Instance.skillsSet.Save(ref saveData.skillsSaveData);
+
+    string jsonData = JsonUtility.ToJson(saveData, true);
+
+    Debug.Log(string.Format("Game Saved: {0}", jsonData));
   }
 
   public static void Load()
@@ -34,12 +41,20 @@ public class SaveManager
     string saveContent = File.ReadAllText(SaveFileName());
 
     saveData = JsonUtility.FromJson<SaveData>(saveContent);
-    HandleLoadData(); 
+    HandleLoadData();
   }
 
   private static void HandleLoadData()
   {
-    GameManager.Instance.player.Load(saveData.playerSaveData);
+    PlayerSaveData playerSaveData = saveData.playerSaveData;
+    SkillsSaveData skillsSaveData = saveData.skillsSaveData;
+
+    GameManager.Instance.player.Load(playerSaveData);
+    GameManager.Instance.skillsSet.Load(skillsSaveData);
+
+    Debug.Log(string.Format("Game Loaded: \n Player height: {0} \n Player coins: {1}", 
+      playerSaveData.height, playerSaveData.coins
+    ));
   }
 }
 

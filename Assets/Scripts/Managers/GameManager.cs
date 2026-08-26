@@ -6,10 +6,14 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour, IObserverableSubject
 {
+  [Header("Attributes")]
   public int difficulty = 0;
   public bool gameStart = false;
   public bool gamePaused = false;
+
+  [Header("Objects")]
   public Player player;
+  public SkillsSet skillsSet;
   public Shredder removalShredder;
   public Aquarium aquarium;
 
@@ -122,6 +126,10 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   {
     player = Player.GetPlayers()[0];
     playerTransform = player.transform;
+
+    skillsSet = player.GetComponent<SkillsSet>();
+
+    LoadGame();
   }
 
   public RocketsSpawnerDifficulty GetRocketsSpawnerDifficulty()
@@ -195,6 +203,16 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     Notify();
   }
 
+  public void SaveGame()
+  {
+    SaveManager.Save();
+  }
+
+  public void LoadGame()
+  {
+    SaveManager.Load();
+  }
+
   private IEnumerator UnPauseGameCoroutine()
   {
     yield return new WaitForSeconds(0.1f);
@@ -228,6 +246,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
     uiManager.Reset();
 
+    LoadGame();
+
     Notify();
   }
 
@@ -237,8 +257,15 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     removalShredder.autoMove = false;
     
     StartCoroutine(Deplay(() => uiManager.EndGame(), deplayTime: 1f));
+    
+    SaveGame();
 
     Notify();
+  }
+
+  public void QuitGame()
+  {
+    SaveGame();
   }
 
   public void ChangeCoinCount(int change)

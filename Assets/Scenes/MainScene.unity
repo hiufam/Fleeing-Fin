@@ -16128,6 +16128,7 @@ GameObject:
   - component: {fileID: 1463458033}
   - component: {fileID: 1463458032}
   - component: {fileID: 1463458034}
+  - component: {fileID: 1463458035}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -16415,6 +16416,19 @@ MonoBehaviour:
   absorbAllDamage: 1
   maxShield: 1
   shield: 0
+--- !u!114 &1463458035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463458025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 916e6ffa8dedcfc409b5e2a7eaf30762, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillsSet
+  skills: 
 --- !u!1 &1476489058
 GameObject:
   m_ObjectHideFlags: 0
@@ -25080,6 +25094,7 @@ MonoBehaviour:
   gameStart: 0
   gamePaused: 0
   player: {fileID: 0}
+  skillsSet: {fileID: 0}
   removalShredder: {fileID: 1409241826}
   aquarium: {fileID: 1584273261}
   chunkDifficulty: 0

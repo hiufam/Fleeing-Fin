@@ -12,7 +12,7 @@ public struct PlayerSaveData
 
 [RequireComponent(typeof(Rigidbody2D))]
 
-public class Player : MonoBehaviour, IObserver
+public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 {
   [Header("Attributes")]
   [SerializeField] private float damageInvulnerabilityTime = 2f;
@@ -375,8 +375,8 @@ public class Player : MonoBehaviour, IObserver
     {
       shotgun.transform.parent = null;
 
-      float forceValue = 500f;
-      float torqueValue = 500f;
+      // float forceValue = 500f;
+      // float torqueValue = 500f;
 
       if (shotgun.TryGetComponent(out Rigidbody2D shotgunRB))
       {
@@ -572,28 +572,17 @@ public class Player : MonoBehaviour, IObserver
     gamePaused = gameManager.gamePaused;
   }
 
-  void OnSave()
-  {
-    SaveManager.Save();
-  }
-
-  void OnLoad()
-  {
-    SaveManager.Load();
-  }
-
   // Source: https://www.youtube.com/watch?v=1mf730eb5Wo
   #region Load and Save
   
   public void Save(ref PlayerSaveData data)
   {
     data.height = gameManager.GetHeightCount();
-    data.coins = gameManager.GetCoinCount();
+    data.coins += gameManager.GetCoinCount();
   }
 
   public void Load(PlayerSaveData data)
   {
-    Debug.Log("Max height: " +  data.height);
   }
 
   #endregion
