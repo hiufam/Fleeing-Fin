@@ -66,7 +66,40 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   
   private int mCoin = 0;
   private double mHeightLatest = 0;
-  private int currentCheckPointIndex = 0;
+  private int mBalance = 0;
+  private double mHeightRecord = 0;
+
+  public int Balance
+  {
+     get 
+    { 
+      return mBalance; 
+    }
+    set 
+    { 
+      if (value < 0) 
+      {
+        throw new ArgumentException("Balance cannot be negative.");
+      }
+      mBalance = value; 
+    }
+  }
+
+  public double HeightRecord
+  {
+    get 
+    { 
+      return mHeightRecord; 
+    }
+    set 
+    { 
+      if (value < 0) 
+      {
+        throw new ArgumentException("Height cannot be negative.");
+      }
+      mHeightLatest = value; 
+    }
+  }
 
   private Transform playerTransform;
   private TerrainView terrainView;
@@ -211,6 +244,18 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public void LoadGame()
   {
     SaveManager.Load();
+  }
+
+  public void ClearData()
+  {
+    SaveManager.Delete();
+    Notify();
+  }
+
+  public void Cheat()
+  {
+    SaveManager.Cheat();
+    Notify();
   }
 
   private IEnumerator UnPauseGameCoroutine()

@@ -49,10 +49,14 @@ public class Shredder : MonoBehaviour, IObserver
   private TerrainView terrainView;
   private GameManager gameManager;
 
-  void Start()
+  private void Awake()
   {
     terrainView = TerrainView.Instance;
     gameManager = GameManager.Instance;
+  }
+
+  private void Start()
+  {
 
     gameManager.Attach(this);
     gameStart = gameManager.gameStart;

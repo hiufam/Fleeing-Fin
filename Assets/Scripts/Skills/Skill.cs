@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum SkilType
+public enum SkillType
 {
   AdditionalHearts,
   AdditionalShields,
@@ -16,6 +16,6 @@ public enum SkilType
 
 public class Skill : MonoBehaviour
 {
-  public SkilType skillType; 
+  public SkillType skillType; 
   public Sprite icon;
 }

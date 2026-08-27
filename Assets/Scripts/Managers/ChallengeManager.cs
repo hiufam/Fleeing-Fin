@@ -78,12 +78,15 @@ public class ChallengeManager : MonoBehaviour, IObserver
     }
   }
 
-  void Start()
+  private void Awake()
   {
     terrainView = TerrainView.Instance;
     rocketsSpawnerManager = RocketsSpawnerManager.Instance;
     gameManager = GameManager.Instance;
+  }
 
+  private void Start()
+  {
     gameManager.Attach(this);
 
     terrainView.onAbsoluteIndicesChange += PlayerIndicesObserver;

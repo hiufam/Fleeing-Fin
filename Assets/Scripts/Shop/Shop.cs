@@ -31,18 +31,18 @@ public class Shop : MonoBehaviour, IObserver
   private Color transparent = new Color(0, 0, 0, 0);
   private ShopItem[] shopItems;
   private ShopItemElement[] itemFrames;
-  private ShopItemElement selectedShopItem = null;
+  private ShopItemElement selectedShopItemEle = null;
   private Vector3 itemPlaceholderScale = new Vector3(1.2f , 1.2f, 1f);
   private Player player;
   private GameManager gameManager;
 
-  void Awake()
+  private void Awake()
   {
     shopItems = shopScriptable.shopItems;
     itemFrames = new ShopItemElement[shopItems.Length];
   }
 
-  void Start()
+  private void Start()
   {
     player = Player.GetPlayers()[0];
 
@@ -54,6 +54,25 @@ public class Shop : MonoBehaviour, IObserver
     
     DrawUI();
     Initialize();
+  }
+
+  public void PurchaseItem()
+  {
+    if (!selectedShopItemEle) return;
+
+    ShopItem shopItem = selectedShopItemEle.shopItem;
+
+    switch (shopItem.item.type)
+    {
+      case ItemType.Skill:
+        player.skillsSet.AddSkill(shopItem.item.id);
+        break;
+
+      default:
+        break;
+    }
+
+    GameManager.Instance.SaveGame();
   }
 
   private void DrawUI()
@@ -186,9 +205,9 @@ public class Shop : MonoBehaviour, IObserver
 
   private void OnItemUnhighlighted(ShopItemElement shopItemEle)
   {
-    if (selectedShopItem != null)
+    if (selectedShopItemEle != null)
     {
-      ShopItem shopItem = selectedShopItem.shopItem;
+      ShopItem shopItem = selectedShopItemEle.shopItem;
 
       itemImage.sprite = shopItem.item.icon;
       itemImage.color = Color.white;
@@ -202,9 +221,9 @@ public class Shop : MonoBehaviour, IObserver
     }
   }
 
-  private void OnItemSelected(ShopItemElement selectedShopItem, int selectedIndex)
+  private void OnItemSelected(ShopItemElement selectedShopItemEle, int selectedIndex)
   {
-    this.selectedShopItem = selectedShopItem;
+    this.selectedShopItemEle = selectedShopItemEle;
 
     for (int i = 0; i < shopItems.Length; i++)
     {
@@ -216,7 +235,7 @@ public class Shop : MonoBehaviour, IObserver
       }
     }
 
-    ShopItem shopItem = selectedShopItem.shopItem;
+    ShopItem shopItem = selectedShopItemEle.shopItem;
 
     itemImage.sprite = shopItem.item.icon;
     itemImage.color = Color.white;
@@ -230,7 +249,7 @@ public class Shop : MonoBehaviour, IObserver
     if (subject.GetType() == typeof(GameManager))
     {
       GameManager gameManager = (GameManager)subject;
-      int coinCount = gameManager.GetCoinCount();
+      int coinCount = gameManager.Balance;
 
       // Update UI if something changes
       if (coinCount != prevBalance)

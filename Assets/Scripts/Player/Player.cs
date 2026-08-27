@@ -17,6 +17,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   [Header("Stats")]
   public double heightRecord;
   public int balance;
+  public SkillsSet skillsSet;
 
   [Header("Attributes")]
   [SerializeField] private float damageInvulnerabilityTime = 2f;
@@ -80,15 +81,19 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   void Awake()
   {
-    // Components
+    gameManager = GameManager.Instance;
+
+    // Componentss
     playerInput = GetComponent<PlayerInput>();
     rb = GetComponent<Rigidbody2D>();
     cl = GetComponent<Collider2D>();
     spriteRenderer = GetComponent<SpriteRenderer>();
     sprite = GetComponent<SpriteRenderer>();
+
     healthComponent = GetComponent<HealthComponent>();
     shieldComponent = GetComponent<ShieldComponent>();
     damageFlash = GetComponent<DamageFlash>();
+    skillsSet = GetComponent<SkillsSet>();
 
     players[0] = this;
   }
@@ -99,7 +104,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     EnablePlayerInput();
 
     // Init 
-    gameManager = GameManager.Instance;
+    // gameManager = GameManager.Instance;
     gameManager.Attach(this);
     gameManager.HealthObserver((int)healthComponent.maxHealth);
     
@@ -578,18 +583,19 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   // Source: https://www.youtube.com/watch?v=1mf730eb5Wo
   #region Load and Save
-  
   public void Save(ref PlayerSaveData data)
   {
-    data.height = gameManager.GetHeightCount();
-    data.coins += gameManager.GetCoinCount();
+    data.height = Math.Max(gameManager.HeightRecord, data.height);
+    data.coins = gameManager.Balance + data.coins;
   }
 
   public void Load(PlayerSaveData data)
   {
-    heightRecord = data.height;
-    balance = data.coins;
-  }
+    gameManager.HeightRecord = data.height;
+    gameManager.Balance = data.coins;
 
+    balance = gameManager.Balance;
+    heightRecord = gameManager.HeightRecord;
+  }
   #endregion
 }

@@ -18,6 +18,38 @@ public class SaveManager
     return saveFile;
   }
 
+  public static void Cheat()
+  {  
+    GameManager.Instance.Balance = 10000;
+
+    saveData.playerSaveData.coins = GameManager.Instance.Balance;
+
+    string jsonData = JsonUtility.ToJson(saveData, true);
+
+    File.WriteAllText(SaveFileName(), jsonData);
+    Load();
+
+    Debug.Log("Game Cheated: true");
+  }
+
+  public static void Delete()
+  {
+    string path = SaveFileName();
+    if (File.Exists(path))
+    {
+      File.Delete(path);
+
+      saveData = new SaveData();
+
+      string jsonData = JsonUtility.ToJson(saveData, true);
+
+      File.WriteAllText(SaveFileName(), jsonData);
+      Load();
+
+      Debug.Log("Game Data: Deleted");
+    }
+  }
+
   public static void Save()
   {
     HandleSaveData();
@@ -38,10 +70,15 @@ public class SaveManager
 
   public static void Load()
   {
-    string saveContent = File.ReadAllText(SaveFileName());
+    string path = SaveFileName();
+    
+    if (File.Exists(path))
+    {
+      string saveContent = File.ReadAllText(path);
 
-    saveData = JsonUtility.FromJson<SaveData>(saveContent);
-    HandleLoadData();
+      saveData = JsonUtility.FromJson<SaveData>(saveContent);
+      HandleLoadData();  
+    }
   }
 
   private static void HandleLoadData()
