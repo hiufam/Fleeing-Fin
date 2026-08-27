@@ -62,17 +62,22 @@ public class Shop : MonoBehaviour, IObserver
 
     ShopItem shopItem = selectedShopItemEle.shopItem;
 
+    bool isPurchased = false;
     switch (shopItem.item.type)
     {
       case ItemType.Skill:
-        player.skillsSet.AddSkill(shopItem.item.id);
+        isPurchased = player.skillsSet.AddSkill(shopItem.item.id);
         break;
 
       default:
         break;
     }
 
-    GameManager.Instance.SaveGame();
+    if (isPurchased)
+    {
+      GameManager.Instance.Balance = GameManager.Instance.Balance - (int)shopItem.price;
+      GameManager.Instance.SaveGame();  
+    }
   }
 
   private void DrawUI()

@@ -585,8 +585,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   #region Load and Save
   public void Save(ref PlayerSaveData data)
   {
-    data.height = Math.Max(gameManager.HeightRecord, data.height);
-    data.coins = gameManager.Balance + data.coins;
+    data.height = Math.Max(gameManager.HeightRecord, gameManager.GetHeightCount());
+    data.coins = gameManager.Balance + gameManager.GetCoinCount();
   }
 
   public void Load(PlayerSaveData data)

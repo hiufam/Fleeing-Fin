@@ -239,11 +239,13 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public void SaveGame()
   {
     SaveManager.Save();
+    Notify();
   }
 
   public void LoadGame()
   {
     SaveManager.Load();
+    Notify();
   }
 
   public void ClearData()

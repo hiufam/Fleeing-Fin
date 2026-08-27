@@ -14,14 +14,16 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
 {
   public List<SkillType> skills = new List<SkillType>();
   
-  public void AddSkill(int i)
+  public bool AddSkill(int i)
   {
-    if (!Enum.IsDefined(typeof(SkillType), i)) return;
+    if (!Enum.IsDefined(typeof(SkillType), i)) return false;
 
     SkillType skillType = (SkillType)i;
     
-    if (skills.Contains(skillType)) return;
+    if (skills.Contains(skillType)) return false;
     skills.Add(skillType);
+
+    return true;
   }
 
   #region Load and Save
