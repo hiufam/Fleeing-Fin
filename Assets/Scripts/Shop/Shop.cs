@@ -75,7 +75,7 @@ public class Shop : MonoBehaviour, IObserver
 
     if (isPurchased)
     {
-      GameManager.Instance.Balance = GameManager.Instance.Balance - (int)shopItem.price;
+      GameManager.Instance.Balance -= (int)shopItem.price;
       GameManager.Instance.SaveGame();  
     }
   }
@@ -113,12 +113,12 @@ public class Shop : MonoBehaviour, IObserver
 
   private void DrawStats()
   {
-    balanceText.text = string.Format("Balance:  {0}", player.balance.ToString());
+    balanceText.text = string.Format("Balance:  {0}", gameManager.Balance.ToString());
   }
 
   private void UpdateStats()
   {
-    balanceText.text = string.Format("Balance:  {0}", player.balance.ToString());
+    balanceText.text = string.Format("Balance:  {0}", gameManager.Balance.ToString());
   }
 
   private void DrawItems()
@@ -255,6 +255,7 @@ public class Shop : MonoBehaviour, IObserver
     {
       GameManager gameManager = (GameManager)subject;
       int coinCount = gameManager.Balance;
+
 
       // Update UI if something changes
       if (coinCount != prevBalance)
