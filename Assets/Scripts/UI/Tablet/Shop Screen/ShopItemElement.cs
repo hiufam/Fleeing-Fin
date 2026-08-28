@@ -6,9 +6,13 @@ using UnityEngine.UI;
 
 public class ShopItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
 {
+  [Header("Attributes")]
   public bool isSelected = false;
   public ShopItem shopItem;
   
+  [Header("UI")]
+  public GameObject soldOutOverlay;
+
   public Action<ShopItemElement> onItemHighlighted;
   public Action<ShopItemElement> onItemUnhighlighed;
   public Action<ShopItemElement> onItemSelected;
@@ -23,6 +27,19 @@ public class ShopItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnter
   public void Init(ShopItem shopItem)
   {
     this.shopItem = shopItem;
+  }
+
+  public void SetQuantityAvailablity(bool has)
+  {
+    if (has)
+    {
+      soldOutOverlay.SetActive(true);
+      soldOutOverlay.transform.SetAsLastSibling();
+    }
+    else
+    {
+      soldOutOverlay.SetActive(false);
+    }
   }
 
   public void OnPointerEnterEvent()

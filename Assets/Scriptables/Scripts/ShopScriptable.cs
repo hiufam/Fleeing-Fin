@@ -1,13 +1,22 @@
+using System;
 using UnityEngine;
+
+[Serializable]
+public struct ShopItemScriptable
+{
+  public float price;
+  public int quantity;
+  public ItemScriptable item;
+}
 
 [CreateAssetMenu(fileName = "ShopScriptable", menuName = "Scriptable Objects/ShopScriptable")]
 public class ShopScriptable : ScriptableObject
 {
-  public ShopItem[] shopItems;
+  public ShopItemScriptable[] shopItemsScriptable;
 
-  public ShopItem? GetItemById(int id)
+  public ShopItemScriptable? GetItemById(int id)
   {
-    foreach (var shopItem in shopItems)
+    foreach (var shopItem in shopItemsScriptable)
     {
       if (shopItem.item.id == id)
       {

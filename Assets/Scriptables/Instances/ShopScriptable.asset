@@ -12,24 +12,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dbe97b26310ea248862a042a26e4750, type: 3}
   m_Name: ShopScriptable
   m_EditorClassIdentifier: Assembly-CSharp::ShopScriptable
-  shopItems:
+  shopItemsScriptable:
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: cf37de3bcb40e004f9d207a2613e5218, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: 5a0147906b731bd4c82d83a61c5868b8, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: abfadfd6dcdd60042af4f9d82b36faa0, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: ff8ea9c0962157f4b91c42fa53ed1cc9, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: 3c7dce9efacdcab458d407014c1e0b7f, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: 2f62cffbd8193954d85a230b483acf26, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: 7e8fbdc7c37495a47884b31618784a9b, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: 646f09b3a3ac2f4479135373a5a83184, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: 001284ec878d5454b848da350d78c3c7, type: 2}
   - price: 500
+    quantity: 1
     item: {fileID: 11400000, guid: b89c9c39a43e9924293d0a71603682cb, type: 2}

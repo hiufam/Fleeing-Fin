@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   [Header("Objects")]
   public Player player;
   public SkillsSet skillsSet;
+  public Shop shop;
   public Shredder removalShredder;
   public Aquarium aquarium;
 

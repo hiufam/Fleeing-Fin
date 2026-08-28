@@ -1746,7 +1746,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 173320537}
   m_OnClick:
     m_PersistentCalls:
@@ -17611,6 +17611,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shop
   shopScriptable: {fileID: 11400000, guid: 12b909a24e8c49e47be52f8d88564980, type: 2}
   scrollbar: {fileID: 1894108165}
+  buyButton: {fileID: 173320536}
   itemFrameSection: {fileID: 1720634049}
   itemImage: {fileID: 1944915805}
   itemFramePrefab: {fileID: 8473673702473433019, guid: 1323cce9d760ce44d9f3b6fce044354b, type: 3}
@@ -25903,6 +25904,7 @@ MonoBehaviour:
   gamePaused: 0
   player: {fileID: 0}
   skillsSet: {fileID: 0}
+  shop: {fileID: 1524338744}
   removalShredder: {fileID: 1409241826}
   aquarium: {fileID: 1584273261}
   chunkDifficulty: 0

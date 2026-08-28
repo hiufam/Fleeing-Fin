@@ -1,14 +1,30 @@
 using System;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Shop : MonoBehaviour, IObserver
+[Serializable]
+public struct ShopItemData
+{
+  public int id;
+  public int quantity;
+  public float price;
+}
+
+[Serializable]
+public struct ShopSaveData
+{
+  public ShopItemData[] shopItemsData;
+}
+
+public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 {
   public ShopScriptable shopScriptable;
 
   [Header("UI")]
   public Scrollbar scrollbar;
+  public UnityEngine.UI.Button buyButton;
 
   [Header("UI - Item Display")]
   public RectTransform itemFrameSection;
@@ -38,8 +54,7 @@ public class Shop : MonoBehaviour, IObserver
 
   private void Awake()
   {
-    shopItems = shopScriptable.shopItems;
-    itemFrames = new ShopItemElement[shopItems.Length];
+    Setup();
   }
 
   private void Start()
@@ -62,6 +77,9 @@ public class Shop : MonoBehaviour, IObserver
 
     ShopItem shopItem = selectedShopItemEle.shopItem;
 
+    if (GameManager.Instance.Balance < shopItem.price) return;
+    if (shopItem.quantity <= 0) return;
+
     bool isPurchased = false;
     switch (shopItem.item.type)
     {
@@ -75,6 +93,7 @@ public class Shop : MonoBehaviour, IObserver
 
     if (isPurchased)
     {
+      shopItem.quantity -= 1;
       GameManager.Instance.Balance -= (int)shopItem.price;
       GameManager.Instance.SaveGame();  
     }
@@ -89,7 +108,20 @@ public class Shop : MonoBehaviour, IObserver
 
   private void UpdateUI()
   {
-    UpdateStats();    
+    DrawStats();    
+    DrawItems();
+  }
+
+
+  private void Setup()
+  {
+    // Initialize shop Items without price and quanitiy (Do it in Load method)
+    shopItems = shopScriptable.shopItemsScriptable.Select((scriptableItem) => new ShopItem()
+    {
+      item = scriptableItem.item,
+    }).ToArray();
+
+    itemFrames = new ShopItemElement[shopItems.Length];
   }
 
   private void Initialize()
@@ -116,29 +148,36 @@ public class Shop : MonoBehaviour, IObserver
     balanceText.text = string.Format("Balance:  {0}", gameManager.Balance.ToString());
   }
 
-  private void UpdateStats()
-  {
-    balanceText.text = string.Format("Balance:  {0}", gameManager.Balance.ToString());
-  }
-
   private void DrawItems()
   {
     for (int i = 0; i < shopItems.Length; i++)
     {
       ShopItem shopItem = shopItems[i];
-      ShopItemElement itemFrame = itemFrames[i];
 
-      GameObject itemPlaceholder = Instantiate(itemPlaceholderPrefab, Vector2.zero, Quaternion.identity);
-      
-      itemPlaceholder.transform.SetParent(itemFrame.transform);
-      itemPlaceholder.transform.localPosition = Vector2.zero;
-      itemPlaceholder.transform.localScale = itemPlaceholderScale;
-
-      if (itemPlaceholder.TryGetComponent(out Image image))
+      // Create
+      if (shopItem.element == null)
       {
-        image.sprite = shopItem.item.icon;
-        image.SetNativeSize();
+        ShopItemElement itemFrame = itemFrames[i];
+
+        GameObject itemPlaceholder = Instantiate(itemPlaceholderPrefab, Vector2.zero, Quaternion.identity);
+        
+        itemPlaceholder.transform.SetParent(itemFrame.transform);
+        itemPlaceholder.transform.localPosition = Vector2.zero;
+        itemPlaceholder.transform.localScale = itemPlaceholderScale;
+
+        if (itemPlaceholder.TryGetComponent(out Image image))
+        {
+          image.sprite = shopItem.item.icon;
+          image.SetNativeSize();
+        }
+
+        shopItem.element = itemFrame;
       }
+
+      ShopItemElement shopItemElement = shopItem.element;
+
+      // Update
+      shopItemElement.SetQuantityAvailablity(shopItem.quantity <= 0);
     }
   }
 
@@ -206,6 +245,8 @@ public class Shop : MonoBehaviour, IObserver
 
     priceTag.SetActive(true);
     priceText.text = shopItem.price.ToString();
+
+    buyButton.interactable = shopItem.quantity > 0;
   }
 
   private void OnItemUnhighlighted(ShopItemElement shopItemEle)
@@ -224,6 +265,8 @@ public class Shop : MonoBehaviour, IObserver
       itemDescription.text = "";
       priceTag.SetActive(false);
     }
+
+    buyButton.interactable = selectedShopItemEle && selectedShopItemEle.shopItem.quantity > 0;
   }
 
   private void OnItemSelected(ShopItemElement selectedShopItemEle, int selectedIndex)
@@ -265,4 +308,49 @@ public class Shop : MonoBehaviour, IObserver
       }
     }
   }
+
+  #region Save and Load
+  public void Save(ref ShopSaveData data)
+  {
+    ShopItemData[] savedShopItemsData = shopItems.Select((shopItem) => new ShopItemData()
+    {
+      id = shopItem.item.id,
+      price = shopItem.price,
+      quantity = shopItem.quantity,
+    }).ToArray();
+
+    data.shopItemsData = savedShopItemsData;
+  }
+
+  public void Load(ShopSaveData data)
+  {
+    if (data.shopItemsData == null || data.shopItemsData.Length == 0)
+    {
+      // Set default values
+      foreach (var shopItemScriptable in shopScriptable.shopItemsScriptable)
+      {
+        ShopItem foundShopItem = Array.Find(shopItems, (shopItem) => shopItem.item.id == shopItemScriptable.item.id);
+        
+        if (foundShopItem != null)
+        {
+          foundShopItem.price = shopItemScriptable.price;
+          foundShopItem.quantity = shopItemScriptable.quantity;
+        }
+      }
+
+      return;
+    }
+
+    foreach (var shopItemData in data.shopItemsData)
+    {
+      ShopItem foundShopItem = Array.Find(shopItems, (shopItem) => shopItem.item.id == shopItemData.id);
+      
+      if (foundShopItem != null)
+      {
+        foundShopItem.price = shopItemData.price;
+        foundShopItem.quantity = shopItemData.quantity;
+      }
+    }
+  }
+  #endregion
 }

@@ -6,6 +6,7 @@ public struct SaveData
 {
   public PlayerSaveData playerSaveData;
   public SkillsSaveData skillsSaveData;
+  public ShopSaveData shopSaveData;
 }
 
 public class SaveManager
@@ -56,18 +57,20 @@ public class SaveManager
     string jsonData = JsonUtility.ToJson(saveData, true);
 
     File.WriteAllText(SaveFileName(), jsonData);
+
+    Debug.Log(string.Format("Game Saved: {0}", jsonData));
   }
 
   private static void HandleSaveData()
   {
     GameManager.Instance.player.Save(ref saveData.playerSaveData);
     GameManager.Instance.skillsSet.Save(ref saveData.skillsSaveData);
+    GameManager.Instance.shop.Save(ref saveData.shopSaveData);
 
-    string jsonData = JsonUtility.ToJson(saveData, true);
-
-    Debug.Log(string.Format("Game Saved: {0}", jsonData));
+    Debug.Log("Debug: " + saveData.shopSaveData.shopItemsData.Length);
   }
 
+  // First called at GameManager Start
   public static void Load()
   {
     string path = SaveFileName();
@@ -78,20 +81,16 @@ public class SaveManager
 
       saveData = JsonUtility.FromJson<SaveData>(saveContent);
       HandleLoadData();  
+
+      Debug.Log(string.Format("Game Loaded: {0}", saveContent));
     }
   }
 
   private static void HandleLoadData()
   {
-    PlayerSaveData playerSaveData = saveData.playerSaveData;
-    SkillsSaveData skillsSaveData = saveData.skillsSaveData;
-
-    GameManager.Instance.player.Load(playerSaveData);
-    GameManager.Instance.skillsSet.Load(skillsSaveData);
-
-    Debug.Log(string.Format("Game Loaded: \n Player height: {0} \n Player coins: {1}", 
-      playerSaveData.height, playerSaveData.coins
-    ));
+    GameManager.Instance.player.Load(saveData.playerSaveData);
+    GameManager.Instance.skillsSet.Load(saveData.skillsSaveData);
+    GameManager.Instance.shop.Load(saveData.shopSaveData);
   }
 }
 
