@@ -96,6 +96,7 @@ public class TerrainView : MonoBehaviour
   void Start()
   {
     player = Player.GetPlayers()[0];
+
     challengeManager = ChallengeManager.Instance;
     gameManager = GameManager.Instance;
 
@@ -106,6 +107,7 @@ public class TerrainView : MonoBehaviour
     objectsManager = gameManager.chunkObjectsManager;
 
     playerTransform = player.transform;
+    playerPos = playerTransform.position;
     removalTransform = removalShredder.transform;
     removalTransformClone = removalShredderClone.transform;
 
@@ -128,25 +130,22 @@ public class TerrainView : MonoBehaviour
   void Update()
   {
     UpdateSafeCheck();
-
-    playerPos = playerTransform.position;
-
-    removalChunkIndex = GetRemovalPositionChunkIndices(removalTransform.position);
-    removalAbsoluteChunkIndex = GetRemovalActualPositionChunkIndices(removalChunkIndex);
-    
-    playerChunkIndex = GetPositionChunkIndices(playerPos);
-    playerAbsoluteChunkIndex = GetActualPositionChunkIndices(playerChunkIndex);
-    
     UpdateTerrainLoop();
     UpdateScenery(); 
     UpdateRemovalPosition();
     UpdateChunkRemoval();
     UpdateOnPlayerChunkIndicesChange();
+  
+    playerPos = playerTransform.position;
 
     prevRemovalChunkIndex = removalChunkIndex;
-
     prevPlayerChunkIndex = playerChunkIndex;
     prevAbsolutePlayerChunkIndex = playerAbsoluteChunkIndex;
+
+    removalChunkIndex = GetRemovalPositionChunkIndices(removalTransform.position);
+    removalAbsoluteChunkIndex = GetRemovalActualPositionChunkIndices(removalChunkIndex);    
+    playerChunkIndex = GetPositionChunkIndices(playerPos);
+    playerAbsoluteChunkIndex = GetActualPositionChunkIndices(playerChunkIndex);
   }
 
   void FixedUpdate()

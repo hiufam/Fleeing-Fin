@@ -951,7 +951,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Buy
+  m_text: BUY
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
   m_sharedMaterial: {fileID: 3854866897539210073, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
@@ -2366,7 +2366,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &209920432
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2383,7 +2383,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -10.4, y: -2.5}
+  m_AnchoredPosition: {x: 8.6, y: -3}
   m_SizeDelta: {x: 6, y: 8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &209920433
@@ -3056,7 +3056,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 218, y: 121.43}
+  m_SizeDelta: {x: 218, y: 115.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &280604709
 CanvasRenderer:
@@ -3149,10 +3149,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Balance:  100'
+  m_text: 'BALANCE: 99999'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b07f0224dfb031c4fa14579746f1f139, type: 2}
-  m_sharedMaterial: {fileID: 6798494496811620021, guid: b07f0224dfb031c4fa14579746f1f139, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
+  m_sharedMaterial: {fileID: 3854866897539210073, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3176,8 +3176,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16
-  m_fontSizeBase: 16
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -9235,7 +9235,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Skins
+  m_text: SKINS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
   m_sharedMaterial: {fileID: 3854866897539210073, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
@@ -10060,7 +10060,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 16}
+  m_SizeDelta: {x: 220, y: 20.5853}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &791205767
 MonoBehaviour:
@@ -11702,7 +11702,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 85.7244, y: -222.25}
+  m_AnchoredPosition: {x: 85.7244, y: -272.8353}
   m_SizeDelta: {x: 171.4488, y: 136.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &926823800
@@ -11781,7 +11781,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5765d61da9b556f41968c857f9f9ee2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TabletAppScreen
-  screenTitle: Inventory
+  screenTitle: INVENTORY
 --- !u!1001 &929030864
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13987,7 +13987,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5765d61da9b556f41968c857f9f9ee2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TabletAppScreen
-  screenTitle: Profile
+  screenTitle: PROFILE
 --- !u!1 &1140859637
 GameObject:
   m_ObjectHideFlags: 0
@@ -14248,7 +14248,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Trails
+  m_text: TRAILS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
   m_sharedMaterial: {fileID: 3854866897539210073, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
@@ -15585,10 +15585,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Profile
+  m_text: PROFILE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b07f0224dfb031c4fa14579746f1f139, type: 2}
-  m_sharedMaterial: {fileID: 6798494496811620021, guid: b07f0224dfb031c4fa14579746f1f139, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
+  m_sharedMaterial: {fileID: 3854866897539210073, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15612,8 +15612,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16
-  m_fontSizeBase: 16
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -16488,7 +16488,7 @@ MonoBehaviour:
     m_Top: 6
     m_Bottom: 0
   m_ChildAlignment: 1
-  m_Spacing: 4
+  m_Spacing: 5
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -17518,7 +17518,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 182}
+  m_SizeDelta: {x: 220, y: 176}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1524338740
 MonoBehaviour:
@@ -17596,7 +17596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5765d61da9b556f41968c857f9f9ee2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TabletAppScreen
-  screenTitle: Shop
+  screenTitle: SHOP
 --- !u!114 &1524338744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25300,7 +25300,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Skills
+  m_text: SKILLS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
   m_sharedMaterial: {fileID: 3854866897539210073, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
@@ -25662,7 +25662,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Hats
+  m_text: HATS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}
   m_sharedMaterial: {fileID: 3854866897539210073, guid: b6830ab394e3fea428adbb567943e9fa, type: 2}

@@ -145,7 +145,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
   private void DrawStats()
   {
-    balanceText.text = string.Format("Balance:  {0}", gameManager.Balance.ToString());
+    balanceText.text = string.Format("BALANCE: {0}", gameManager.Balance.ToString());
   }
 
   private void DrawItems()
