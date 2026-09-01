@@ -82,7 +82,6 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     gameManager.Attach(this);
     
     DrawUI();
-    Initialize();
   }
 
   public void PurchaseItem()
@@ -127,6 +126,8 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     DrawScrollContent(scrollbar, scrollRect, scrollContent, itemFramePrefab, itemFrames);
     DrawItems();
     DrawStats();
+
+    AddUIEvents();
   }
 
   private void UpdateUI()
@@ -135,7 +136,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     DrawItems();
   }
 
-  private void Initialize()
+  private void AddUIEvents()
   {
     for (int i = 0; i < shopItems.Length; i++)
     {

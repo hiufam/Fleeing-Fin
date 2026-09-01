@@ -27,15 +27,17 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   public Scrollbar scrollbar;
   public RectTransform scrollRect;
   public RectTransform scrollContent;
-  public ItemElement itemFramePrefab;
+  public ItemElement itemElementPrefab;
 
   [Header("UI - Item Display")]
   public GameObject itemPlaceholderPrefab;
+  public ItemInfoOverlayElement itemInfoOverlayElement;
 
   public List<ItemInventoryData> prevInventorySavedItems = null;
 
-  private int totalItemFrame = 0;
-  private List<ItemElement> itemFrames = new();
+  private int totalItemElements = 0;
+  private ItemElement selectedItemElement = null;
+  private List<ItemElement> itemElements = new();
   private Item[] items;
   private Vector3 itemPlaceholderScale = new Vector3(1.2f , 1.2f, 1f);
 
@@ -51,17 +53,7 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   private void Start()
   {
     skillsSet = gameManager.skillsSet;
-    // items = inventorySavedItems.Select((storedItem) =>
-    // {
-    //   return new Item()
-    //   {
-    //     price = storedItem.price,
-    //     quantity = storedItem.quantity,
-    //     attributes = gameManager.items.GetValueOrDefault(storedItem.id),
-    //   };
-    // }).ToArray();
-    // itemFrames = new ItemElement[items.Length];
-    
+
     gameManager.Attach(this);
 
     DrawUI();
@@ -80,7 +72,7 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
       inventorySavedItems.Add(data);
     }
 
-    totalItemFrame = inventorySavedItems.Count;
+    totalItemElements = inventorySavedItems.Count;
 
     items = inventorySavedItems.Select((storedItem) =>
     {
@@ -95,29 +87,32 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
 
   private void DrawUI()
   {
-    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemFramePrefab, totalItemFrame, ref itemFrames);
+    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemElementPrefab, totalItemElements, ref itemElements);
     DrawItems();
   }
 
   private void UpdateUI()
   {
-    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemFramePrefab, totalItemFrame, ref itemFrames);
+    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemElementPrefab, totalItemElements, ref itemElements);
     DrawItems();
   }
 
   private void DrawItems()
   {
+    // Clear
+    selectedItemElement = null;
+
     for (int i = 0; i < items.Length; i++)
     {
       Item item = items[i];
-      ItemElement itemFrame = itemFrames[i];
+      ItemElement itemElement = itemElements[i];
 
       // Create
       if (item.element == null)
       {
         GameObject itemPlaceholder = Instantiate(itemPlaceholderPrefab, Vector2.zero, Quaternion.identity);
         
-        itemPlaceholder.transform.SetParent(itemFrame.transform);
+        itemPlaceholder.transform.SetParent(itemElement.transform);
         itemPlaceholder.transform.localPosition = Vector2.zero;
         itemPlaceholder.transform.localScale = itemPlaceholderScale;
 
@@ -127,8 +122,17 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
           image.SetNativeSize();
         }
 
-        item.element = itemFrame;
+        item.element = itemElement;
         item.element.SetQuantityAvailablity(true);
+
+        itemElement.Init(item);
+
+        int index = i;
+
+        // Assign events
+        itemElement.onItemHighlighted += OnItemHighlighted;
+        itemElement.onItemUnhighlighed += OnItemUnhighlighted;
+        itemElement.onItemSelected += (item) => OnItemSelected(item, index);
       }
 
         // Update
@@ -191,7 +195,7 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
         item.transform.SetParent(itemsRow.transform);
         item.transform.localScale = Vector3.one;
         
-        // itemFrames[i] = itemFrame;
+        // itemElements[i] = itemElement;
         itemsArray.Add(item);
         OnCreateScrollItem?.Invoke(i, item);
       }
@@ -205,6 +209,37 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
     rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, Math.Max(height, scrollRect.rect.size.y));
     // rectTransform.localPosition = new Vector2(rectTransform.localPosition.x, -height / 2);
   }
+
+  private void OnItemHighlighted(ItemElement itemElement)
+  {
+  }
+
+  private void OnItemUnhighlighted(ItemElement itemElement)
+  {
+  }
+
+  private void OnItemSelected(ItemElement selectedItemElement, int selectedIndex)
+  {
+    this.selectedItemElement = selectedItemElement;
+
+    for (int i = 0; i < items.Length; i++)
+    {
+      ItemElement itemElement = itemElements[i];
+
+      if (i != selectedIndex && itemElement.isSelected)
+      {
+        itemElement.OnDeselectEvent();
+      }
+    }
+
+    itemInfoOverlayElement.element = selectedItemElement;
+
+    itemInfoOverlayElement.gameObject.SetActive(true);
+    itemInfoOverlayElement.transform.SetParent(selectedItemElement.transform);
+    itemInfoOverlayElement.transform.SetAsLastSibling();
+    itemInfoOverlayElement.transform.localPosition = Vector2.zero;
+  }
+
 
 
   public void ObserserUpdate(IObserverableSubject subject)
@@ -255,7 +290,7 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
       };
     }).ToArray();
 
-    totalItemFrame = items.Length;
+    totalItemElements = items.Length;
   }
   #endregion
 }
