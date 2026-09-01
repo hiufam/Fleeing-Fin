@@ -1,0 +1,261 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using UnityEngine;
+using UnityEngine.UI;
+
+[Serializable]
+public class ItemInventoryData
+{
+  public int id;
+  public int quantity;
+  public float price;
+}
+
+[Serializable]
+public struct InventorySaveData
+{
+  public ItemInventoryData[] inventoryData;
+}
+
+public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
+{
+  public List<ItemInventoryData> inventorySavedItems = new();
+
+  [Header("UI - Scroll")]
+  public Scrollbar scrollbar;
+  public RectTransform scrollRect;
+  public RectTransform scrollContent;
+  public ItemElement itemFramePrefab;
+
+  [Header("UI - Item Display")]
+  public GameObject itemPlaceholderPrefab;
+
+  public List<ItemInventoryData> prevInventorySavedItems = null;
+
+  private int totalItemFrame = 0;
+  private List<ItemElement> itemFrames = new();
+  private Item[] items;
+  private Vector3 itemPlaceholderScale = new Vector3(1.2f , 1.2f, 1f);
+
+  private Player player;
+  private GameManager gameManager;
+  private SkillsSet skillsSet;
+
+  private void Awake()
+  {
+    gameManager = GameManager.Instance;
+  }
+
+  private void Start()
+  {
+    skillsSet = gameManager.skillsSet;
+    // items = inventorySavedItems.Select((storedItem) =>
+    // {
+    //   return new Item()
+    //   {
+    //     price = storedItem.price,
+    //     quantity = storedItem.quantity,
+    //     attributes = gameManager.items.GetValueOrDefault(storedItem.id),
+    //   };
+    // }).ToArray();
+    // itemFrames = new ItemElement[items.Length];
+    
+    gameManager.Attach(this);
+
+    DrawUI();
+  }
+
+  public void AddToInventory(ItemInventoryData data)
+  {
+    ItemInventoryData existingItem = inventorySavedItems.Find((item) => item.id == data.id);
+
+    if (existingItem != null)
+    {
+      existingItem.quantity += data.quantity;
+    }
+    else
+    {
+      inventorySavedItems.Add(data);
+    }
+
+    totalItemFrame = inventorySavedItems.Count;
+
+    items = inventorySavedItems.Select((storedItem) =>
+    {
+      return new Item()
+      {
+        price = storedItem.price,
+        quantity = storedItem.quantity,
+        attributes = gameManager.items.GetValueOrDefault(storedItem.id),
+      };
+    }).ToArray();
+  }
+
+  private void DrawUI()
+  {
+    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemFramePrefab, totalItemFrame, ref itemFrames);
+    DrawItems();
+  }
+
+  private void UpdateUI()
+  {
+    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemFramePrefab, totalItemFrame, ref itemFrames);
+    DrawItems();
+  }
+
+  private void DrawItems()
+  {
+    for (int i = 0; i < items.Length; i++)
+    {
+      Item item = items[i];
+      ItemElement itemFrame = itemFrames[i];
+
+      // Create
+      if (item.element == null)
+      {
+        GameObject itemPlaceholder = Instantiate(itemPlaceholderPrefab, Vector2.zero, Quaternion.identity);
+        
+        itemPlaceholder.transform.SetParent(itemFrame.transform);
+        itemPlaceholder.transform.localPosition = Vector2.zero;
+        itemPlaceholder.transform.localScale = itemPlaceholderScale;
+
+        if (itemPlaceholder.TryGetComponent(out Image image))
+        {
+          image.sprite = item.attributes.icon;
+          image.SetNativeSize();
+        }
+
+        item.element = itemFrame;
+        item.element.SetQuantityAvailablity(true);
+      }
+
+        // Update
+      // ItemElement ItemElement = item.element;
+    }
+  }
+
+  private void DrawScrollContent<T>(
+    Scrollbar scrollbar, 
+    RectTransform scrollRect,
+    RectTransform scrollContent,
+    T itemPrefab, 
+    int itemsTotal,
+    ref List<T> itemsArray,
+    Action<int, T> OnCreateScrollItem = null,
+    int itemsPerRow = 5
+  ) where T : MonoBehaviour
+  {
+    // Clear scroll content
+    foreach (Transform child in scrollContent.transform)
+      Destroy(child.gameObject);
+
+    itemsArray = new(itemsTotal); 
+
+    // int itemsTotal = itemsArray.Count;
+    int itemRowHeight = 36;
+    int paddingBetweenRow = 4;
+
+    GameObject itemsRow = null;
+
+    for (int i = 0; i < itemsTotal; i++)
+    {
+      if (i % itemsPerRow == 0)
+      {
+        itemsRow = new GameObject("Items Row");
+
+        itemsRow.transform.parent = scrollContent;
+        itemsRow.transform.localScale = Vector3.one;
+
+        RectTransform itemsRowRect = itemsRow.AddComponent<RectTransform>();
+
+        itemsRowRect.sizeDelta = new Vector2(itemsRowRect.sizeDelta.x, itemRowHeight);
+
+        HorizontalLayoutGroup horizontalLayout = itemsRow.AddComponent<HorizontalLayoutGroup>();
+
+        horizontalLayout.spacing = 4;
+        horizontalLayout.padding.left = 2;
+        horizontalLayout.childAlignment = TextAnchor.MiddleLeft;
+        horizontalLayout.childControlWidth = false;
+        horizontalLayout.childControlHeight = false;
+        horizontalLayout.childForceExpandWidth = false;
+        horizontalLayout.childForceExpandHeight = true;
+      }
+
+      if (itemsRow != null)
+      {
+        T item = Instantiate(itemPrefab, transform.position, Quaternion.identity);
+
+        // Set up appearance
+        item.transform.SetParent(itemsRow.transform);
+        item.transform.localScale = Vector3.one;
+        
+        // itemFrames[i] = itemFrame;
+        itemsArray.Add(item);
+        OnCreateScrollItem?.Invoke(i, item);
+      }
+    }
+
+    scrollbar.value = 1;
+    
+    RectTransform rectTransform = scrollContent;
+    float height = (itemRowHeight + paddingBetweenRow) * ((int)Mathf.Ceil(itemsTotal / itemsPerRow) + 1);
+
+    rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, Math.Max(height, scrollRect.rect.size.y));
+    // rectTransform.localPosition = new Vector2(rectTransform.localPosition.x, -height / 2);
+  }
+
+
+  public void ObserserUpdate(IObserverableSubject subject)
+  {
+    if (subject.GetType() == typeof(GameManager))
+    {
+      bool allowUIUpdate = false;
+      if (prevInventorySavedItems.Count != inventorySavedItems.Count)
+      {
+        allowUIUpdate = true;
+      }
+      else
+      {
+        for (int i = 0; i < prevInventorySavedItems.Count; i++)
+        {
+          if (prevInventorySavedItems[i].quantity != inventorySavedItems[i].quantity)
+          {
+            allowUIUpdate = true;
+            break;
+          }
+        }
+      }
+
+      if (allowUIUpdate) UpdateUI();
+    }
+  }
+
+  #region Save and Load
+  public void Save(ref InventorySaveData data)
+  {
+    data.inventoryData = inventorySavedItems.ToArray();
+  }
+
+  public void Load(InventorySaveData data)
+  {
+    if (data.inventoryData == null) return;
+    
+    prevInventorySavedItems = new(inventorySavedItems);
+    inventorySavedItems = new(data.inventoryData);
+
+    items = inventorySavedItems.Select((storedItem) =>
+    {
+      return new Item()
+      {
+        price = storedItem.price,
+        quantity = storedItem.quantity,
+        attributes = gameManager.items.GetValueOrDefault(storedItem.id),
+      };
+    }).ToArray();
+
+    totalItemFrame = items.Length;
+  }
+  #endregion
+}

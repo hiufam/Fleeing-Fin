@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [Serializable]
-public struct ShopItemData
+public class ShopItemData
 {
   public int id;
   public int quantity;
@@ -23,13 +23,17 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
   public ShopScriptable shopScriptable;
 
   [Header("UI")]
-  public Scrollbar scrollbar;
   public UnityEngine.UI.Button buyButton;
+
+  [Header("UI - Scroll")]
+  public Scrollbar scrollbar;
+  public RectTransform scrollRect;
+  public RectTransform scrollContent;
+  public ItemElement itemFramePrefab;
 
   [Header("UI - Item Display")]
   public RectTransform itemFrameSection;
   public Image itemImage;
-  public ShopItemElement itemFramePrefab;
   public GameObject itemPlaceholderPrefab;
 
   [Header("UI - Item Description")]
@@ -42,27 +46,37 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
   [Header("UI - Balance")]
   public TextMeshProUGUI balanceText;
   
-  public int prevBalance = 0;
+  private int prevBalance = 0;
 
   private Color transparent = new Color(0, 0, 0, 0);
-  private ShopItem[] shopItems;
-  private ShopItemElement[] itemFrames;
-  private ShopItemElement selectedShopItemEle = null;
+  private Item[] shopItems;
+  private ItemElement[] itemFrames;
+  private ItemElement selectedShopItemEle = null;
   private Vector3 itemPlaceholderScale = new Vector3(1.2f , 1.2f, 1f);
+
   private Player player;
+  private Profile profile;
   private GameManager gameManager;
 
   private void Awake()
   {
-    Setup();
+    // Initialize shop Items without price and quanitiy (Do it in Load method)
+    shopItems = shopScriptable.shopItemsScriptable.Select((scriptableItem) => new Item()
+    {
+      quantity = scriptableItem.quantity,
+      price = scriptableItem.price,
+      attributes = scriptableItem.item,
+    }).ToArray();
+
+    itemFrames = new ItemElement[shopItems.Length];
   }
 
   private void Start()
   {
-    player = Player.GetPlayers()[0];
-
     gameManager = GameManager.Instance;
-    
+    profile = gameManager.profle;
+    player = gameManager.player;
+
     prevBalance = player.balance;
 
     gameManager.Attach(this);
@@ -75,16 +89,17 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
   {
     if (!selectedShopItemEle) return;
 
-    ShopItem shopItem = selectedShopItemEle.shopItem;
+    Item shopItem = selectedShopItemEle.item;
+
 
     if (GameManager.Instance.Balance < shopItem.price) return;
     if (shopItem.quantity <= 0) return;
 
     bool isPurchased = false;
-    switch (shopItem.item.type)
+    switch (shopItem.attributes.type)
     {
       case ItemType.Skill:
-        isPurchased = player.skillsSet.AddSkill(shopItem.item.id);
+        isPurchased = player.skillsSet.AddSkill(shopItem.attributes.id);
         break;
 
       default:
@@ -94,6 +109,14 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     if (isPurchased)
     {
       shopItem.quantity -= 1;
+
+      profile.AddToInventory(new()
+      {
+        id = shopItem.attributes.id,
+        price = shopItem.price,
+        quantity = 1,
+      });
+
       GameManager.Instance.Balance -= (int)shopItem.price;
       GameManager.Instance.SaveGame();  
     }
@@ -101,7 +124,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
   private void DrawUI()
   {
-    DrawItemsFrames();
+    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemFramePrefab, itemFrames);
     DrawItems();
     DrawStats();
   }
@@ -112,24 +135,12 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     DrawItems();
   }
 
-
-  private void Setup()
-  {
-    // Initialize shop Items without price and quanitiy (Do it in Load method)
-    shopItems = shopScriptable.shopItemsScriptable.Select((scriptableItem) => new ShopItem()
-    {
-      item = scriptableItem.item,
-    }).ToArray();
-
-    itemFrames = new ShopItemElement[shopItems.Length];
-  }
-
   private void Initialize()
   {
     for (int i = 0; i < shopItems.Length; i++)
     {
-      ShopItem shopItem = shopItems[i];
-      ShopItemElement itemFrame = itemFrames[i];
+      Item shopItem = shopItems[i];
+      ItemElement itemFrame = itemFrames[i];
       
       int index = i;
 
@@ -152,12 +163,12 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
   {
     for (int i = 0; i < shopItems.Length; i++)
     {
-      ShopItem shopItem = shopItems[i];
+      Item shopItem = shopItems[i];
 
       // Create
       if (shopItem.element == null)
       {
-        ShopItemElement itemFrame = itemFrames[i];
+        ItemElement itemFrame = itemFrames[i];
 
         GameObject itemPlaceholder = Instantiate(itemPlaceholderPrefab, Vector2.zero, Quaternion.identity);
         
@@ -167,23 +178,31 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
         if (itemPlaceholder.TryGetComponent(out Image image))
         {
-          image.sprite = shopItem.item.icon;
+          image.sprite = shopItem.attributes.icon;
           image.SetNativeSize();
         }
 
         shopItem.element = itemFrame;
       }
 
-      ShopItemElement shopItemElement = shopItem.element;
+      ItemElement ItemElement = shopItem.element;
 
       // Update
-      shopItemElement.SetQuantityAvailablity(shopItem.quantity <= 0);
+      ItemElement.SetQuantityAvailablity(shopItem.quantity > 0);
     }
   }
 
-  private void DrawItemsFrames(int itemsPerRow = 5)
+  private void DrawScrollContent<T>(
+    Scrollbar scrollbar, 
+    RectTransform scrollRect,
+    RectTransform scrollContent,
+    T itemPrefab, 
+    T[] itemsArray,
+    Action<int, T> OnCreateScrollItem = null,
+    int itemsPerRow = 5
+  ) where T : MonoBehaviour
   {
-    int itemsTotal = shopItems.Length;
+    int itemsTotal = itemsArray.Length;
     int itemRowHeight = 36;
     int paddingBetweenRow = 4;
 
@@ -195,7 +214,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       {
         itemsRow = new GameObject("Items Row");
 
-        itemsRow.transform.parent = itemFrameSection;
+        itemsRow.transform.parent = scrollContent;
         itemsRow.transform.localScale = Vector3.one;
 
         RectTransform itemsRowRect = itemsRow.AddComponent<RectTransform>();
@@ -205,7 +224,8 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
         HorizontalLayoutGroup horizontalLayout = itemsRow.AddComponent<HorizontalLayoutGroup>();
 
         horizontalLayout.spacing = 4;
-        horizontalLayout.childAlignment = TextAnchor.MiddleCenter;
+        horizontalLayout.padding.left = 2;
+        horizontalLayout.childAlignment = TextAnchor.MiddleLeft;
         horizontalLayout.childControlWidth = false;
         horizontalLayout.childControlHeight = false;
         horizontalLayout.childForceExpandWidth = false;
@@ -214,34 +234,36 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
       if (itemsRow != null)
       {
-        ShopItemElement itemFrame = Instantiate(itemFramePrefab, transform.position, Quaternion.identity);
+        T item = Instantiate(itemPrefab, transform.position, Quaternion.identity);
 
         // Set up appearance
-        itemFrame.transform.SetParent(itemsRow.transform);
-        itemFrame.transform.localScale = Vector3.one;
+        item.transform.SetParent(itemsRow.transform);
+        item.transform.localScale = Vector3.one;
 
-        itemFrames[i] = itemFrame;
+        // itemFrames[i] = itemFrame;
+        itemsArray[i] = item;
+        OnCreateScrollItem?.Invoke(i, item);
       }
-
     }
 
     scrollbar.value = 1;
     
-    RectTransform rectTransform = itemFrameSection;
-    float height = (itemRowHeight + paddingBetweenRow) * ((int)Mathf.Ceil(itemsTotal / itemsPerRow) + 1);
+    RectTransform rectTransform = scrollContent;
+    float height = (itemRowHeight + paddingBetweenRow) * ((int)Mathf.Ceil(itemsTotal / itemsPerRow));
 
-    rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, height);
-    rectTransform.localPosition = new Vector2(rectTransform.localPosition.x, -height / 2);
+    rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, Math.Max(height, scrollRect.rect.size.y));
+    // rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, height);
+    // rectTransform.localPosition = new Vector2(rectTransform.localPosition.x, -height / 2);
   }
 
-  private void OnItemHighlighted(ShopItemElement shopItemEle)
+  private void OnItemHighlighted(ItemElement shopItemEle)
   {
-    ShopItem shopItem = shopItemEle.shopItem;
+    Item shopItem = shopItemEle.item;
 
-    itemImage.sprite = shopItem.item.icon;
+    itemImage.sprite = shopItem.attributes.icon;
     itemImage.color = Color.white;
 
-    itemDescription.text = shopItem.item.description;
+    itemDescription.text = shopItem.attributes.description;
 
     priceTag.SetActive(true);
     priceText.text = shopItem.price.ToString();
@@ -249,15 +271,15 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     buyButton.interactable = shopItem.quantity > 0;
   }
 
-  private void OnItemUnhighlighted(ShopItemElement shopItemEle)
+  private void OnItemUnhighlighted(ItemElement shopItemEle)
   {
     if (selectedShopItemEle != null)
     {
-      ShopItem shopItem = selectedShopItemEle.shopItem;
+      Item shopItem = selectedShopItemEle.item;
 
-      itemImage.sprite = shopItem.item.icon;
+      itemImage.sprite = shopItem.attributes.icon;
       itemImage.color = Color.white;
-      itemDescription.text = shopItem.item.description;
+      itemDescription.text = shopItem.attributes.description;
     }
     else
     {
@@ -266,16 +288,16 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       priceTag.SetActive(false);
     }
 
-    buyButton.interactable = selectedShopItemEle && selectedShopItemEle.shopItem.quantity > 0;
+    buyButton.interactable = selectedShopItemEle && selectedShopItemEle.item.quantity > 0;
   }
 
-  private void OnItemSelected(ShopItemElement selectedShopItemEle, int selectedIndex)
+  private void OnItemSelected(ItemElement selectedShopItemEle, int selectedIndex)
   {
     this.selectedShopItemEle = selectedShopItemEle;
 
     for (int i = 0; i < shopItems.Length; i++)
     {
-      ShopItemElement shopItemEle = itemFrames[i];
+      ItemElement shopItemEle = itemFrames[i];
 
       if (i != selectedIndex && shopItemEle.isSelected)
       {
@@ -283,11 +305,11 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       }
     }
 
-    ShopItem shopItem = selectedShopItemEle.shopItem;
+    Item shopItem = selectedShopItemEle.item;
 
-    itemImage.sprite = shopItem.item.icon;
+    itemImage.sprite = shopItem.attributes.icon;
     itemImage.color = Color.white;
-    itemDescription.text = shopItem.item.description;
+    itemDescription.text = shopItem.attributes.description;
   }
 
 
@@ -314,7 +336,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
   {
     ShopItemData[] savedShopItemsData = shopItems.Select((shopItem) => new ShopItemData()
     {
-      id = shopItem.item.id,
+      id = shopItem.attributes.id,
       price = shopItem.price,
       quantity = shopItem.quantity,
     }).ToArray();
@@ -329,7 +351,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       // Set default values
       foreach (var shopItemScriptable in shopScriptable.shopItemsScriptable)
       {
-        ShopItem foundShopItem = Array.Find(shopItems, (shopItem) => shopItem.item.id == shopItemScriptable.item.id);
+        Item foundShopItem = Array.Find(shopItems, (shopItem) => shopItem.attributes.id == shopItemScriptable.item.id);
         
         if (foundShopItem != null)
         {
@@ -343,7 +365,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
     foreach (var shopItemData in data.shopItemsData)
     {
-      ShopItem foundShopItem = Array.Find(shopItems, (shopItem) => shopItem.item.id == shopItemData.id);
+      Item foundShopItem = Array.Find(shopItems, (shopItem) => shopItem.attributes.id == shopItemData.id);
       
       if (foundShopItem != null)
       {

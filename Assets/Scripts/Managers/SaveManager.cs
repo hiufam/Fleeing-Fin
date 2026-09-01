@@ -7,6 +7,7 @@ public struct SaveData
   public PlayerSaveData playerSaveData;
   public SkillsSaveData skillsSaveData;
   public ShopSaveData shopSaveData;
+  public InventorySaveData inventorySaveData;
 }
 
 public class SaveManager
@@ -66,8 +67,7 @@ public class SaveManager
     GameManager.Instance.player.Save(ref saveData.playerSaveData);
     GameManager.Instance.skillsSet.Save(ref saveData.skillsSaveData);
     GameManager.Instance.shop.Save(ref saveData.shopSaveData);
-
-    Debug.Log("Debug: " + saveData.shopSaveData.shopItemsData.Length);
+    GameManager.Instance.profle.Save(ref saveData.inventorySaveData);
   }
 
   // First called at GameManager Start
@@ -91,6 +91,7 @@ public class SaveManager
     GameManager.Instance.player.Load(saveData.playerSaveData);
     GameManager.Instance.skillsSet.Load(saveData.skillsSaveData);
     GameManager.Instance.shop.Load(saveData.shopSaveData);
+    GameManager.Instance.profle.Load(saveData.inventorySaveData);
   }
 }
 

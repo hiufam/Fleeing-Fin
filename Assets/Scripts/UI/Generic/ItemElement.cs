@@ -1,21 +1,20 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
-public class ShopItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
+public class ItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
 {
   [Header("Attributes")]
   public bool isSelected = false;
-  public ShopItem shopItem;
+  public Item item;
   
   [Header("UI")]
   public GameObject soldOutOverlay;
 
-  public Action<ShopItemElement> onItemHighlighted;
-  public Action<ShopItemElement> onItemUnhighlighed;
-  public Action<ShopItemElement> onItemSelected;
+  public Action<ItemElement> onItemHighlighted;
+  public Action<ItemElement> onItemUnhighlighed;
+  public Action<ItemElement> onItemSelected;
 
   private Image frame;
 
@@ -24,21 +23,21 @@ public class ShopItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnter
     frame = GetComponent<Image>();
   }
 
-  public void Init(ShopItem shopItem)
+  public void Init(Item item)
   {
-    this.shopItem = shopItem;
+    this.item = item;
   }
 
   public void SetQuantityAvailablity(bool has)
   {
     if (has)
     {
-      soldOutOverlay.SetActive(true);
-      soldOutOverlay.transform.SetAsLastSibling();
+      soldOutOverlay.SetActive(false);
     }
     else
     {
-      soldOutOverlay.SetActive(false);
+      soldOutOverlay.SetActive(true);
+      soldOutOverlay.transform.SetAsLastSibling();
     }
   }
 

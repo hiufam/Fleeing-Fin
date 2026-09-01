@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72f4a5dadaa00fa46b0cce8a7e8f847e, type: 3}
+  m_Name: 3_CoinMagenet
+  m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
+  id: 3
+  type: 0
+  icon: {fileID: -1206278738670233292, guid: 11d1e0a795df9b64698697e1e7197016, type: 3}
+  prefab: {fileID: 4987064692070369453, guid: e68aeb0e438de8e41a6cde3080a9019c, type: 3}
+  description: A magnet, pulling coin toward you

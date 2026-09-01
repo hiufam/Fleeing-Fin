@@ -1,11 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Mathematics;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour, IObserverableSubject
 {
+  public Dictionary<int, ItemScriptable> items;
+
   [Header("Attributes")]
   public int difficulty = 0;
   public bool gameStart = false;
@@ -15,6 +18,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public Player player;
   public SkillsSet skillsSet;
   public Shop shop;
+  public Profile profle;
   public Shredder removalShredder;
   public Aquarium aquarium;
 
@@ -154,6 +158,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
     seekerDifficultyIncreaseRate = seekerDifficultyScriptable.seekerDifficultyIncreaseRate;
     seekerDifficulties = seekerDifficultyScriptable.seekerDifficulties;
+
+    LoadResources();
   }
 
   void Start()
@@ -241,6 +247,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   {
     SaveManager.Save();
     Notify();
+  }
+
+  public void LoadResources()
+  {
+    items = Resources.LoadAll<ItemScriptable>("Items/").ToDictionary((item) => item.id);
   }
 
   public void LoadGame()
