@@ -44,7 +44,7 @@ public class ToggleButtonsGroup : MonoBehaviour, IObserverableSubject
 
     foreach (var toggleButton in toggleButtonsElement)
     {
-      toggleButton.button.OnPressEvent = () => OnToggleButtonPress(toggleButton.index);
+      toggleButton.button.OnPressEvent += () => OnToggleButtonPress(toggleButton.index);
     }
   }
 

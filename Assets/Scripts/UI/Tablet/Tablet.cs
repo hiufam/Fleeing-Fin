@@ -5,13 +5,26 @@ public class Tablet : MonoBehaviour
   private static readonly int EnableHash = Animator.StringToHash("Enable");
   private static readonly int DisableHash = Animator.StringToHash("Disable");
 
+  [Header("UI")]
   public ScreenBackground background;
+  public ToggleButtonsGroup toggleButtonsGroup;
+
+  [Header("UI - Modal")]
+  public ModalContext modalContext;
 
   private Animator animator;
 
-  void Awake()
+  private void Awake()
   {
     animator = GetComponent<Animator>();
+  }
+
+  private void Start()
+  {
+    foreach (var toggleButton in toggleButtonsGroup.toggleButtons)
+    {
+      toggleButton.button.OnPressEvent += () => ModalContext.CloseAll();
+    }
   }
 
   public void Open()

@@ -33,8 +33,12 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   public GameObject itemPlaceholderPrefab;
   public ItemInfoOverlayElement itemInfoOverlayElement;
 
+  [Header("UI - Item Modal")]
+  public ItemInfoModal itemInfoModal;
+
   [Header("UI - Skill Slots")]
   public SkillSlots skillSlots;
+
 
   private bool allowUIUpdate = false;
   private int totalItemElements = 0;
@@ -52,6 +56,7 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
     gameManager = GameManager.Instance;
   
     itemInfoOverlayElement.onEquip += (itemElement) => skillSlots.AddSkill(itemElement.item);
+    itemInfoOverlayElement.onOpenInfo += (itemElement) => itemInfoModal.Open(itemElement);
   }
 
   private void Start()
@@ -158,6 +163,7 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   ) where T : MonoBehaviour
   {
     // Clear scroll content
+    RemoveItemInfoOverlay();
     foreach (Transform child in scrollContent.transform)
       Destroy(child.gameObject);
 
@@ -246,9 +252,16 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
     itemInfoOverlayElement.element = itemElement;
 
     itemInfoOverlayElement.gameObject.SetActive(true);
-    itemInfoOverlayElement.transform.position = itemElement.gameObject.transform.position;
+    itemInfoOverlayElement.gameObject.transform.SetParent(itemElement.gameObject.transform);
+    itemInfoOverlayElement.transform.localPosition = Vector2.zero;    
+    itemInfoOverlayElement.transform.localScale = Vector3.one;
   }
 
+  private void RemoveItemInfoOverlay()
+  {
+    itemInfoOverlayElement.gameObject.SetActive(false);
+    itemInfoOverlayElement.gameObject.transform.SetParent(scrollRect.gameObject.transform);
+  }
 
 
   public void ObserserUpdate(IObserverableSubject subject)
