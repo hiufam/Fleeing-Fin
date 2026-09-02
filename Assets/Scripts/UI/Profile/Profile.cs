@@ -33,8 +33,10 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   public GameObject itemPlaceholderPrefab;
   public ItemInfoOverlayElement itemInfoOverlayElement;
 
-  public List<ItemInventoryData> prevInventorySavedItems = null;
+  [Header("UI - Skill Slots")]
+  public SkillSlots skillSlots;
 
+  private bool allowUIUpdate = false;
   private int totalItemElements = 0;
   private ItemElement selectedItemElement = null;
   private List<ItemElement> itemElements = new();
@@ -48,6 +50,8 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   private void Awake()
   {
     gameManager = GameManager.Instance;
+  
+    itemInfoOverlayElement.onEquip += (itemElement) => skillSlots.AddSkill(itemElement.item);
   }
 
   private void Start()
@@ -83,6 +87,8 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
         attributes = gameManager.items.GetValueOrDefault(storedItem.id),
       };
     }).ToArray();
+
+    allowUIUpdate = true;
   }
 
   private void DrawUI()
@@ -232,12 +238,15 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
       }
     }
 
-    itemInfoOverlayElement.element = selectedItemElement;
+    AddItemInfoOverlay(selectedItemElement);
+  }
+
+  private void AddItemInfoOverlay(ItemElement itemElement)
+  {
+    itemInfoOverlayElement.element = itemElement;
 
     itemInfoOverlayElement.gameObject.SetActive(true);
-    itemInfoOverlayElement.transform.SetParent(selectedItemElement.transform);
-    itemInfoOverlayElement.transform.SetAsLastSibling();
-    itemInfoOverlayElement.transform.localPosition = Vector2.zero;
+    itemInfoOverlayElement.transform.position = itemElement.gameObject.transform.position;
   }
 
 
@@ -246,24 +255,11 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   {
     if (subject.GetType() == typeof(GameManager))
     {
-      bool allowUIUpdate = false;
-      if (prevInventorySavedItems.Count != inventorySavedItems.Count)
+      if (allowUIUpdate)
       {
-        allowUIUpdate = true;
-      }
-      else
-      {
-        for (int i = 0; i < prevInventorySavedItems.Count; i++)
-        {
-          if (prevInventorySavedItems[i].quantity != inventorySavedItems[i].quantity)
-          {
-            allowUIUpdate = true;
-            break;
-          }
-        }
-      }
-
-      if (allowUIUpdate) UpdateUI();
+        UpdateUI();
+        allowUIUpdate = false;
+      } 
     }
   }
 
@@ -277,7 +273,6 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   {
     if (data.inventoryData == null) return;
     
-    prevInventorySavedItems = new(inventorySavedItems);
     inventorySavedItems = new(data.inventoryData);
 
     items = inventorySavedItems.Select((storedItem) =>
@@ -291,6 +286,8 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
     }).ToArray();
 
     totalItemElements = items.Length;
+
+    allowUIUpdate = true;
   }
   #endregion
 }
