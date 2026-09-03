@@ -60,6 +60,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
   private void Awake()
   {
+    gameManager = GameManager.Instance;
     // Initialize shop Items without price and quanitiy (Do it in Load method)
     shopItems = shopScriptable.shopItemsScriptable.Select((scriptableItem) => new Item()
     {
@@ -73,10 +74,9 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
   private void Start()
   {
-    gameManager = GameManager.Instance;
     profile = gameManager.profle;
     player = gameManager.player;
-
+  
     prevBalance = player.balance;
 
     gameManager.Attach(this);
@@ -94,31 +94,17 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     if (GameManager.Instance.Balance < shopItem.price) return;
     if (shopItem.quantity <= 0) return;
 
-    bool isPurchased = false;
-    switch (shopItem.attributes.type)
+    shopItem.quantity -= 1;
+
+    profile.AddToInventory(new()
     {
-      case ItemType.Skill:
-        isPurchased = player.skillsSet.AddSkill(shopItem.attributes.id);
-        break;
+      id = shopItem.attributes.id,
+      price = shopItem.price,
+      quantity = 1,
+    });
 
-      default:
-        break;
-    }
-
-    if (isPurchased)
-    {
-      shopItem.quantity -= 1;
-
-      profile.AddToInventory(new()
-      {
-        id = shopItem.attributes.id,
-        price = shopItem.price,
-        quantity = 1,
-      });
-
-      GameManager.Instance.Balance -= (int)shopItem.price;
-      GameManager.Instance.SaveGame();  
-    }
+    GameManager.Instance.Balance -= (int)shopItem.price;
+    GameManager.Instance.SaveGame();  
   }
 
   private void DrawUI()

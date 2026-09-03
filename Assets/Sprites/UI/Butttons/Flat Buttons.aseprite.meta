@@ -158,7 +158,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 37
+      y: 53
       width: 32
       height: 9
     spriteID: 3d82768bf12625d4b9797e429fda3003
@@ -179,7 +179,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 20
+      y: 36
       width: 32
       height: 9
     spriteID: bdc28d4a61e8c6945a9a461e21dd4f47
@@ -200,10 +200,31 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 4
+      y: 20
       width: 32
       height: 9
     spriteID: 4503c37e0f3c51f4c8f63dd51ca9e725
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: Flat Buttons_3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 1, y: 1, z: 1, w: 1}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 32
+      height: 9
+    spriteID: 6f2bcefdce8bf084daacd3436f007bcb
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -233,7 +254,7 @@ ScriptedImporter:
         x: 16
         y: 11
         width: 32
-        height: 42
+        height: 58
       spriteId: a974c49a28ce4af4b9eff734fb10751a
     linkedCells: []
     tileCells: []
@@ -292,5 +313,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 64, y: 64}
-  previousTextureSize: {x: 64, y: 64}
+  canvasSize: {x: 64, y: 96}
+  previousTextureSize: {x: 64, y: 128}

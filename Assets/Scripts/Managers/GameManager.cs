@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour, IObserverableSubject
 {
-  public Dictionary<int, ItemScriptable> items;
+  public Dictionary<int, ItemScriptable> items = new();
 
   [Header("Attributes")]
   public int difficulty = 0;

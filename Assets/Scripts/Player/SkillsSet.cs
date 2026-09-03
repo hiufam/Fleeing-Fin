@@ -12,8 +12,17 @@ public struct SkillsSaveData
 
 public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
 {
-  public List<SkillType> skills = new List<SkillType>();
+  [Header("UI")]
+  public SkillSlots skillSlots;
+
+  public List<SkillType> skills = new();
   
+  public bool ContainSkill(int i)
+  {
+    SkillType skillType = (SkillType)i;
+    return skills.Contains(skillType);
+  }
+
   public bool AddSkill(int i)
   {
     if (!Enum.IsDefined(typeof(SkillType), i)) return false;
@@ -23,6 +32,18 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
     if (skills.Contains(skillType)) return false;
     skills.Add(skillType);
 
+    return true;
+  }
+
+  public bool RemoveSkill(int type)
+  {
+    if (!Enum.IsDefined(typeof(SkillType), type)) return false;
+
+    SkillType skillType = (SkillType)type;
+    
+    if (!skills.Contains(skillType)) return false;
+    skills.Remove(skillType);
+  
     return true;
   }
 

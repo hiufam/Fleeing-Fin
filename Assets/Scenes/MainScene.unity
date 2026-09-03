@@ -17815,11 +17815,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 253656655711551398, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -6.41
+      value: 92.5
       objectReference: {fileID: 0}
     - target: {fileID: 253656655711551398, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -11.497213
+      value: 63.5
       objectReference: {fileID: 0}
     - target: {fileID: 253656655711551398, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -17836,6 +17836,42 @@ PrefabInstance:
     - target: {fileID: 2000580037285662039, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
       propertyPath: m_Name
       value: Item Info Overlay
+      objectReference: {fileID: 0}
+    - target: {fileID: 5311109609205548931, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnRemove
+      objectReference: {fileID: 0}
+    - target: {fileID: 6733171803489785224, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6733171803489785224, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6733171803489785224, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6733171803489785224, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650229260053882601, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650229260053882601, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650229260053882601, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8650229260053882601, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18780,6 +18816,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 916e6ffa8dedcfc409b5e2a7eaf30762, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillsSet
+  skillSlots: {fileID: 1449848894}
   skills: 
 --- !u!1001 &1471150532
 PrefabInstance:

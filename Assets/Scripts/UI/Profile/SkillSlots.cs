@@ -1,25 +1,37 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SkillSlots : MonoBehaviour
 {
   public ItemSlotElement[] itemSlotElements;
 
+  private GameManager gameManager;
+
   private void Awake()
   {
+    gameManager = GameManager.Instance;
     foreach (var itemSlotElement in itemSlotElements)
     {
-      itemSlotElement.onSelected += RemoveSkill;
+      itemSlotElement.onSelected += (ItemSlotElement) => RemoveSkill(ItemSlotElement.item);
     }
   }
 
-  public void RemoveSkill(ItemSlotElement itemSlotElement)
+  private void Start()
   {
-    Item item = itemSlotElement.item;
-   
+    PopulateSkillSlots(gameManager.skillsSet.skills.Select(i => (int)i).ToArray());
+  }
+
+  public void RemoveSkill(Item item)
+  {   
     if (item == null) return;
 
-    itemSlotElement.RemoveItem();
+    ItemSlotElement slot = Array.Find(itemSlotElements, (slot) => slot.item.attributes.id == item.attributes.id);
+    slot.RemoveItem();
+
+    gameManager.skillsSet.RemoveSkill(item.attributes.id);
 
     // Rearrange items in skill slots
     int emptyIndex = 0;
@@ -52,20 +64,55 @@ public class SkillSlots : MonoBehaviour
         hasEmpty = false;
       } 
     }
+
+    gameManager.SaveGame();
+  }
+
+  public void RemoveAllSkills()
+  {
+    gameManager.skillsSet.skills.Clear();
+
+    for (int i = 0; i < itemSlotElements.Length; i++)
+      itemSlotElements[i].RemoveItem();
+  }
+
+  public bool ContainSkill(Item item)
+  {
+    return itemSlotElements.Any((slotEle) => slotEle.item != null && slotEle.item.attributes.id == item.attributes.id);
   }
 
   public void AddSkill(Item item)
   {
     if (item.attributes.type != ItemType.Skill) return;
-    if (itemSlotElements.Any((slotEle) => slotEle.item != null && slotEle.item.attributes.id == item.attributes.id)) return;
+    if (ContainSkill(item)) return;
 
     foreach (var itemSlotElement in itemSlotElements)
     {
       if (itemSlotElement.item == null)
       {
+        gameManager.skillsSet.AddSkill(item.attributes.id);
         itemSlotElement.AddItem(item);
         break;
       } 
+    }
+
+    gameManager.SaveGame();
+  }
+
+  public void PopulateSkillSlots(int[] ids)
+  {
+    for (int i = 0; i < ids.Length; i++)
+    {
+      int id = ids[i];
+
+      if (i < itemSlotElements.Length)
+      {
+        ItemScriptable itemScriptable = gameManager.items.GetValueOrDefault(id);
+        itemSlotElements[i].AddItem(new Item()
+        {
+          attributes = itemScriptable,
+        });      
+      }
     }
   }
 }

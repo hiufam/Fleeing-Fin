@@ -39,12 +39,12 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   [Header("UI - Skill Slots")]
   public SkillSlots skillSlots;
 
+  public Item[] items;
 
   private bool allowUIUpdate = false;
   private int totalItemElements = 0;
   private ItemElement selectedItemElement = null;
   private List<ItemElement> itemElements = new();
-  private Item[] items;
   private Vector3 itemPlaceholderScale = new Vector3(1.2f , 1.2f, 1f);
 
   private Player player;
@@ -55,8 +55,14 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   {
     gameManager = GameManager.Instance;
   
-    itemInfoOverlayElement.onEquip += (itemElement) => skillSlots.AddSkill(itemElement.item);
     itemInfoOverlayElement.onOpenInfo += (itemElement) => itemInfoModal.Open(itemElement);
+    itemInfoOverlayElement.onEquip += (itemElement) => skillSlots.AddSkill(itemElement.item);
+    itemInfoOverlayElement.onRemove += (itemElement) => skillSlots.RemoveSkill(itemElement.item);
+    itemInfoOverlayElement.onClose += (itemEle) =>
+    {
+      if (selectedItemElement != null && (selectedItemElement.item.attributes.id == itemEle.item.attributes.id))
+        selectedItemElement.OnDeselectEvent();
+    };
   }
 
   private void Start()
@@ -255,6 +261,15 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
     itemInfoOverlayElement.gameObject.transform.SetParent(itemElement.gameObject.transform);
     itemInfoOverlayElement.transform.localPosition = Vector2.zero;    
     itemInfoOverlayElement.transform.localScale = Vector3.one;
+
+    if (skillSlots.ContainSkill(itemElement.item))
+    {
+      itemInfoOverlayElement.EnableRemoveOption();
+    }
+    else
+    {
+      itemInfoOverlayElement.EnableEquipOption();      
+    }
   }
 
   private void RemoveItemInfoOverlay()
@@ -266,14 +281,11 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
 
   public void ObserserUpdate(IObserverableSubject subject)
   {
-    if (subject.GetType() == typeof(GameManager))
+    if (allowUIUpdate)
     {
-      if (allowUIUpdate)
-      {
-        UpdateUI();
-        allowUIUpdate = false;
-      } 
-    }
+      UpdateUI();
+      allowUIUpdate = false;
+    } 
   }
 
   #region Save and Load
@@ -299,8 +311,6 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
     }).ToArray();
 
     totalItemElements = items.Length;
-
-    allowUIUpdate = true;
   }
   #endregion
 }
