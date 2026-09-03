@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 public enum SkillType
 {
@@ -16,6 +17,10 @@ public enum SkillType
 
 public class Skill : MonoBehaviour
 {
-  public SkillType skillType; 
-  public Sprite icon;
+  public bool skillActivated = false; 
+
+  public virtual SkillType SkillType {get;} 
+
+  public virtual void Activate() {}
+  public virtual void Deactivate() {}
 }

@@ -6517,7 +6517,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 1000}
   m_SizeDelta: {x: 250, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &441769688
@@ -17836,10 +17836,6 @@ PrefabInstance:
     - target: {fileID: 2000580037285662039, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
       propertyPath: m_Name
       value: Item Info Overlay
-      objectReference: {fileID: 0}
-    - target: {fileID: 5311109609205548931, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnRemove
       objectReference: {fileID: 0}
     - target: {fileID: 6733171803489785224, guid: 7223c5a07e952af47892b03faa1352fa, type: 3}
       propertyPath: m_AnchorMax.y
