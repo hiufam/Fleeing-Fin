@@ -291,6 +291,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   public void ResetGame()
   {
+    Debug.Log("General: Game reset");
+
     gameStart = false;
     mCoin = 0;
     mHeightLatest = 0f;

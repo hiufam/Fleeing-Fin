@@ -413,6 +413,7 @@ public class TerrainView : MonoBehaviour
 
   private void UpdateRemovalPosition()
   { 
+    if (!gameManager.gameStart) return;
 
     // Handle case where removal not visible after player teleported to the beginning of the loop
     if (removalShredderClone.gameObject.activeSelf)
@@ -434,6 +435,9 @@ public class TerrainView : MonoBehaviour
 
       // Debug
       // playerCheckPoint.transform.position = new Vector2(0, removalDestinationIndex * chunkRectHeight % chunkLoopMultiplier);    
+      // Debug.Log(removalAbsoluteChunkIndex.y >= removalDestinationIndex ? "true" : "false");
+      // Debug.Log(removalShredder.destination);
+      // Debug.Log(playerAbsoluteChunkIndex.y - removalAbsoluteChunkIndex.y);
 
       // Handling movement
       // If player can still see removal, not update its position
