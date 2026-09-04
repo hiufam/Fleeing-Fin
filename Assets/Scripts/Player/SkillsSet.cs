@@ -61,6 +61,10 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         ModifierComponent<AdditionalHearts>(gameObject, rule, ActivateSkill, DeactivateSkill);
         return; 
 
+      case SkillType.CoinMagnet:
+        ModifierComponent<CoinMagnet>(gameObject, rule, ActivateSkill, DeactivateSkill);
+        return; 
+
       default: 
         return;
     }

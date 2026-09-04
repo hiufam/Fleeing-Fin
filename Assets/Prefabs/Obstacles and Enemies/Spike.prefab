@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 260868614425271502}
   - component: {fileID: 1823587535512618603}
   - component: {fileID: 2822116901684821720}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,7 +120,7 @@ GameObject:
   - component: {fileID: 8174590219097971225}
   - component: {fileID: 4818632159588974413}
   - component: {fileID: -9022308355952304652}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spike
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -250,7 +250,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dedc4f6d07c5fd46b54e85f28eb73f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Script
-  active: 1
+  objectPoolName: 
+  chunkObjectActive: 1
+  chunkId:
+    x: 0
+    y: 0
   damage: 1
   disabledSprite: {fileID: 3882063179382932527, guid: 3c24d58e9bc018646ab3c2a8937fcca7, type: 3}
 --- !u!114 &-9022308355952304652

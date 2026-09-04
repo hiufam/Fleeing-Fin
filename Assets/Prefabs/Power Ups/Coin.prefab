@@ -46,7 +46,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f762696a4f2598c47bf3e0b7acdd0348, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
-  active: 1
+  objectPoolName: 
+  chunkObjectActive: 1
+  chunkId:
+    x: 0
+    y: 0
   coinParticles: {fileID: 2549278082586392781, guid: d1b9da383ade0b843b4d98f342a81468, type: 3}
   simpleAnimator: {fileID: 7330879584522801033}
 --- !u!61 &72135939991541358
@@ -62,10 +66,10 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 9
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 503
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2

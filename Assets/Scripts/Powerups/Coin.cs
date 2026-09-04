@@ -14,6 +14,8 @@ public class Coin : Powerup
   private int totalFrames;
   private ParticleSystem coinParticlesInstance;
   private GameManager gameManager;
+  private CoinMagnetField coinMagnetField =  null;
+  private Vector2 direction;
 
   public override ObjectType Type => ObjectType.Coin;
   public override PowerupType PowerupType => PowerupType.Coin;
@@ -23,6 +25,14 @@ public class Coin : Powerup
     gameManager = GameManager.Instance;
 
     totalFrames = simpleAnimator.frames.Length;
+  }
+
+  private void FixedUpdate()
+  {
+    if (coinMagnetField != null)
+    {
+      MoveToMagnet(); 
+    }
   }
 
   void OnEnable()
@@ -35,6 +45,20 @@ public class Coin : Powerup
     DisableChunkObject();
   }
 
+  public void MagnetSet(CoinMagnetField field)
+  {
+    if (coinMagnetField != null) return;
+    coinMagnetField = field;
+    RemoveFromChunk();
+  }
+
+  public void MoveToMagnet()
+  {
+    direction = (Vector2)(coinMagnetField.transform.position - transform.position).normalized;
+
+    transform.position = coinMagnetField.pullForce * Time.deltaTime * direction + (Vector2)transform.position;  
+  }
+
   public void SetupAnimator(int posX)
   {
     simpleAnimator.ResetAndPlay(Mathf.Abs(posX) % (totalFrames - 1));
@@ -43,6 +67,8 @@ public class Coin : Powerup
   public override void EnableChunkObject()
   {
     base.EnableChunkObject();
+
+    coinMagnetField = null;
   }
 
   public override void LoadData(object data)
