@@ -11,13 +11,19 @@ public class CoinMagnet : Skill
   public override void Activate()
   { 
     if (magneticField == null && !skillActivated)
+    {
+      skillActivated = true;
       CreateMagneticField();
+    }
   }
 
   public override void Deactivate()
   {
     if (magneticField != null && skillActivated)
+    {
+      skillActivated = false;
       DestroyMagneticField();
+    }
   }
 
   private void CreateMagneticField()

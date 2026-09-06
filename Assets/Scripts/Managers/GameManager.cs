@@ -286,6 +286,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     removalShredder.autoMove = true;
     aquarium.Explode(player.gameObject);
 
+    skillsSet.ActivateAllSkills();
+
     Notify();
   }
 
@@ -306,6 +308,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     aquarium.Reset();
 
     uiManager.Reset();
+
+    skillsSet.DeactivateAllSkills();
 
     LoadGame();
 

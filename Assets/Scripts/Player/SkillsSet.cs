@@ -17,6 +17,7 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
   public SkillSlots skillSlots;
 
   public List<SkillType> skills = new();
+  private List<Skill> skillComponents = new();
   
   public bool ContainSkill(int i)
   {
@@ -52,17 +53,29 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
     return true;
   }
 
+  public void ActivateAllSkills()
+  {
+    foreach (var item in skillComponents)
+      if (item != null) item.Activate();
+  }
+
+  public void DeactivateAllSkills()
+  {
+    foreach (var item in skillComponents)
+      if (item != null) item.Deactivate();
+  }
+
   // either "add" or "remove" for rule
   private void SkillComponentHelper(SkillType type, string rule)
   {
     switch (type)
     {
       case SkillType.AdditionalHearts:
-        ModifierComponent<AdditionalHearts>(gameObject, rule, ActivateSkill, DeactivateSkill);
+        ModifierComponent<AdditionalHearts>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return; 
 
       case SkillType.CoinMagnet:
-        ModifierComponent<CoinMagnet>(gameObject, rule, ActivateSkill, DeactivateSkill);
+        ModifierComponent<CoinMagnet>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return; 
 
       default: 
@@ -70,23 +83,26 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
     }
   }
 
-  private void ActivateSkill(Skill skill)
+  private void AddSkillComponent(Skill skill)
   {
-    skill.Activate();
+    skillComponents.Add(skill);
   }
 
-  private void DeactivateSkill(Skill skill)
+  private void RemoveSkillComponent(Skill skill)
   {
-    skill.Deactivate();
+    skillComponents.Remove(skill);
   }
 
-  private void ModifierComponent<T>(GameObject go, string rule, Action<T> afterAdd, Action<T> beforeRemove) where T : MonoBehaviour
+  private void ModifierComponent<T>(GameObject go, string rule, Action<T> afterAdd = null, Action<T> beforeRemove = null) where T : MonoBehaviour
   {
     if (rule == "add")
     {
-      T component = go.AddComponent<T>();
-      afterAdd?.Invoke(component);
-    }    
+      if (!go.TryGetComponent(out T existingComponent))
+      {
+        T component = go.AddComponent<T>();
+        afterAdd?.Invoke(component);
+      }
+    }
 
     if (rule == "remove")
     {
@@ -102,6 +118,7 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
   public void Load(SkillsSaveData data)
   {
     skills = data.skillTypes.ToList();
+    skills.ForEach((skill) => SkillComponentHelper(skill, "add"));
   }
 
   public void Save(ref SkillsSaveData data)
