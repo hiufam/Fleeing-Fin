@@ -82,14 +82,14 @@ public class Shredder : MonoBehaviour, IObserver
 
       Move2(origin, direction);
 
-      if (destinationCheck == DestinationCheck.Vertical && Mathf.Abs(transform.localPosition.y - destination.Value.y) < 1)
+      if (destinationCheck == DestinationCheck.Vertical && Mathf.Abs(transform.localPosition.y - destination.Value.y) < 2)
       {
         onReachDestination?.Invoke();
         destinationReached = true;
         RemoveDestination();
       }
 
-      if (destinationCheck == DestinationCheck.Horizontal && Mathf.Abs(transform.localPosition.x - destination.Value.x) < 1)
+      if (destinationCheck == DestinationCheck.Horizontal && Mathf.Abs(transform.localPosition.x - destination.Value.x) < 2)
       {
         onReachDestination?.Invoke();
         destinationReached = true;

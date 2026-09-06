@@ -25,6 +25,7 @@ public class TerrainView : MonoBehaviour
   public bool removeChunks = true;
   public int removalDestinationIndex = -15;
   public int removalHeightLoopMultiplier = 0;
+  public int removalCheckPointHeightLoopMultiplier = 0;
   public int removalPositionUpdateIgnorance = 5;
   public int deleteThreshold = 3;
   public int2 removalChunkIndex;
@@ -53,8 +54,8 @@ public class TerrainView : MonoBehaviour
   public Action<int2> onAbsoluteIndicesChange;
 
   [Header("Debugging")]
-  // public GameObject checkPointObj;
-  // public GameObject playerCheckPoint;
+  public GameObject checkPointObj;
+  public GameObject playerCheckPoint;
 
   private float chunkRectWidth;
   private float chunkRectHeight;
@@ -290,31 +291,7 @@ public class TerrainView : MonoBehaviour
       Debug.Log("Removal: Position loop reset check ");
       Debug.Log("Removal: Set removal destination and begin moving");
 
-      float heightMultiplierDiff = Mathf.Max(0, heightLoopMultiplier - removalHeightLoopMultiplier);
-      
-      int isLoop = Convert.ToInt32(loop);
-      int sameHeightMultiplier = heightMultiplierDiff == 0 ? 0 : 1; 
-      float yDestination;
-
-      if (heightMultiplierDiff == 0 && ((removalDestinationIndex + 1) % chunkLoopMultiplier == 0))
-      {
-        yDestination = 0;
-      }
-      else
-      {
-        yDestination =  
-          ((removalDestinationIndex + 0.1f) * (1 - isLoop) + 
-          (removalDestinationIndex % (chunkLoopMultiplier * (heightMultiplierDiff + 1)) + 0.1f) * isLoop)
-          * chunkRectHeight;
-      }
-
-      // Debug
-      // checkPointObj.transform.position = new Vector2(0, yDestination);
-
-      removalShredder.SetDestination(new Vector2(0, yDestination), () =>
-      {
-        Debug.Log("Removal: Destination reached");
-      });
+      SetRemovalPosition(ignoreCurrentDestionation: true);
 
       if (heightLoopMultiplier > removalHeightLoopMultiplier)
       {
@@ -433,36 +410,39 @@ public class TerrainView : MonoBehaviour
       removalDestinationIndex = prevCheckPointIndex - 1;
       removalShredder.RemoveDestination();
 
-      // Debug
-      // playerCheckPoint.transform.position = new Vector2(0, removalDestinationIndex * chunkRectHeight % chunkLoopMultiplier);    
-      // Debug.Log(removalAbsoluteChunkIndex.y >= removalDestinationIndex ? "true" : "false");
-      // Debug.Log(removalShredder.destination);
-      // Debug.Log(playerAbsoluteChunkIndex.y - removalAbsoluteChunkIndex.y);
-
-      // Handling movement
-      // If player can still see removal, not update its position
-      if (removalAbsoluteChunkIndex.y >= removalDestinationIndex) return;
-      if (removalShredder.destination != null) return;
-      if (playerAbsoluteChunkIndex.y - removalAbsoluteChunkIndex.y < removalPositionUpdateIgnorance) return;
-      
-      Debug.Log("Removal: Set removal destination and begin moving");
-
-      int isLoop = Convert.ToInt32(loop);
-      float heightMultiplierDiff = Mathf.Max(0, heightLoopMultiplier - removalHeightLoopMultiplier);
-
-      float yDestination =  
-        ((removalDestinationIndex + 0.1f) * (1 - isLoop) + 
-        (removalDestinationIndex % (chunkLoopMultiplier * (heightMultiplierDiff + 1)) + 0.1f) * isLoop)
-        * chunkRectHeight;
-      
-      // Debug
-      // checkPointObj.transform.position = new Vector2(0, yDestination);
-
-      removalShredder.SetDestination(new Vector2(0, yDestination), () =>
-      {
-        Debug.Log("Removal: Destination reached");
-      });
+      SetRemovalPosition();
     }
+  }
+
+  private void SetRemovalPosition(bool ignoreCurrentDestionation = false)
+  {
+    // Debug
+    // playerCheckPoint.transform.position = new Vector2(0, removalDestinationIndex * chunkRectHeight % chunkLoopMultiplier);    
+    // Debug.Log(removalAbsoluteChunkIndex.y >= removalDestinationIndex ? "true" : "false");
+    // Debug.Log(removalShredder.destination);
+    // Debug.Log(playerAbsoluteChunkIndex.y - removalAbsoluteChunkIndex.y);
+
+    // Handling movement
+    // If player can still see removal, not update its position
+    if (removalShredder.destination != null && !ignoreCurrentDestionation) return;
+    if (removalAbsoluteChunkIndex.y >= removalDestinationIndex) return;
+    if (playerAbsoluteChunkIndex.y - removalAbsoluteChunkIndex.y < removalPositionUpdateIgnorance) return;
+    
+    Debug.Log("Removal: Set removal destination and begin moving");
+
+    float y = removalShredder.transform.position.y;
+    float dy = (removalDestinationIndex - removalAbsoluteChunkIndex.y) * chunkRectHeight;
+    float r = y - removalChunkIndex.y * chunkRectHeight;
+    
+    float newY = removalShredder.transform.position.y + dy - r;
+
+    // Debug
+    // checkPointObj.transform.position = new Vector2(0, newY);
+
+    removalShredder.SetDestination(new Vector2(0, newY), () =>
+    {
+      Debug.Log("Removal: Destination reached");
+    });
   }
 
   private void UpdateChunks()
