@@ -201,6 +201,17 @@ public class Chunk : MonoBehaviour
     SetupObjects(data);
   }
 
+  public void Move(Vector3 newPos)
+  {
+    Vector3 pDif = newPos - transform.position;
+
+    transform.position = newPos;
+    chunkObjects.ForEach((cObj) =>
+    {
+      cObj.transform.position += pDif; 
+    });
+  }
+
   private void SetupProperties(ChunkData data = null)
   {
     if (data != null)

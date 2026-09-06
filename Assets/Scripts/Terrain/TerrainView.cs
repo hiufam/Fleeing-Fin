@@ -136,21 +136,7 @@ public class TerrainView : MonoBehaviour
     UpdateRemovalPosition();
     UpdateChunkRemoval();
     UpdateOnPlayerChunkIndicesChange();
-  
-    playerPos = playerTransform.position;
-
-    prevRemovalChunkIndex = removalChunkIndex;
-    prevPlayerChunkIndex = playerChunkIndex;
-    prevAbsolutePlayerChunkIndex = playerAbsoluteChunkIndex;
-
-    removalChunkIndex = GetRemovalPositionChunkIndices(removalTransform.position);
-    removalAbsoluteChunkIndex = GetRemovalActualPositionChunkIndices(removalChunkIndex);    
-    playerChunkIndex = GetPositionChunkIndices(playerPos);
-    playerAbsoluteChunkIndex = GetActualPositionChunkIndices(playerChunkIndex);
-  }
-
-  void FixedUpdate()
-  {
+    UpdateVariables();
   }
 
   public int2 GetPositionChunkIndices(Vector2 pos)
@@ -256,6 +242,20 @@ public class TerrainView : MonoBehaviour
 
   }
 
+  private void UpdateVariables()
+  {
+    playerPos = playerTransform.position;
+
+    prevRemovalChunkIndex = removalChunkIndex;
+    prevPlayerChunkIndex = playerChunkIndex;
+    prevAbsolutePlayerChunkIndex = playerAbsoluteChunkIndex;
+
+    removalChunkIndex = GetRemovalPositionChunkIndices(removalTransform.position);
+    removalAbsoluteChunkIndex = GetRemovalActualPositionChunkIndices(removalChunkIndex);    
+    playerChunkIndex = GetPositionChunkIndices(playerPos);
+    playerAbsoluteChunkIndex = GetActualPositionChunkIndices(playerChunkIndex);
+  }
+
   private void UpdateScenery()
   {
     if (heightLoopMultiplier == 0 && playerAbsoluteChunkIndex.y < 6)
@@ -327,7 +327,7 @@ public class TerrainView : MonoBehaviour
         removalShredderClone.gameObject.SetActive(false);
       }
 
-      GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex, removeCache: true);
+      GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex, moveChunk: true);
 
       return;
     }
@@ -359,7 +359,7 @@ public class TerrainView : MonoBehaviour
         removalShredderClone.gameObject.SetActive(false);
       }
 
-      GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex, removeCache: true);
+      GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex, moveChunk: true);
 
       return;
     }
@@ -488,7 +488,12 @@ public class TerrainView : MonoBehaviour
   }
 
   // Might need formatting instead of copy and paste, I was fucking lazy
-  private void GenerateChunkWithMuliplier(int xn, int yn, int2 indices, bool ignoreRemoval = false, bool removeCache = false)
+  private void GenerateChunkWithMuliplier(
+    int xn, int yn, int2 indices, 
+    bool ignoreRemoval = false, 
+    bool removeCache = false,
+    bool moveChunk = false
+  )
   {
     int indexX = indices.x;
     int indexY = indices.y + chunkLoopMultiplier * heightLoopMultiplier;
@@ -586,6 +591,16 @@ public class TerrainView : MonoBehaviour
           if (cachedChunk != null)
           {
             newCache[chunkCacheIndex] = cachedChunk;
+            
+            if (moveChunk)
+            {
+              Vector2 chunkPos = new Vector2(
+                newChunkIndexX * chunkPrefab.rectTransform.rect.width, 
+                relativeChunkIndexY * chunkPrefab.rectTransform.rect.height
+              );
+
+              cachedChunk.chunk.Move(chunkPos);
+            }
           }
           else // Create a new one with buffered data
           {
