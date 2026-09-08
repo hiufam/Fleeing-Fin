@@ -39,6 +39,16 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
     return true;
   }
 
+  public void DisableAll()
+  {
+    skillComponents.ForEach((c) => c.enabled = false);
+  }
+
+  public void EnableAll()
+  {
+    skillComponents.ForEach((c) => c.enabled = true);    
+  }
+
   public bool RemoveSkill(int type)
   {
     if (!Enum.IsDefined(typeof(SkillType), type)) return false;

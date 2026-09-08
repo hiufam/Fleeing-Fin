@@ -7,6 +7,22 @@ public class CoinMagnet : Skill
 
   private GameObject magneticField;
 
+  private void OnDisable()
+  {
+    if (magneticField != null && magneticField.TryGetComponent(out CoinMagnetField coinMagnetField))
+    {
+      coinMagnetField.gameObject.SetActive(false);
+    }
+  }
+
+  private void OnEnable()
+  {
+    if (magneticField != null && magneticField.TryGetComponent(out CoinMagnetField coinMagnetField))
+    {
+      coinMagnetField.gameObject.SetActive(true);
+    }
+  }
+
   // Distance between objects will not be taken into account when applied pull force
   public override void Activate()
   { 

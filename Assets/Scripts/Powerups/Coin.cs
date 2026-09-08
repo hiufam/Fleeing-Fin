@@ -9,9 +9,12 @@ public class Coin : Powerup
   [Header("Components")]
   [SerializeField] private SimpleAnimator simpleAnimator;
 
+  public CoinBundle coinBundle;
   public Action onCollected;
 
   private int totalFrames;
+  private bool isBeingPulled = false;
+  private int indexInBundle = -1;
   private ParticleSystem coinParticlesInstance;
   private GameManager gameManager;
   private CoinMagnetField coinMagnetField =  null;
@@ -29,10 +32,16 @@ public class Coin : Powerup
 
   private void FixedUpdate()
   {
-    if (coinMagnetField != null)
+    if (coinMagnetField != null && isBeingPulled)
     {
-      MoveToMagnet(); 
-    }
+      if (!coinMagnetField.gameObject.activeSelf)
+      {
+        isBeingPulled = false;
+        RemoveFromPool();
+      } 
+
+      MoveToMagnet();
+    } 
   }
 
   void OnEnable()
@@ -45,10 +54,30 @@ public class Coin : Powerup
     DisableChunkObject();
   }
 
+  public void BundleSet(CoinBundle bundle, int index)
+  {
+    coinBundle = bundle;
+    indexInBundle = index;
+  }
+
+  public void RemoveFromBundle()
+  {
+    if (coinBundle != null)
+    {
+      transform.SetParent(null);
+      coinBundle.RemoveFromBundle(indexInBundle);
+
+      indexInBundle = -1;
+    }
+  }
   public void MagnetSet(CoinMagnetField field)
   {
     if (coinMagnetField != null) return;
+
     coinMagnetField = field;
+    isBeingPulled = true;
+
+    RemoveFromBundle();
     RemoveFromChunk();
   }
 
@@ -69,6 +98,7 @@ public class Coin : Powerup
     base.EnableChunkObject();
 
     coinMagnetField = null;
+    isBeingPulled = false;
   }
 
   public override void LoadData(object data)
@@ -91,18 +121,22 @@ public class Coin : Powerup
     GameObject go = collision.gameObject;
     if (go.layer == 3)
     {
-      gameObject.SetActive(false);
       onCollected?.Invoke();
 
       SpawnCoinParticles();
       
       gameManager.ChangeCoinCount(+1);
-
-      if (Chunk != null)
+      
+      if (coinBundle == null)
       {
         RemoveFromPool();
-        RemoveFromChunk();
       }
+      else
+      {
+        gameObject.SetActive(false);
+      }
+      
+      RemoveFromChunk();
     }
   }
 

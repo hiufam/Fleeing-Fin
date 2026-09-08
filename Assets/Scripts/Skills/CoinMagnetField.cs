@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CoinMagnetField : MonoBehaviour
 {
-  public float pullForce = 20f;
+  public float pullForce = 10f;
 
   private void OnTriggerEnter2D(Collider2D collision)
   {

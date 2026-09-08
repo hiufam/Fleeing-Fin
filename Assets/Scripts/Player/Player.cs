@@ -189,6 +189,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   public void Reset()
   {
     EnablePlayerInput();
+    skillsSet.EnableAll();
 
     transform.position = originPosition;
     shotgun.transform.position = shotgunOriginPosition;
@@ -374,6 +375,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     
     Disable();
     DisablePlayerInput();
+
+    skillsSet.DisableAll();
 
     customCamera.StopFollow();
   }

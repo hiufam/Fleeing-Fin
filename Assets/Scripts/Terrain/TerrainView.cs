@@ -93,19 +93,33 @@ public class TerrainView : MonoBehaviour
     }
   }
 
+  private void Awake()
+  {
+    gameManager = GameManager.Instance;
+
+    objectsManager = gameManager.chunkObjectsManager;
+
+    // Initialize pools of chunk objects
+    foreach (var item in objectsManager.items)
+    {
+      if (chunkObjectsPools.ContainsKey(item.objectType)) continue;
+
+      ChunkObjectsPool chunkObjectsPool = new(item.prefab);
+      chunkObjectsPools.Add(item.objectType, chunkObjectsPool);
+    }
+  }
+
 
   void Start()
   {
     player = Player.GetPlayers()[0];
 
     challengeManager = ChallengeManager.Instance;
-    gameManager = GameManager.Instance;
 
     chunkRectWidth = chunkPrefab.rectTransform.rect.width;
     chunkRectHeight = chunkPrefab.rectTransform.rect.height;
 
     maxLoopHeight = chunkLoopMultiplier * chunkPrefab.chunkHeight;
-    objectsManager = gameManager.chunkObjectsManager;
 
     playerTransform = player.transform;
     playerPos = playerTransform.position;
@@ -117,15 +131,6 @@ public class TerrainView : MonoBehaviour
 
     // chunksCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
     chunksCache = new ChunkCache[chunkWidth * chunkHeight];
-
-    // Initialize pools of chunk objects
-    foreach (var item in objectsManager.items)
-    {
-      if (chunkObjectsPools.ContainsKey(item.objectType)) continue;
-
-      ChunkObjectsPool chunkObjectsPool = new(item.prefab);
-      chunkObjectsPools.Add(item.objectType, chunkObjectsPool);
-    }
   }
 
   void Update()
