@@ -32,7 +32,7 @@ public class EMPField : Skill
     if (fieldRange != null)
     {
       fieldRange.DeactivateField();
-      Destroy(fieldRange);      
+      Destroy(fieldRange.gameObject);      
     }
   }
 }
