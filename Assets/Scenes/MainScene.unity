@@ -7397,7 +7397,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 22.5
+  orthographic size: 15
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -27802,6 +27802,7 @@ MonoBehaviour:
   profle: {fileID: 441769694}
   removalShredder: {fileID: 1409241826}
   aquarium: {fileID: 1584273261}
+  EMPFieldRangePrefab: {fileID: 3603225806259919682, guid: 146e9714e7681ad42a7ea0ade7b64f8f, type: 3}
   chunkDifficulty: 0
   chunkDifficultyScriptable: {fileID: 11400000, guid: 489a4dc675b562f4fa9e333ec1b4ad22, type: 2}
   rocketsSpawnerDifficulty: 0

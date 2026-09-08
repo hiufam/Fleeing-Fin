@@ -21,6 +21,12 @@ public class Skill : MonoBehaviour
 
   public virtual SkillType SkillType {get;} 
 
-  public virtual void Activate() {}
-  public virtual void Deactivate() {}
+  public virtual void Activate()
+  {
+    skillActivated = true;
+  }
+  public virtual void Deactivate()
+  {
+    skillActivated = false;
+  }
 }

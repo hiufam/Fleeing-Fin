@@ -16,7 +16,8 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
   [Header("UI")]
   public SkillSlots skillSlots;
 
-  public List<SkillType> skills = new();
+  [Header("Attributes")]
+  public List<SkillType> skills = new();    
   private List<Skill> skillComponents = new();
   
   public bool ContainSkill(int i)
@@ -86,6 +87,10 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
 
       case SkillType.CoinMagnet:
         ModifierComponent<CoinMagnet>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        return; 
+
+      case SkillType.EMPField:
+        ModifierComponent<EMPField>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return; 
 
       default: 

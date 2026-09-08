@@ -22,6 +22,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public Shredder removalShredder;
   public Aquarium aquarium;
 
+  [Header("Skill Prefabs")]
+  public EMPFieldRange EMPFieldRangePrefab;
+
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;
   public ChunkDifficultyScriptable chunkDifficultyScriptable;
