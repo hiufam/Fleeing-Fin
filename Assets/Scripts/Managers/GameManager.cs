@@ -348,7 +348,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   public double GetHeightCount()
   {
-    mHeightLatest = playerTransform.position.y;
+    mHeightLatest = playerTransform.position.y + terrainView.heightLoopMultiplier * (12 * 8325); // WARNING: lazy if have time refactor this shit
     return mHeightLatest;
   }
 
