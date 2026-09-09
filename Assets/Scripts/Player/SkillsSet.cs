@@ -96,6 +96,11 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
       case SkillType.AdditionalShields:
         ModifierComponent<AdditionalShields>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return;
+
+      case SkillType.CheckpointShield:
+        ModifierComponent<CheckpointShield>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        return;
+ 
  
       default: 
         return;
