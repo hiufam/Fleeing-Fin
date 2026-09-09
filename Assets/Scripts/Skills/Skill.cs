@@ -1,14 +1,15 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
+// BIG WARNING: This is very prone to mistake if mismatched id (Recommendation, make a dic)
 public enum SkillType
 {
   AdditionalHearts,
   AdditionalShields,
   CheckpointShield,
   CoinMagnet,
-  DestructiveBullet,
   DamageNuke,
+  DestructiveBullet,
   DoubleCoin,
   EMPField,
   RocketJammer,

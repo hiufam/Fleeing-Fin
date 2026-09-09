@@ -101,6 +101,9 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         ModifierComponent<CheckpointShield>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return;
  
+      case SkillType.DestructiveBullet:
+        ModifierComponent<DestructiveBullet>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        return;
  
       default: 
         return;

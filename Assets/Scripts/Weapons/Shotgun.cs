@@ -19,7 +19,7 @@ public class Shotgun : Weapon
   public float mainCoolDown = 0.5f;
   public float knockbackForce = 200.0f;
   public int bulletsCount = 1;
-  public Projectile bulletPrefab;
+  public Bullet bulletPrefab;
   public float shotSpread = 0f;
 
   [Header("Alt Usage Attributes")]
@@ -57,7 +57,7 @@ public class Shotgun : Weapon
     UpdateMuzzleFlashTimer();
   }
 
-  public void UseMain(Vector2 direction, GameObject origin, Action onUse)
+  public void UseMain(Vector2 direction, GameObject origin, Action onUse, bool dealDamage = false)
   {
     if (mainNextUseTimeStamp > Time.time) return;
     StartMuzzleFlash();
@@ -78,10 +78,11 @@ public class Shotgun : Weapon
         Vector2 spawnPosition = new Vector2(projectileSpawnPosition.position.x, projectileSpawnPosition.position.y + spawnOffset);
 
         // Projectile projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
-        Projectile projectile = bulletPool.Get();
+        Bullet projectile = (Bullet)bulletPool.Get();
         projectile.pool = bulletPool;
         projectile.transform.position = spawnPosition;
-
+        projectile.ToggleDamageBox(dealDamage);
+        
         // Set projectile origin
         projectile.origin = origin;
 

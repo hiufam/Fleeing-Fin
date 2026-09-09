@@ -56,6 +56,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   private bool gameStart = false;
   private bool gamePaused = false;
   private bool wasWindowUnfocused = false;
+  private bool dealDamageWithShotgun = false;
   private float movementX;
   private float movementY;
   private float bgDrag = 0.01f;
@@ -310,7 +311,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     {
       Vector2 forceVector = -1 * shotgun.knockbackForce * lookVector;
       rb.AddForce(forceVector);
-    });
+    }, dealDamage: dealDamageWithShotgun);
   }
 
   // Secondary use. Apply no knockback
@@ -363,6 +364,10 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
       weaponSpriteRenderer.sortingLayerName = "Player";
       weaponSpriteRenderer.sortingOrder = 2;
     }
+
+    dealDamageWithShotgun = skillsSet.ContainSkill((int)SkillType.DestructiveBullet);
+
+    Debug.Log(dealDamageWithShotgun);
 
     EquipWeapon(shotgun);
     EquipWeapon(altWeapon);
