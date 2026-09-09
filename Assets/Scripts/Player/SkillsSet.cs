@@ -26,6 +26,12 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
     return skills.Contains(skillType);
   }
 
+  public bool FindSkillComponent<T>(SkillType type, out T com) where T : Skill
+  {
+    com = (T)skillComponents.Find((i) => i.SkillType == type);
+    return com != null;
+  }
+
   public bool AddSkill(int i)
   {
     if (!Enum.IsDefined(typeof(SkillType), i)) return false;
@@ -104,7 +110,11 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
       case SkillType.DestructiveBullet:
         ModifierComponent<DestructiveBullet>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return;
- 
+
+      case SkillType.DamageNuke:
+        ModifierComponent<DamageNuke>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        return;
+      
       default: 
         return;
     }

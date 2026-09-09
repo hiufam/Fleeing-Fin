@@ -24,6 +24,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   [SerializeField] private float damageFreezeTime = 0.2f;
   public Vector2 originPosition;
   public Vector2 shotgunOriginPosition;
+  public bool dealDamageWithShotgun = false;
   public float speed = 1;
 
   [Header("Items")]
@@ -56,7 +57,6 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   private bool gameStart = false;
   private bool gamePaused = false;
   private bool wasWindowUnfocused = false;
-  private bool dealDamageWithShotgun = false;
   private float movementX;
   private float movementY;
   private float bgDrag = 0.01f;
@@ -351,8 +351,19 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     else shieldBubble.Disable();
   }
 
+  private void InitializeSkillsResources()
+  {
+    if (skillsSet.FindSkillComponent(SkillType.DestructiveBullet, out DestructiveBullet skill1))
+      skill1.Initialize(this);
+
+    if (skillsSet.FindSkillComponent(SkillType.DamageNuke, out DamageNuke skill2))
+      skill2.Initialize(this);
+  }
+
   private void StartGame()
   {
+    InitializeSkillsResources();
+
     gameManager.StartGame();
     shockwave.CallShockWave();
 
@@ -364,10 +375,6 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
       weaponSpriteRenderer.sortingLayerName = "Player";
       weaponSpriteRenderer.sortingOrder = 2;
     }
-
-    dealDamageWithShotgun = skillsSet.ContainSkill((int)SkillType.DestructiveBullet);
-
-    Debug.Log(dealDamageWithShotgun);
 
     EquipWeapon(shotgun);
     EquipWeapon(altWeapon);
