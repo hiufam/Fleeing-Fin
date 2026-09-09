@@ -93,6 +93,10 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         ModifierComponent<EMPField>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return; 
 
+      case SkillType.AdditionalShields:
+        ModifierComponent<AdditionalShields>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        return;
+ 
       default: 
         return;
     }
