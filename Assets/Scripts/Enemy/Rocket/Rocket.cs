@@ -141,6 +141,8 @@ public class Rocket : Enemy, ICleanable
     animator.enabled = false;
     transform.rotation = Quaternion.identity;
     dischargeSprite.gameObject.SetActive(false);
+
+    trailsParticles.transform.SetParent(transform);
     trailsParticles.Stop();
   }
 
