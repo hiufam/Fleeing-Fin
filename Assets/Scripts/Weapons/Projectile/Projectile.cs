@@ -31,7 +31,7 @@ public abstract class Projectile : MonoBehaviour
   {
     projectileLifeTimeTimer += Time.deltaTime;
 
-    if (projectileLifeTimeTimer >= projectileLifeTime)
+    if (projectileLifeTimeTimer >= projectileLifeTime && gameObject.activeSelf)
     {
       // Destroy(gameObject);
       pool.Release(this);

@@ -26,12 +26,12 @@ public class Bullet : Projectile
   private void OnTriggerEnter2D(Collider2D collision)
   {
     GameObject collidedGameObj = collision.gameObject;
-    pool.Release(this);
+
+    if (gameObject.activeSelf)
+      pool.Release(this);
 
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
-    {
       healthComponent.AffectHealth(-damage);
-    }
   }
 
   public void ToggleDamageBox(bool toggle = true)
