@@ -158,6 +158,7 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
 
   private void RemoveSkillComponent(Skill skill)
   {
+    skill.Deactivate();
     skillComponents.Remove(skill);
   }
 
