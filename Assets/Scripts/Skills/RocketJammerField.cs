@@ -3,7 +3,7 @@ using UnityEngine;
 public class RocketJammerField : MonoBehaviour
 {
   private Collider2D col;
-  public float occurrenceChance = 0.25f;
+  public float occurrenceChance = 0.01f;
 
   private void Awake()
   {
@@ -13,16 +13,14 @@ public class RocketJammerField : MonoBehaviour
 
   private void OnTriggerEnter2D(Collider2D collision)
   {
-    float chance = Random.value;
-      
-    if (chance <= occurrenceChance) return;
-
-    GameObject go = collision.gameObject;
-
-    if (go.TryGetComponent(out Rocket rocket))
+    if (collision.TryGetComponent(out Rocket rocket))
     {
+      float chance = Random.value;
+  
       if (!rocket.IsActivate || rocket.isJammed) return;      
-      rocket.Jammed();
+      
+      if (chance <= occurrenceChance)
+        rocket.Jammed();
     }
   }
 

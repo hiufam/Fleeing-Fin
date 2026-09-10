@@ -43,6 +43,9 @@ public class ChallengeManager : MonoBehaviour, IObserver
   [Header("Other")]
   public EnemeyObjectPool enemeyObjectPool;
 
+  [Header("Debug")]
+  public float generateTimerDebug;
+
   private bool gameStart = false;
   private int challengeZoneYLocalMaxStartIndex;
   private int challengeZoneYStartIndex;
@@ -160,6 +163,8 @@ public class ChallengeManager : MonoBehaviour, IObserver
     while (elapsedTime < generateTimer)
     {
       elapsedTime += Time.deltaTime;
+      generateTimerDebug = elapsedTime;
+
       yield return null;
     }
     GenerateChallenge(playerAbsoluteChunkInduces.y);

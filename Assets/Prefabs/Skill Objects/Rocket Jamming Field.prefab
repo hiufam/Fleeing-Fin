@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b45ddfa801fc254cb576f9eab828c2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketJammerField
+  occurrenceChance: 0.2
 --- !u!58 &3348458899794000869
 CircleCollider2D:
   m_ObjectHideFlags: 0

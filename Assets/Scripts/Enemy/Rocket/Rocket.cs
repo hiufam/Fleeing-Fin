@@ -36,6 +36,8 @@ public class Rocket : Enemy, ICleanable
   
 
   private float lifeTimer = 0f;
+  private Vector2 trailLocalPos = new Vector2(-0.5f, 0);
+  private Vector3 trailLocalRot = new Vector3(0, 0, 180);
   private RocketPool rocketPool;
   private Rigidbody2D rb;
   private ParticleSystem debrisParticlesInstance;
@@ -119,7 +121,7 @@ public class Rocket : Enemy, ICleanable
     isJammed = true;
 
     rb.gravityScale = 1f;
-    rb.AddTorque((direction + Vector2.down).x * -200f);
+    rb.AddTorque(UnityEngine.Random.value > 0.5f ? 200f : -200f);
 
     dischargeSprite.gameObject.SetActive(false);
     trailsParticles.transform.SetParent(null);
@@ -143,6 +145,7 @@ public class Rocket : Enemy, ICleanable
     dischargeSprite.gameObject.SetActive(false);
 
     trailsParticles.transform.SetParent(transform);
+    trailsParticles.transform.localPosition = trailLocalPos;
     trailsParticles.Stop();
   }
 
