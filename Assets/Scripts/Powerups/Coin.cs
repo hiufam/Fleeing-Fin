@@ -119,13 +119,14 @@ public class Coin : Powerup
   void OnTriggerEnter2D(Collider2D collision)
   {
     GameObject go = collision.gameObject;
-    if (go.layer == 3)
+    if (go.TryGetComponent(out Player player))
     {
       onCollected?.Invoke();
 
       SpawnCoinParticles();
       
-      gameManager.ChangeCoinCount(+1);
+      int coinCount = player.doubleCoinWhenCollect ? 2 : 1;
+      gameManager.ChangeCoinCount(coinCount);
       
       if (coinBundle == null)
       {
@@ -136,7 +137,7 @@ public class Coin : Powerup
         gameObject.SetActive(false);
       }
       
-      RemoveFromChunk();
+      RemoveFromChunk();      
     }
   }
 

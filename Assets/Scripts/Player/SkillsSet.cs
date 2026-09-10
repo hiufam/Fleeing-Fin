@@ -19,7 +19,16 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
   [Header("Attributes")]
   public List<SkillType> skills = new();    
   private List<Skill> skillComponents = new();
-  
+
+  private Player player;
+
+
+  public void Awake()
+  {
+    player = GetComponent<Player>();
+  }
+
+
   public bool ContainSkill(int i)
   {
     SkillType skillType = (SkillType)i;
@@ -108,11 +117,33 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         return;
  
       case SkillType.DestructiveBullet:
-        ModifierComponent<DestructiveBullet>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        ModifierComponent<DestructiveBullet>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          },
+          RemoveSkillComponent
+        );
         return;
 
       case SkillType.DamageNuke:
-        ModifierComponent<DamageNuke>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        ModifierComponent<DamageNuke>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          }, 
+          RemoveSkillComponent
+        );
+        return;
+
+      case SkillType.DoubleCoin:
+        ModifierComponent<DoubleCoin>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          },
+           RemoveSkillComponent
+        );
         return;
       
       default: 

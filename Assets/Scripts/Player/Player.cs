@@ -25,6 +25,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   public Vector2 originPosition;
   public Vector2 shotgunOriginPosition;
   public bool dealDamageWithShotgun = false;
+  public bool doubleCoinWhenCollect = false;
   public float speed = 1;
 
   [Header("Items")]
@@ -351,19 +352,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     else shieldBubble.Disable();
   }
 
-  private void InitializeSkillsResources()
-  {
-    if (skillsSet.FindSkillComponent(SkillType.DestructiveBullet, out DestructiveBullet skill1))
-      skill1.Initialize(this);
-
-    if (skillsSet.FindSkillComponent(SkillType.DamageNuke, out DamageNuke skill2))
-      skill2.Initialize(this);
-  }
-
   private void StartGame()
   {
-    InitializeSkillsResources();
-
     gameManager.StartGame();
     shockwave.CallShockWave();
 
