@@ -3,7 +3,7 @@ using UnityEngine;
 public class RocketJammerField : MonoBehaviour
 {
   private Collider2D col;
-  public float occurrenceChance = 0.01f;
+  public float occurrenceChance = 0.25f;
 
   private void Awake()
   {
