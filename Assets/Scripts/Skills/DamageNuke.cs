@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using UnityEngine;
 
 public class DamageNuke : Skill
@@ -21,6 +22,11 @@ public class DamageNuke : Skill
     {
       healthComponent.OnHealthLose += AttachFunc;
     }
+
+    if (player.TryGetComponent(out ShieldComponent shieldComponent))
+    {
+      shieldComponent.OnShieldLose += AttachFuncDefend;
+    }
   }
 
   public override void Deactivate()
@@ -30,6 +36,11 @@ public class DamageNuke : Skill
     if (player.TryGetComponent(out HealthComponent healthComponent))
     {
       healthComponent.OnHealthLose -= AttachFunc;
+    }
+ 
+    if (player.TryGetComponent(out ShieldComponent shieldComponent))
+    {
+      shieldComponent.OnShieldLose -= AttachFuncDefend;
     }
   }
 
@@ -42,5 +53,16 @@ public class DamageNuke : Skill
       if (chance <= occurrenceChance)
         player.shockwave.CallShockWave();
     }
+  }
+
+  private void AttachFuncDefend(GameObject go)
+  {
+    if (player.TryGetComponent(out ShieldComponent scp) && scp.shield > 0)
+    {
+      float chance = Random.value;
+      
+      if (chance <= occurrenceChance)
+        player.shockwave.CallShockWave();
+    } 
   }
 }
