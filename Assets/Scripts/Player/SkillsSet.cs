@@ -145,7 +145,11 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
            RemoveSkillComponent
         );
         return;
-      
+ 
+      case SkillType.RocketJammer:
+        ModifierComponent<RocketJammer>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        return;
+
       default: 
         return;
     }

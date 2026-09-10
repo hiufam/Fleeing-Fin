@@ -25,7 +25,7 @@ public class RocketLaunchPad : Enemy
 
   public Action onDespawn;
 
-  private Vector2 rocketInitPosition = new Vector2(-1, -1);
+  // private Vector2 rocketInitPosition = new Vector2(-1, -1);
   private Rocket rocket;
   private Vector2 direction;
   private Vector2 lookDirection;
@@ -152,7 +152,7 @@ public class RocketLaunchPad : Enemy
 
     rocket = poolRocket;
     rocket.transform.SetParent(holder.transform);
-    rocket.transform.localPosition = rocketInitPosition; 
+    rocket.transform.localPosition = Vector2.zero; 
 
     rocket.Setup(this);
     rocket.onDestruct = () => rocketPool.pool.Release(poolRocket);

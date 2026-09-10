@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 [Serializable]
@@ -19,6 +20,7 @@ public class Rocket : Enemy, ICleanable
   [SerializeField] private ParticleSystem explosionParticles;
   [SerializeField] private ParticleSystem debrisParticles;
   [SerializeField] private ParticleSystem trailsParticles;
+  [SerializeField] private ParticleSystem electricSparkParticles;
 
   [Header("Object")]
   [SerializeField] private SpriteRenderer dischargeSprite;
@@ -27,6 +29,7 @@ public class Rocket : Enemy, ICleanable
   public float speed = 2f;
   public float lifeDuration = 2f;
   public bool IsActivate = false;
+  public bool isJammed = false;
   public RocketLaunchPad rocketLaunchPad;
   public Vector2 direction = Vector2.right;
   public Action onDestruct;
@@ -34,11 +37,18 @@ public class Rocket : Enemy, ICleanable
 
   private float lifeTimer = 0f;
   private RocketPool rocketPool;
+  private Rigidbody2D rb;
   private ParticleSystem debrisParticlesInstance;
   private ParticleSystem explosionParticlesInstance;
+  private ParticleSystem electricSparkParticlesInstance;
 
   
   public override EnemyType Type => EnemyType.Rocket;
+
+  private void Awake()
+  {
+    rb = GetComponent<Rigidbody2D>();
+  }
 
   private void Start()
   {
@@ -72,6 +82,8 @@ public class Rocket : Enemy, ICleanable
 
   private void OnTriggerEnter2D(Collider2D collision)
   {
+    if (collision.gameObject.layer == 0) return; // default layer
+
     Destruct();
     Hit(collision.gameObject);
   }
@@ -99,9 +111,30 @@ public class Rocket : Enemy, ICleanable
     rocketPool.pool.Release(this);
   }
 
+  public void Jammed()
+  {
+    if (isJammed) return;
+
+    IsActivate = false;
+    isJammed = true;
+
+    rb.gravityScale = 1f;
+    rb.AddTorque((direction + Vector2.down).x * -200f);
+
+    dischargeSprite.gameObject.SetActive(false);
+    trailsParticles.transform.SetParent(null);
+    trailsParticles.Stop();
+
+    SpawnElectricSparkParticles();
+    StartCoroutine(DestructAfterJammed());
+  }
+
   private void Init()
   {
+    isJammed = false;
     IsActivate = false;
+
+    rb.gravityScale = 0f;
 
     lifeTimer = 0f; 
 
@@ -109,6 +142,19 @@ public class Rocket : Enemy, ICleanable
     transform.rotation = Quaternion.identity;
     dischargeSprite.gameObject.SetActive(false);
     trailsParticles.Stop();
+  }
+
+  private IEnumerator DestructAfterJammed(float delay = 1f)
+  {
+    float elapsedTime = 0f;
+
+    while (elapsedTime < delay)
+    {
+      elapsedTime += Time.deltaTime;
+      yield return null;
+    }
+
+    Destruct();
   }
 
   private void Destruct()
@@ -126,7 +172,7 @@ public class Rocket : Enemy, ICleanable
 
   private void Hit(GameObject gameObject)
   {
-    if (gameObject.TryGetComponent(out HealthComponent healthComponent))
+    if (gameObject.TryGetComponent(out HealthComponent healthComponent) && !isJammed)
     {
       healthComponent.AffectHealth(-damage, this.gameObject);
     }
@@ -140,5 +186,10 @@ public class Rocket : Enemy, ICleanable
   private void SpawnDebisParticles()
   {
     debrisParticlesInstance = Instantiate(debrisParticles, transform.position, Quaternion.identity);
+  }
+
+  private void SpawnElectricSparkParticles()
+  {
+    electricSparkParticlesInstance = Instantiate(electricSparkParticles, transform.position, Quaternion.identity);
   }
 } 

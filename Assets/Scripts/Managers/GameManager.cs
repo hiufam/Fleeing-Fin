@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   [Header("Skill Prefabs")]
   public EMPFieldRange EMPFieldRangePrefab;
+  public RocketJammerField RocketJammerFieldPrefab;
 
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;

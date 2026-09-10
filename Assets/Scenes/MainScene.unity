@@ -17604,7 +17604,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!50 &1409241822
 Rigidbody2D:
   serializedVersion: 5
@@ -18536,6 +18536,8 @@ MonoBehaviour:
   damageFreezeTime: 0.15
   originPosition: {x: 6, y: 6}
   shotgunOriginPosition: {x: 6, y: 10.71}
+  dealDamageWithShotgun: 0
+  doubleCoinWhenCollect: 0
   speed: 36
   shieldBubble: {fileID: 1853616178}
   shockwave: {fileID: 323199550}
@@ -27803,6 +27805,7 @@ MonoBehaviour:
   removalShredder: {fileID: 1409241826}
   aquarium: {fileID: 1584273261}
   EMPFieldRangePrefab: {fileID: 3603225806259919682, guid: 146e9714e7681ad42a7ea0ade7b64f8f, type: 3}
+  RocketJammerFieldPrefab: {fileID: -686120765979044827, guid: 371284b3638efdd49913a6e1d9197446, type: 3}
   chunkDifficulty: 0
   chunkDifficultyScriptable: {fileID: 11400000, guid: 489a4dc675b562f4fa9e333ec1b4ad22, type: 2}
   rocketsSpawnerDifficulty: 0
@@ -27870,7 +27873,7 @@ MonoBehaviour:
   difficulty:
     sideRockets: 0
     obstaclesSpawnChance: 0
-    overrideObjectsDensityScale: 0
+    overrideObjectsDensityScale: 1
     obstacles: 
   challengeTime: 20
   timeBetweenChanllengeItems: 1
@@ -27960,7 +27963,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f47f068d276faba4d874b385c592f5ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketsSpawnerManager
-  running: 1
+  running: 0
   isSpawning: 0
   duration: 15
   intervalBetweenSpawners: 60

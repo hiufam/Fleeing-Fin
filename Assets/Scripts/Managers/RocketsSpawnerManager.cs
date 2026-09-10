@@ -65,8 +65,6 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
   public void Halt()
   {
     running = false;
-    spawnerDurationTimer = 0f;
-    rocketLaunchPadSpawner.isSpawning = false;
   }
 
   public void Begin()
@@ -134,7 +132,22 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
     GameManager gameManager = (GameManager)subject;
     gameStart = gameManager.gameStart;
 
-    if (gameStart == false) Halt();
-    else Restart();
+    if ((!gameManager.gameStart || gameManager.gamePaused) && running)
+    {
+      Halt();
+      return;
+    } 
+    
+    if (!gameManager.gamePaused && gameManager.gameStart && !running)
+    {
+      Begin();
+      return;
+    }
+
+    if (!gameManager.gameStart && !gameManager.gamePaused && !running)
+    {
+      Reset();
+      return;
+    }
   }
 } 
