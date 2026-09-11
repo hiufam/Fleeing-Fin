@@ -23,6 +23,7 @@ public class ItemSlotElement : MonoBehaviour, IPointerDownHandler, IPointerEnter
 
     itemImageDisplay.enabled = true;
     itemImageDisplay.sprite = item.attributes.icon;
+    itemImageDisplay.SetNativeSize();
   }
 
   public void RemoveItem()

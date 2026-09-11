@@ -47,6 +47,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
   public TextMeshProUGUI balanceText;
   
   private int prevBalance = 0;
+  private int itemFramesCount = 20;
 
   private Color transparent = new Color(0, 0, 0, 0);
   private Item[] shopItems;
@@ -69,7 +70,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       attributes = scriptableItem.item,
     }).ToArray();
 
-    itemFrames = new ItemElement[shopItems.Length];
+    itemFrames = new ItemElement[itemFramesCount];
   }
 
   private void Start()
@@ -109,9 +110,16 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
   private void DrawUI()
   {
-    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemFramePrefab, itemFrames);
+    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemFramePrefab, itemFrames, 
+      itemsTotal: itemFramesCount, 
+      OnCreateScrollItem: (index, itemFrame) => itemFrame.SetDefault()
+    );
+
     DrawItems();
     DrawStats();
+
+    if (scrollRect.TryGetComponent(out ScrollRect scrollRectCom))
+      scrollRectCom.verticalNormalizedPosition = 1;
 
     AddUIEvents();
   }
@@ -156,6 +164,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       if (shopItem.element == null)
       {
         ItemElement itemFrame = itemFrames[i];
+        itemFrame.isSelectable = true;
 
         GameObject itemPlaceholder = Instantiate(itemPlaceholderPrefab, Vector2.zero, Quaternion.identity);
         
@@ -186,10 +195,10 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     T itemPrefab, 
     T[] itemsArray,
     Action<int, T> OnCreateScrollItem = null,
-    int itemsPerRow = 5
+    int itemsPerRow = 5,
+    int itemsTotal = 25
   ) where T : MonoBehaviour
   {
-    int itemsTotal = itemsArray.Length;
     int itemRowHeight = 36;
     int paddingBetweenRow = 4;
 
@@ -227,16 +236,16 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
         item.transform.SetParent(itemsRow.transform);
         item.transform.localScale = Vector3.one;
 
-        // itemFrames[i] = itemFrame;
         itemsArray[i] = item;
         OnCreateScrollItem?.Invoke(i, item);
       }
     }
 
+    // Scroll to top by default
     scrollbar.value = 1;
-    
+
     RectTransform rectTransform = scrollContent;
-    float height = (itemRowHeight + paddingBetweenRow) * ((int)Mathf.Ceil(itemsTotal / itemsPerRow));
+    float height = (itemRowHeight + paddingBetweenRow) * ((int)Mathf.Ceil(itemsTotal / (float)itemsPerRow));
 
     rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, Math.Max(height, scrollRect.rect.size.y));
     // rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, height);
@@ -249,6 +258,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
     itemImage.sprite = shopItem.attributes.icon;
     itemImage.color = Color.white;
+    itemImage.SetNativeSize();
 
     itemDescription.text = shopItem.attributes.description;
 
@@ -266,6 +276,8 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
       itemImage.sprite = shopItem.attributes.icon;
       itemImage.color = Color.white;
+      itemImage.SetNativeSize();
+
       itemDescription.text = shopItem.attributes.description;
     }
     else
@@ -296,6 +308,8 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
     itemImage.sprite = shopItem.attributes.icon;
     itemImage.color = Color.white;
+    itemImage.SetNativeSize();
+
     itemDescription.text = shopItem.attributes.description;
   }
 

@@ -7,6 +7,7 @@ public class ItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
 {
   [Header("Attributes")]
   public bool isSelected = false;
+  public bool isSelectable = true;
   public Item item;
   
   [Header("UI")]
@@ -28,6 +29,13 @@ public class ItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
     this.item = item;
   }
 
+  public void SetDefault()
+  {
+    isSelectable = false;
+    isSelectable = false;
+    soldOutOverlay.SetActive(false);
+  }
+
   public void SetQuantityAvailablity(bool has)
   {
     if (has)
@@ -43,19 +51,24 @@ public class ItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
 
   public void OnPointerEnterEvent()
   {
+    if (!isSelectable) return;
+
     frame.color = Color.yellow;
     onItemHighlighted?.Invoke(this);
   }
 
   public void OnPointerExitEvent()
   {
-    if (isSelected) return;
+    if (isSelected || !isSelectable) return;
+
     frame.color = Color.white;    
     onItemUnhighlighed?.Invoke(this);
   }
 
   public void OnSelectEvent()
   {
+    if (!isSelectable) return;
+
     Select();
     onItemSelected?.Invoke(this);
   }
