@@ -14,6 +14,8 @@ public enum SkillType
   EMPField,
   RocketJammer,
   SlowFalling,
+  Fishmael,
+  DeepseaHuntressHeadpiece,
 }
 
 public class Skill : MonoBehaviour

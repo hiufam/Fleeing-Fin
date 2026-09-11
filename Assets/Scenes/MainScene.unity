@@ -16642,6 +16642,7 @@ MonoBehaviour:
   maxInterval: 1
   minInterval: 0.5
   distanceTolerance: 2
+  teleportDistance: 50
   debugForce: 0
   debugInterval: 0
 --- !u!50 &1218798647

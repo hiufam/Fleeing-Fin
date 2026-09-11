@@ -16,4 +16,5 @@ public class ItemScriptable : ScriptableObject
   public Sprite icon;
   public GameObject prefab;
   public string description;
+  public string title;
 }
