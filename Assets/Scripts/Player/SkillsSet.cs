@@ -150,6 +150,16 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         ModifierComponent<RocketJammer>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return;
 
+      case SkillType.SlowFalling:
+        ModifierComponent<SlowFalling>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          },
+           RemoveSkillComponent
+        );
+        return;
+
       default: 
         return;
     }
