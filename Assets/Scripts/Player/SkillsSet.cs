@@ -160,6 +160,16 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         );
         return;
 
+      case SkillType.Fishmael:
+        ModifierComponent<FishmaelS>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          },
+           RemoveSkillComponent
+        );
+        return;
+
       default: 
         return;
     }
