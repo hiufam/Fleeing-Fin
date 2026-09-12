@@ -26,10 +26,21 @@ public class Skill : MonoBehaviour
 
   public virtual void Activate()
   {
+    if (skillActivated)
+    {
+      Debug.Log("Skill " + gameObject.name + " is already activated");
+      return;
+    }
+ 
     skillActivated = true;
   }
   public virtual void Deactivate()
   {
+    if (!skillActivated)
+    {
+      Debug.Log("Skill " + gameObject.name + " is already deactivated");
+      return;
+    } 
     skillActivated = false;
   }
 }

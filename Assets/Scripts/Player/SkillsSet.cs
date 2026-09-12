@@ -170,6 +170,10 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         );
         return;
 
+      case SkillType.DeepseaHuntressHeadpiece:
+        ModifierComponent<DeepseaHuntressHeadpiece>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        return;
+
       default: 
         return;
     }
