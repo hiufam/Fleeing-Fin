@@ -24,8 +24,6 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   [SerializeField] private float damageFreezeTime = 0.2f;
   public Vector2 originPosition;
   public Vector2 shotgunOriginPosition;
-  public bool dealDamageWithShotgun = false;
-  public bool doubleCoinWhenCollect = false;
   public float speed = 1;
 
   [Header("Items")]
@@ -312,7 +310,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     {
       Vector2 forceVector = -1 * shotgun.knockbackForce * lookVector;
       rb.AddForce(forceVector);
-    }, dealDamage: dealDamageWithShotgun);
+    }, dealDamage: gameManager.dealDamageWithShotgun);
   }
 
   // Secondary use. Apply no knockback

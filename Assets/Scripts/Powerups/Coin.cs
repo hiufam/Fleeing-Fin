@@ -13,12 +13,14 @@ public class Coin : Powerup
   public Action onCollected;
 
   private int totalFrames;
+  private float moveSpeed;
   private bool isBeingPulled = false;
   private int indexInBundle = -1;
   private ParticleSystem coinParticlesInstance;
   private GameManager gameManager;
   private CoinMagnetField coinMagnetField =  null;
   private Vector2 direction;
+  private GameObject moveToTarget;
 
   public override ObjectType Type => ObjectType.Coin;
   public override PowerupType PowerupType => PowerupType.Coin;
@@ -32,15 +34,15 @@ public class Coin : Powerup
 
   private void FixedUpdate()
   {
-    if (coinMagnetField != null && isBeingPulled)
+    if (moveToTarget != null && isBeingPulled)
     {
-      if (!coinMagnetField.gameObject.activeSelf)
+      if (!moveToTarget.activeSelf)
       {
         isBeingPulled = false;
         RemoveFromPool();
       } 
 
-      MoveToMagnet();
+      MoveToTarget(moveToTarget, moveSpeed);
     } 
   }
 
@@ -70,22 +72,39 @@ public class Coin : Powerup
       indexInBundle = -1;
     }
   }
-  public void MagnetSet(CoinMagnetField field)
-  {
-    if (coinMagnetField != null) return;
 
-    coinMagnetField = field;
+  public void MoveToTargetSet(GameObject target, float moveSpeed = 30)
+  {
+    if (moveToTarget != null) return;
+
+    moveToTarget = target;
+    this.moveSpeed = moveSpeed;
+
     isBeingPulled = true;
 
     RemoveFromBundle();
     RemoveFromChunk();
   }
 
-  public void MoveToMagnet()
+  public void MagnetSet(CoinMagnetField field)
   {
-    direction = (Vector2)(coinMagnetField.transform.position - transform.position).normalized;
+    if (coinMagnetField != null || moveToTarget != null) return;
 
-    transform.position = coinMagnetField.pullForce * Time.deltaTime * direction + (Vector2)transform.position;  
+    coinMagnetField = field;
+    moveToTarget = field.gameObject;
+    moveSpeed = field.pullForce;
+
+    isBeingPulled = true;
+
+    RemoveFromBundle();
+    RemoveFromChunk();
+  }
+
+  public void MoveToTarget(GameObject target, float force)
+  {
+    direction = (Vector2)(target.transform.position - transform.position).normalized;
+
+    transform.position = force * Time.deltaTime * direction + (Vector2)transform.position;  
   }
 
   public void SetupAnimator(int posX)
@@ -98,6 +117,8 @@ public class Coin : Powerup
     base.EnableChunkObject();
 
     coinMagnetField = null;
+    moveToTarget = null;
+    moveSpeed = 0f;
     isBeingPulled = false;
   }
 
@@ -125,7 +146,7 @@ public class Coin : Powerup
 
       SpawnCoinParticles();
       
-      int coinCount = player.doubleCoinWhenCollect ? 2 : 1;
+      int coinCount = gameManager.doubleCoinWhenCollect ? 2 : 1;
       gameManager.ChangeCoinCount(coinCount);
       
       if (coinBundle == null)

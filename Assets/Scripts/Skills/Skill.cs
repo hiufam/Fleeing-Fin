@@ -16,6 +16,7 @@ public enum SkillType
   SlowFalling,
   Fishmael,
   DeepseaHuntressHeadpiece,
+  PaidDemolition,
 }
 
 public class Skill : MonoBehaviour
@@ -28,7 +29,7 @@ public class Skill : MonoBehaviour
   {
     if (skillActivated)
     {
-      Debug.Log("Skill " + gameObject.name + " is already activated");
+      Debug.Log("Skill " + SkillType + " is already activated");
       return;
     }
  
@@ -38,7 +39,7 @@ public class Skill : MonoBehaviour
   {
     if (!skillActivated)
     {
-      Debug.Log("Skill " + gameObject.name + " is already deactivated");
+      Debug.Log("Skill " + SkillType + " is already deactivated");
       return;
     } 
     skillActivated = false;

@@ -174,6 +174,16 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         ModifierComponent<DeepseaHuntressHeadpiece>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
         return;
 
+      case SkillType.PaidDemolition:
+        ModifierComponent<PaidDemolition>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          },
+           RemoveSkillComponent
+        );        
+        return;
+      
       default: 
         return;
     }

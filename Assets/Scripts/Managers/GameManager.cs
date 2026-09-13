@@ -27,6 +27,12 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public RocketJammerField RocketJammerFieldPrefab;
   public Fishmael fishmaelPrefab;
 
+  [Header("Skill Addons")]
+  public GameObject coinCoffer;
+  public bool dealDamageWithShotgun = false;
+  public bool doubleCoinWhenCollect = false;
+  public bool gainCoinWhenDestroy = false;
+
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;
   public ChunkDifficultyScriptable chunkDifficultyScriptable;

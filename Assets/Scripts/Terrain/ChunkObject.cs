@@ -62,7 +62,16 @@ public abstract class ChunkObject : MonoBehaviour, ICleanable, IDestructable
     GetCleaningManager().Register(this, gameObject);
   }
 
-  public virtual void Destruct() {}
+  public virtual void Destruct()
+  {
+    if ((Type == ObjectType.Seeker || Type == ObjectType.Sweeper) && GameManager.Instance.gainCoinWhenDestroy)
+    {
+      Coin coin = (Coin)GetCoinPool().Get();
+
+      coin.transform.position = gameObject.transform.position;
+      coin.MoveToTargetSet(GameManager.Instance.coinCoffer);
+    }
+  }
 
 
   public void RemoveSelf()
@@ -74,6 +83,15 @@ public abstract class ChunkObject : MonoBehaviour, ICleanable, IDestructable
   protected static TerrainView terrainView;
   protected static ObjectsCleaningManager cleaningManager;
   protected ChunkObjectsPool chunkObjectsPool;
+  protected ObjectPool<ChunkObject> coinsPool;
+
+  protected ObjectPool<ChunkObject> GetCoinPool()
+  {
+    if (coinsPool != null) return coinsPool;
+    coinsPool = GetTerrainView().chunkObjectsPools.GetValueOrDefault(ObjectType.Coin).pool;
+    
+    return coinsPool;
+  }
 
   protected ChunkObjectsPool GetObjectsPool()
   {

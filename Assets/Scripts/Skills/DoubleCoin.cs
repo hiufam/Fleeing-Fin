@@ -4,6 +4,13 @@ public class DoubleCoin : Skill
 
   public override SkillType SkillType { get => SkillType.DoubleCoin; }
   
+
+  private GameManager gameManager;
+
+  private void Start()
+  {
+    gameManager = GameManager.Instance;
+  }
   public void Initialize(Player player)
   {
     this.player = player;
@@ -13,13 +20,13 @@ public class DoubleCoin : Skill
   {
     base.Activate();
 
-    player.doubleCoinWhenCollect = true;
+    gameManager.doubleCoinWhenCollect = true;
   }
 
   public override void Deactivate()
   {
     base.Deactivate();
 
-    player.doubleCoinWhenCollect = false;
+    gameManager.doubleCoinWhenCollect = false;
   }
 }

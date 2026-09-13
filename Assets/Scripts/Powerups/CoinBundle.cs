@@ -27,8 +27,7 @@ public class CoinBundle : Powerup
   public CoinBundleBlueprint defaultBlueprint;
 
   private int maxCoinCount = 7;
-  private ObjectPool<ChunkObject> coinsPool;
-
+  
   private void Awake()
   {
     coins = new Coin[maxCoinCount];
@@ -118,14 +117,6 @@ public class CoinBundle : Powerup
     coinAmount = Math.Max(coinAmount - 1, 0);
 
     if (coinAmount == 0) DisableChunkObject();
-  }
-
-  private ObjectPool<ChunkObject> GetCoinPool()
-  {
-    if (coinsPool != null) return coinsPool;
-    coinsPool = GetTerrainView().chunkObjectsPools.GetValueOrDefault(ObjectType.Coin).pool;
-    
-    return coinsPool;
   }
 
   // Bug index

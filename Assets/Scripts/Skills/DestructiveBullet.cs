@@ -1,8 +1,14 @@
 public class DestructiveBullet : Skill
 {
-  private Player player;
-
   public override SkillType SkillType { get => SkillType.DestructiveBullet; }
+  
+  private Player player;
+  private GameManager gameManager;
+
+  private void Start()
+  {
+    gameManager = GameManager.Instance;
+  }
 
   public void Initialize(Player player)
   {
@@ -11,13 +17,15 @@ public class DestructiveBullet : Skill
 
   public override void Activate()
   {
-    player.dealDamageWithShotgun = true;
     base.Activate();
+
+    gameManager.dealDamageWithShotgun = true;
   }
 
   public override void Deactivate()
   {
-    player.dealDamageWithShotgun = false;
     base.Deactivate();
+
+    gameManager.dealDamageWithShotgun = false;
   }
 }
