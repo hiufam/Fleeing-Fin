@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72f4a5dadaa00fa46b0cce8a7e8f847e, type: 3}
+  m_Name: 12_Paid Demolition
+  m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
+  id: 12
+  type: 0
+  icon: {fileID: 5759362511462905811, guid: 2afcacd32bcd7614589770d36c6d76a1, type: 3}
+  prefab: {fileID: 4987064692070369453, guid: 116ad80d9dd6d6549a9b8c9a55675e4f, type: 3}
+  description: Provide 1 max health and 1 max shield
+  title: 

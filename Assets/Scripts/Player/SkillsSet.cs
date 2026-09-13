@@ -184,6 +184,16 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
         );        
         return;
       
+      case SkillType.PackedPowderShell:
+        ModifierComponent<PackedPowderShell>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          },
+           RemoveSkillComponent
+        );        
+        return;
+      
       default: 
         return;
     }

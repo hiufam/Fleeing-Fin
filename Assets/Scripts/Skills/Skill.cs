@@ -17,6 +17,7 @@ public enum SkillType
   Fishmael,
   DeepseaHuntressHeadpiece,
   PaidDemolition,
+  PackedPowderShell,
 }
 
 public class Skill : MonoBehaviour

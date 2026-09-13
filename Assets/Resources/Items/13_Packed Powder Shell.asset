@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72f4a5dadaa00fa46b0cce8a7e8f847e, type: 3}
-  m_Name: 12_DeepseaHuntressHeadpiece 1
+  m_Name: 13_Packed Powder Shell
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
-  id: 12
+  id: 13
   type: 0
-  icon: {fileID: 5759362511462905811, guid: 2afcacd32bcd7614589770d36c6d76a1, type: 3}
-  prefab: {fileID: 4987064692070369453, guid: 116ad80d9dd6d6549a9b8c9a55675e4f, type: 3}
+  icon: {fileID: 8926213853838770880, guid: af23c34816b3230449134b0f0e020ef7, type: 3}
+  prefab: {fileID: 4987064692070369453, guid: fc32a91fee6f31342bf1f3bf46cc6ce4, type: 3}
   description: Provide 1 max health and 1 max shield
   title: 
