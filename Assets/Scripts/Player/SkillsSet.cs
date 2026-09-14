@@ -193,7 +193,17 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
            RemoveSkillComponent
         );        
         return;
-      
+
+      case SkillType.SpikeShield:
+        ModifierComponent<SpikeShieldS>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          },
+           RemoveSkillComponent
+        );        
+        return;
+
       default: 
         return;
     }

@@ -18,6 +18,7 @@ public enum SkillType
   DeepseaHuntressHeadpiece,
   PaidDemolition,
   PackedPowderShell,
+  SpikeShield,
 }
 
 public class Skill : MonoBehaviour

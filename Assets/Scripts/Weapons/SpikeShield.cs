@@ -83,11 +83,11 @@ public class SpikeShield : Weapon
 
     if (isEnabled)
     {
-      usageTimer += Time.deltaTime;
-      if (usageTimer > usageDuration)
-      {
-        Disable(); 
-      }
+      // usageTimer += Time.deltaTime;
+      // if (usageTimer > usageDuration)
+      // {
+      //   Disable(); 
+      // }
     }
   }
   

@@ -116,11 +116,11 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     shockedState = new PlayerShockedState(this);
     stateContext = new StateContext(moveState);
 
-    healthComponent.OnHealthLose = (source) => OnHit(source);
+    healthComponent.OnHealthLose = OnHit;
     healthComponent.OnNoHealth = () => EndGame();
     healthComponent.OnHealthChange = (source, finalValue) => HealthCheck((int)finalValue);
 
-    shieldComponent.OnShieldLose = (source) => OnHitShield(source);
+    shieldComponent.OnShieldLose = OnHitShield;
     shieldComponent.OnShieldChange = (source, finalValue) => ShieldCheck((int)finalValue);
   }
 

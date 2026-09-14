@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public bool dealDamageWithShotgun = false;
   public bool doubleCoinWhenCollect = false;
   public bool gainCoinWhenDestroy = false;
+  public bool spikeShieldChance = false;
 
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;
