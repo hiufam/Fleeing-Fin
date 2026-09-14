@@ -63,7 +63,7 @@ public class Shotgun : Weapon
     StartMuzzleFlash();
     SpawnShotgunShell();
     
-    onUse();
+    onUse?.Invoke();
     mainNextUseTimeStamp = Time.time + mainCoolDown;  
 
     Projectile projectilePrefab = bulletPrefab;

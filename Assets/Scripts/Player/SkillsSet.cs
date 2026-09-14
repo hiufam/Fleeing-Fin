@@ -17,7 +17,7 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
   public SkillSlots skillSlots;
 
   [Header("Attributes")]
-  public List<SkillType> skills = new();    
+  public List<SkillType> skills = new();
   private List<Skill> skillComponents = new();
 
   private Player player;
@@ -196,6 +196,16 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
 
       case SkillType.SpikeShield:
         ModifierComponent<SpikeShieldS>(gameObject, rule, (skill) =>
+          {
+            skill.Initialize(player);
+            AddSkillComponent(skill);
+          },
+           RemoveSkillComponent
+        );        
+        return;
+
+      case SkillType.SuperShotgun:
+        ModifierComponent<SuperShotgun>(gameObject, rule, (skill) =>
           {
             skill.Initialize(player);
             AddSkillComponent(skill);

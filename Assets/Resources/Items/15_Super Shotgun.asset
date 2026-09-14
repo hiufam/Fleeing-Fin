@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72f4a5dadaa00fa46b0cce8a7e8f847e, type: 3}
-  m_Name: 8_RocketJammer
+  m_Name: 15_Super Shotgun
   m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
-  id: 8
+  id: 15
   type: 0
-  icon: {fileID: -6038776099958201894, guid: 73ef329aea7e91b4d9ac4a00e1f1eb09, type: 3}
-  prefab: {fileID: 4987064692070369453, guid: f6a3c1f78fd3aee45a7af91ac92dd6af, type: 3}
-  description: Rocket has a chance of being jammed and will not deal damage
+  icon: {fileID: -3610103787655280247, guid: b527f00a1e45ae54689481a1dd020acf, type: 3}
+  prefab: {fileID: 4987064692070369453, guid: f4d59d64dc629ba41a36d88bea36a186, type: 3}
+  description: Periodically shoot the nearest enemy or obstacle
+  title: 

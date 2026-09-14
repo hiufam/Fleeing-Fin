@@ -19,6 +19,7 @@ public enum SkillType
   PaidDemolition,
   PackedPowderShell,
   SpikeShield,
+  SuperShotgun,
 }
 
 public class Skill : MonoBehaviour

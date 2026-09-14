@@ -20,7 +20,9 @@ public class Slug : Projectile
   {
     GameObject collidedGameObj = collision.gameObject;
     // Destroy(gameObject);
-    pool.Release(this);
+    
+    if (gameObject.activeSelf)
+      pool.Release(this);
 
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
     {

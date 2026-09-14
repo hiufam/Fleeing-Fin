@@ -15,37 +15,37 @@ MonoBehaviour:
   shopItemsScriptable:
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: cf37de3bcb40e004f9d207a2613e5218, type: 2}
+    item: {fileID: 11400000, guid: 5bd45bc9b9e12d04e8c20a78e0dbedc2, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: 5a0147906b731bd4c82d83a61c5868b8, type: 2}
+    item: {fileID: 11400000, guid: cb9b65cddfa22554cac39745158a1867, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: abfadfd6dcdd60042af4f9d82b36faa0, type: 2}
+    item: {fileID: 11400000, guid: 7ae21d34249356d4094422ce2d7b3f02, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: ff8ea9c0962157f4b91c42fa53ed1cc9, type: 2}
+    item: {fileID: 11400000, guid: 3c678c055a2d4784e9a9084b9899fc37, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: 3c7dce9efacdcab458d407014c1e0b7f, type: 2}
+    item: {fileID: 11400000, guid: f15a27aac610b6a499a402fe7a1cf221, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: 2f62cffbd8193954d85a230b483acf26, type: 2}
+    item: {fileID: 11400000, guid: 3e614a1bd0c59094481d24fd37090b83, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: 7e8fbdc7c37495a47884b31618784a9b, type: 2}
+    item: {fileID: 11400000, guid: ec37825e758ceda4b846509cae4d02bc, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: 646f09b3a3ac2f4479135373a5a83184, type: 2}
+    item: {fileID: 11400000, guid: 5a019438870e6ff4c8bfd21ca671041e, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: 001284ec878d5454b848da350d78c3c7, type: 2}
+    item: {fileID: 11400000, guid: 08b013255135e1e48bc393f9dc8b3b75, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: b89c9c39a43e9924293d0a71603682cb, type: 2}
+    item: {fileID: 11400000, guid: 7943b4f56bb37114d89c28af7ead352c, type: 2}
   - price: 500
     quantity: 1
-    item: {fileID: 11400000, guid: b4d697ff7b2bb0141a72f9c408538ce9, type: 2}
+    item: {fileID: 11400000, guid: d360f779cc96b34468cec24665d074e9, type: 2}
   - price: 500
     quantity: 1
     item: {fileID: 11400000, guid: b823341d53bd60b449dcef406a3e63b3, type: 2}
@@ -58,3 +58,6 @@ MonoBehaviour:
   - price: 500
     quantity: 1
     item: {fileID: 11400000, guid: 99202bfb3ee64de42ba3025595de0bb2, type: 2}
+  - price: 500
+    quantity: 1
+    item: {fileID: 11400000, guid: bed4a090089b8fe488b21f9e87ae3595, type: 2}

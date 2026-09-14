@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public EMPFieldRange EMPFieldRangePrefab;
   public RocketJammerField RocketJammerFieldPrefab;
   public Fishmael fishmaelPrefab;
+  public Shotgun superShotgunPrefab;
 
   [Header("Skill Addons")]
   public GameObject coinCoffer;
