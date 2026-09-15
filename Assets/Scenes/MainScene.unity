@@ -2148,13 +2148,13 @@ MonoBehaviour:
       - m_Target: {fileID: 441769692}
         m_TargetAssemblyTypeName: Tablet, Assembly-CSharp
         m_MethodName: Open
-        m_Mode: 1
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Enable
+          m_StringArgument: inventory
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &181376212
@@ -18099,11 +18099,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToggleButtons
   activeIndex: -1
   toggleButtons:
-  - button: {fileID: 389966028}
-    toggleElement: {fileID: 1136919173}
-  - button: {fileID: 1132272261}
+  - uniqueName: shop
+    button: {fileID: 1132272261}
     toggleElement: {fileID: 1524338737}
-  - button: {fileID: 1790673743}
+  - uniqueName: inventory
+    button: {fileID: 389966028}
+    toggleElement: {fileID: 926823798}
+  - uniqueName: hud_inventory
+    button: {fileID: 181376214}
     toggleElement: {fileID: 926823798}
 --- !u!1 &1437655269
 GameObject:
@@ -20844,7 +20847,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 39.05}
+  m_SizeDelta: {x: 0, y: 95}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1599758219
 GameObject:
@@ -24261,7 +24264,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1790673738
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24277,9 +24280,9 @@ RectTransform:
   - {fileID: 290947230}
   m_Father: {fileID: 1437262812}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 10, y: -58.5}
   m_SizeDelta: {x: 17, y: 17}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1790673739

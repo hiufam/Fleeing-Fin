@@ -1,3 +1,4 @@
+using UnityEditor.ShaderGraph;
 using UnityEngine;
 
 public class Tablet : MonoBehaviour
@@ -27,10 +28,24 @@ public class Tablet : MonoBehaviour
     }
   }
 
-  public void Open()
+  public void Open(string tab = "inventory")
   {
     animator.ResetTrigger(DisableHash);
     animator.SetTrigger(EnableHash);
+
+    ToggleButton tb = null;
+
+    switch (tab)
+    {
+      case "inventory":
+        tb = toggleButtonsGroup.FindButton("inventory");
+        break;
+
+      default:
+        break;
+    }
+
+    if (tb != null && !tb.isActive) tb.button.OnPress();
 
     background.Enable();
   }  

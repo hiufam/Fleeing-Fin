@@ -12,8 +12,10 @@ public struct ToggleButtonElement
 }
 
 [Serializable]
-public struct ToggleButton
+public class ToggleButton
 {
+  public string uniqueName;
+  public bool isActive;
   public Button button;
   public GameObject toggleElement;
 }
@@ -48,6 +50,11 @@ public class ToggleButtonsGroup : MonoBehaviour, IObserverableSubject
     }
   }
 
+  public ToggleButton FindButton(string name)
+  {
+    return Array.Find(toggleButtons, (i) => i.uniqueName == name);
+  }
+
   public void Attach(IObserver observer)
   {
     observers.Add(observer);
@@ -75,6 +82,7 @@ public class ToggleButtonsGroup : MonoBehaviour, IObserverableSubject
     {
       activeIndex = index;
       toggleButtons[index].toggleElement.SetActive(true);
+      toggleButtons[index].isActive = true;
     }
 
     for (int i = 0; i < toggleButtons.Length; i++)
@@ -83,6 +91,7 @@ public class ToggleButtonsGroup : MonoBehaviour, IObserverableSubject
       {
         toggleButtons[i].button.OnDefault();
         toggleButtons[i].toggleElement.SetActive(false);
+        toggleButtons[i].isActive = false;
       }
     }
 
