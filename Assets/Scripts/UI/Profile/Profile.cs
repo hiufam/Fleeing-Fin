@@ -104,7 +104,10 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
 
   private void DrawUI()
   {
-    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemElementPrefab, totalItemElements, ref itemElements);
+    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemElementPrefab, 25, ref itemElements,
+      OnCreateScrollItem: (index, itemFrame) => itemFrame.SetDefault()
+    );
+
     DrawItems();
 
     if (scrollRect.TryGetComponent(out ScrollRect scrollRectCom))
@@ -113,7 +116,10 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
 
   private void UpdateUI()
   {
-    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemElementPrefab, totalItemElements, ref itemElements);
+    DrawScrollContent(scrollbar, scrollRect, scrollContent, itemElementPrefab, 25, ref itemElements,
+      OnCreateScrollItem: (index, itemFrame) => itemFrame.SetDefault()
+    );
+
     DrawItems();
 
     if (scrollRect.TryGetComponent(out ScrollRect scrollRectCom))
@@ -147,6 +153,7 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
 
         item.element = itemElement;
         item.element.SetQuantityAvailablity(true);
+        item.element.isSelectable = true;
 
         itemElement.Init(item);
 
@@ -202,8 +209,8 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
 
         HorizontalLayoutGroup horizontalLayout = itemsRow.AddComponent<HorizontalLayoutGroup>();
 
-        horizontalLayout.spacing = 4;
-        horizontalLayout.padding.left = 2;
+        horizontalLayout.spacing = 5;
+        horizontalLayout.padding.left = 0;
         horizontalLayout.childAlignment = TextAnchor.MiddleLeft;
         horizontalLayout.childControlWidth = false;
         horizontalLayout.childControlHeight = false;

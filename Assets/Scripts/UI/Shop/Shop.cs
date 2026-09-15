@@ -200,7 +200,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
   ) where T : MonoBehaviour
   {
     int itemRowHeight = 36;
-    int paddingBetweenRow = 4;
+    int paddingBetweenRow = 5;
 
     GameObject itemsRow = null;
 
@@ -219,7 +219,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
         HorizontalLayoutGroup horizontalLayout = itemsRow.AddComponent<HorizontalLayoutGroup>();
 
-        horizontalLayout.spacing = 4;
+        horizontalLayout.spacing = 5;
         horizontalLayout.padding.left = 2;
         horizontalLayout.childAlignment = TextAnchor.MiddleLeft;
         horizontalLayout.childControlWidth = false;
