@@ -106,12 +106,18 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   {
     DrawScrollContent(scrollbar, scrollRect, scrollContent, itemElementPrefab, totalItemElements, ref itemElements);
     DrawItems();
+
+    if (scrollRect.TryGetComponent(out ScrollRect scrollRectCom))
+      scrollRectCom.verticalNormalizedPosition = 1;
   }
 
   private void UpdateUI()
   {
     DrawScrollContent(scrollbar, scrollRect, scrollContent, itemElementPrefab, totalItemElements, ref itemElements);
     DrawItems();
+
+    if (scrollRect.TryGetComponent(out ScrollRect scrollRectCom))
+      scrollRectCom.verticalNormalizedPosition = 1;
   }
 
   private void DrawItems()
