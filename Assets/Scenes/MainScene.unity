@@ -9726,6 +9726,7 @@ MonoBehaviour:
   toggleButtonsGroup: {fileID: 1437262814}
   screenLayout: {fileID: 913251801}
   screenHeaderTitle: {fileID: 1255003531}
+  header: {fileID: 791205765}
 --- !u!114 &656634432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18100,13 +18101,12 @@ MonoBehaviour:
   activeIndex: -1
   toggleButtons:
   - uniqueName: shop
+    isActive: 0
     button: {fileID: 1132272261}
     toggleElement: {fileID: 1524338737}
   - uniqueName: inventory
+    isActive: 0
     button: {fileID: 389966028}
-    toggleElement: {fileID: 926823798}
-  - uniqueName: hud_inventory
-    button: {fileID: 181376214}
     toggleElement: {fileID: 926823798}
 --- !u!1 &1437655269
 GameObject:
