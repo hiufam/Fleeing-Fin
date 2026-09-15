@@ -254,7 +254,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   private void OnPause()
   {
-    gameManager.PauseGame();
+    if (gameManager.gameStart)
+      gameManager.PauseGame();
   }
 
   private void OnMove(InputValue movementValue)
