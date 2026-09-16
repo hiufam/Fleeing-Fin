@@ -523,6 +523,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   private void OnHit(GameObject source)
   {
+    if (!source) return;
+
     if (source.TryGetComponent(out ChunkObject chunkObject))
     {
       if (chunkObject.Type == ObjectType.Spike ||

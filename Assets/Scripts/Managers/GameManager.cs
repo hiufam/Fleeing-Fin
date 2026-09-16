@@ -306,6 +306,12 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     Notify();
   }
 
+  public void KillPlayer()
+  {
+    if (player.TryGetComponent(out HealthComponent hc))
+      hc.AffectHealth(-hc.maxHealth);
+  }
+
   public void ResetGame()
   {
     Debug.Log("General: Game reset");
