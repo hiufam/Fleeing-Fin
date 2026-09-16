@@ -10025,6 +10025,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 673937740}
+  - component: {fileID: 673937742}
+  - component: {fileID: 673937741}
   m_Layer: 5
   m_Name: Coin Stat
   m_TagString: Untagged
@@ -10050,9 +10052,43 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -60}
+  m_AnchoredPosition: {x: -200, y: -60}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &673937741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673937739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336a841cf0acdb248a0652a21e8d8a67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatContainer
+--- !u!95 &673937742
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673937739}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f2b6bf3c6aff37d42afbf999761e35e4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &680764630
 GameObject:
   m_ObjectHideFlags: 0
@@ -11417,6 +11453,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 781766442}
+  - component: {fileID: 781766443}
+  - component: {fileID: 781766444}
   m_Layer: 5
   m_Name: Heart Stat
   m_TagString: Untagged
@@ -11442,9 +11480,43 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0}
+  m_AnchoredPosition: {x: -200, y: -0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!95 &781766443
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 781766441}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f2b6bf3c6aff37d42afbf999761e35e4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &781766444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 781766441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336a841cf0acdb248a0652a21e8d8a67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatContainer
 --- !u!1 &786864167
 GameObject:
   m_ObjectHideFlags: 0
@@ -22300,6 +22372,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1683326930}
+  - component: {fileID: 1683326931}
   m_Layer: 0
   m_Name: HUD
   m_TagString: Untagged
@@ -22333,6 +22406,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1683326931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683326929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8664be4c6094e1499f24ba59eff626a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hud
+  statContainers:
+  - uniqueName: heart
+    container: {fileID: 781766444}
+  - uniqueName: coin
+    container: {fileID: 673937741}
+  - uniqueName: height
+    container: {fileID: 1876512424}
 --- !u!1 &1687769644
 GameObject:
   m_ObjectHideFlags: 0
@@ -25275,6 +25367,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1876512423}
+  - component: {fileID: 1876512425}
+  - component: {fileID: 1876512424}
   m_Layer: 5
   m_Name: Height Stat
   m_TagString: Untagged
@@ -25300,9 +25394,43 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -115}
+  m_AnchoredPosition: {x: -200, y: -115}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1876512424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876512422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336a841cf0acdb248a0652a21e8d8a67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatContainer
+--- !u!95 &1876512425
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876512422}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f2b6bf3c6aff37d42afbf999761e35e4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1878500612
 GameObject:
   m_ObjectHideFlags: 0
@@ -28098,6 +28226,7 @@ MonoBehaviour:
   heartsCount: {fileID: 1651597736}
   pauseScreen: {fileID: 2145645981}
   gameOverScreen: {fileID: 609165089}
+  hud: {fileID: 1683326931}
 --- !u!114 &2078997419
 MonoBehaviour:
   m_ObjectHideFlags: 0

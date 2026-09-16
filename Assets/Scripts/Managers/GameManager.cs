@@ -301,6 +301,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
     skillsSet.ActivateAllSkills();
 
+    uiManager.StartGame();
+
     Notify();
   }
 

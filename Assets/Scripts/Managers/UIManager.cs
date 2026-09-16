@@ -9,9 +9,21 @@ public class UIManager : MonoBehaviour
   public GameObject pauseScreen;
   public GameOverScreen gameOverScreen;
 
+  [Header("Hud")]
+  public Hud hud;
+
+  private string[] statNames = {"heart", "coin", "height"};
+
+  public void StartGame()
+  {
+    hud.EnableStats(statNames);
+  }
+
   public void EndGame()
   {
     gameOverScreen.Enable();
+
+    hud.DisableStats(statNames);
   }
 
   public void Reset()
