@@ -373,6 +373,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     }
   }
 
+  public void ShieldObserver(int count)
+  {
+    uiManager.SetShield(count);
+  }
+
   public void Attach(IObserver observer)
   {
     observers.Add(observer);

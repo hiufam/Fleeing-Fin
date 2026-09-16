@@ -107,7 +107,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     // gameManager = GameManager.Instance;
     gameManager.Attach(this);
     gameManager.HealthObserver((int)healthComponent.maxHealth);
-    
+    gameManager.ShieldObserver((int)shieldComponent.shield);
+
     customCamera.StartFollow(gameObject);
 
     // Initialize states
@@ -347,6 +348,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   private void ShieldCheck(int value)
   {
+    gameManager.ShieldObserver(value);
+
     if (value > 0) shieldBubble.Enable();
     else shieldBubble.Disable();
   }

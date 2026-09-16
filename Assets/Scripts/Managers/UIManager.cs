@@ -4,6 +4,7 @@ public class UIManager : MonoBehaviour
 {
   [Header("Stats")]
   public HeartsCount heartsCount;
+  public ShieldsCount shieldsCount;
 
   [Header("Screens")]
   public GameObject pauseScreen;
@@ -13,6 +14,7 @@ public class UIManager : MonoBehaviour
   public Hud hud;
 
   private string[] statNames = {"heart", "coin", "height"};
+  private string[] shieldStatName = {"shield"};
 
   public void StartGame()
   {
@@ -34,5 +36,15 @@ public class UIManager : MonoBehaviour
   public void SetHealth(int health)
   {
     heartsCount.textMesh.text = $"{health}";
+  }
+
+  public void SetShield(int count)
+  {
+    if (count <= 0) 
+      hud.DisableStats(shieldStatName);
+    else
+      hud.EnableStats(shieldStatName);
+    
+    shieldsCount.textMesh.text = $"{count}";
   }
 }
