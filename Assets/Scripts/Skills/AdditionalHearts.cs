@@ -6,27 +6,27 @@ public class AdditionalHearts : Skill
   {
     if (!skillActivated)
     {
-      skillActivated = true;
-
       if (TryGetComponent(out HealthComponent healthComponent))
       {
         healthComponent.maxHealth += 2;
         healthComponent.SetHealth(healthComponent.maxHealth);
       }
     }
+
+    base.Activate();
   }
 
   public override void Deactivate()
   {
     if (skillActivated)
     {
-      skillActivated = false;
-
       if (TryGetComponent(out HealthComponent healthComponent))
       {
         healthComponent.maxHealth -= 2;
         healthComponent.SetHealth(healthComponent.maxHealth);
       }
     }
+
+    base.Deactivate();
   }
 }

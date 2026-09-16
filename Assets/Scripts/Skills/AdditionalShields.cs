@@ -6,25 +6,26 @@ public class AdditionalShields : Skill
   {
     if (!skillActivated)
     {
-      skillActivated = true;
-
       if (TryGetComponent(out ShieldComponent shieldComponent))
       {
         shieldComponent.maxShield += 2;
       }
     }
+
+    base.Activate();
   }
 
   public override void Deactivate()
   {
     if (skillActivated)
     {
-      skillActivated = false;
 
       if (TryGetComponent(out ShieldComponent shieldComponent))
       {
         shieldComponent.maxShield -= 2;
       }
     }
+
+    base.Deactivate();
   }
 }
