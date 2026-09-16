@@ -13,12 +13,19 @@ public class UIManager : MonoBehaviour
   [Header("Hud")]
   public Hud hud;
 
+  [Header("Buttons")]
+  public Button pauseButton;
+  public Button profileButton;
+
   private string[] statNames = {"heart", "coin", "height"};
   private string[] shieldStatName = {"shield"};
 
   public void StartGame()
   {
     hud.EnableStats(statNames);
+
+    pauseButton.gameObject.SetActive(true);
+    profileButton.gameObject.SetActive(false);
   }
 
   public void EndGame()
@@ -26,6 +33,9 @@ public class UIManager : MonoBehaviour
     gameOverScreen.Enable();
 
     hud.DisableStats(statNames);
+
+    pauseButton.gameObject.SetActive(false);
+    profileButton.gameObject.SetActive(true);
   }
 
   public void Reset()
