@@ -12,6 +12,9 @@ public class Aquarium : MonoBehaviour
   [SerializeField] private ParticleSystem smokeTrailingParticles;
   [SerializeField] private ParticleSystem waterParticles;
   
+  [Header("SFX")]
+  [SerializeField] private AudioClip debrisSoundClip;
+
   [Header("Object")]
   public Sprite defaultSprite;
   public Sprite damagedSprite;
@@ -95,6 +98,8 @@ public class Aquarium : MonoBehaviour
     SpawnExplosionParticles(transform.position, time2Scale);
     SpawnExplosionParticles((Vector2)transform.position + Vector2.left);
     SpawnExplosionParticles((Vector2)transform.position + Vector2.right);
+    
+    SoundFXManager.instance.PlaySoundFXClip(debrisSoundClip, transform, 1f);
   }  
 
   private void EjectObject(GameObject go)

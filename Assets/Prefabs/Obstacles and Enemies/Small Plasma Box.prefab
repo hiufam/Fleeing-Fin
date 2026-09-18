@@ -202,6 +202,7 @@ MonoBehaviour:
   explosionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
   smokeTrailingParticles: {fileID: 6793741480484868615, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
   debrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
+  explosionSoundClip: {fileID: 8300000, guid: 64a71a08d0eb35947a9fca4203b07d70, type: 3}
   fakeShadow: {fileID: 1624994097247502964}
   isDisabled: 0
   despawnTimeAfterDisabled: 10

@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+using Unity.Mathematics;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+// Source: https://www.youtube.com/watch?v=DU7cgVsU2rM&t=469s
+public class SoundFXManager : MonoBehaviour
+{
+  public static SoundFXManager instance;
+  
+  public Dictionary<AudioClip, int> soundCounts = new();
+  public int maxDuplicatedSoundClips = 3;
+
+  [SerializeField] private AudioSource soundFXObject;
+
+  public void Reset()
+  {
+    soundCounts = new();
+  }
+
+  private void Awake()
+  {
+    if (instance == null)
+      instance = this;
+  }
+
+  public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float volume, float2? pitch = null)
+  {    
+    if (soundCounts.TryGetValue(audioClip, out int count))
+      if (soundCounts[audioClip] >= maxDuplicatedSoundClips) return;
+      else soundCounts[audioClip] = count + 1;
+    else
+      soundCounts.Add(audioClip, 0);
+
+    AudioSource audioSource = Instantiate(soundFXObject, transform.position, Quaternion.identity);
+
+    Sound sound = audioSource.AddComponent<Sound>();
+    sound.Init(audioClip);
+
+    audioSource.clip = audioClip;
+    audioSource.volume = volume;
+    
+    if (pitch != null)
+      audioSource.pitch = UnityEngine.Random.Range(pitch.Value.x, pitch.Value.y);
+
+    audioSource.Play();
+
+    float clipLength = audioSource.clip.length;
+
+    Destroy(audioSource.gameObject, clipLength);
+  }
+}

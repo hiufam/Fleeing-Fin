@@ -991,11 +991,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be4c46b4097e6ad4e9e873084d7b3d3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Seeker
+  objectPoolName: 
   chunkObjectActive: 1
+  chunkId:
+    x: 0
+    y: 0
   explosionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
   smokeTrailingParticles: {fileID: 80181981155174402, guid: eb6fe0d916461554293a92f42127a2f0, type: 3}
   debrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
   electricSparkParticles: {fileID: 2190975149755439544, guid: 663831c74b3b6a84197a8d3eadcc038b, type: 3}
+  explosionSoundClip: {fileID: 8300000, guid: 64a71a08d0eb35947a9fca4203b07d70, type: 3}
   seekerElectricWave: {fileID: 3019734053432165970}
   speed: 5
   damage: 1

@@ -330,6 +330,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
     uiManager.Reset();
 
+    SoundFXManager.instance.Reset();
+
     skillsSet.DeactivateAllSkills();
 
     LoadGame();

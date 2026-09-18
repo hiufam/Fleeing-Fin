@@ -24,6 +24,9 @@ public class Seeker : ChunkObject
   [SerializeField] private ParticleSystem debrisParticles;
   [SerializeField] private ParticleSystem electricSparkParticles;
 
+  [Header("SFX")]
+  [SerializeField] private AudioClip explosionSoundClip;
+
   [Header("Object")]  
   [SerializeField] private SeekerElectricWave seekerElectricWave;
 
@@ -201,6 +204,11 @@ public class Seeker : ChunkObject
 
     damageFlash.ResetFlash();
     timerFlash.ResetFlash(); 
+
+    SoundFXManager.instance.PlaySoundFXClip(explosionSoundClip, transform, 
+      volume: 0.25f, 
+      pitch: new(1, 3f)
+    );
   }
   #endregion
 

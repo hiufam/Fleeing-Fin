@@ -4807,6 +4807,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shockwave
   shockWaveTime: 0.5
+  explosionSoundClip: {fileID: 8300000, guid: 1c70e7d5f4443ac47a899a8a229a5d2a, type: 3}
 --- !u!58 &323199551
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -17931,7 +17932,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1658490115}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.5997366
+  m_Size: 0.2998683
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -20473,7 +20474,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -28.698143}
+  m_AnchoredPosition: {x: 0, y: -28.698158}
   m_SizeDelta: {x: 148, y: 143.3963}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1207156959
@@ -23090,7 +23091,7 @@ MonoBehaviour:
   shieldBubble: {fileID: 1853616178}
   shockwave: {fileID: 323199550}
   shotgun: {fileID: 275625484}
-  altWeapon: {fileID: 119139248}
+  altWeapon: {fileID: 275625484}
   fakeShadow: {fileID: 127499998}
   customCamera: {fileID: 519420034}
   itemMount: {fileID: 2110144678}
@@ -25653,6 +25654,7 @@ MonoBehaviour:
   explostionParticles: {fileID: 3778959539378612673, guid: 4b1a2e0ecf77d88489125b088b068252, type: 3}
   smokeTrailingParticles: {fileID: 6793741480484868615, guid: ce4093b0385aa454cb85f2ac94d6654c, type: 3}
   waterParticles: {fileID: 8657393908437600432, guid: 10ad9cddf2ac01940b0db71e089630c7, type: 3}
+  debrisSoundClip: {fileID: 8300000, guid: 52ed72f0a5664bc498f300be6b500f27, type: 3}
   defaultSprite: {fileID: 2183058751458108031, guid: c829044be86212f4786406a014740269, type: 3}
   damagedSprite: {fileID: 612464256973430273, guid: 4569d91037b74f14683bf292dcc4a295, type: 3}
   backgroundSpriteRenderer: {fileID: 2097179078}
@@ -34114,6 +34116,7 @@ GameObject:
   - component: {fileID: 2078997417}
   - component: {fileID: 2078997418}
   - component: {fileID: 2078997419}
+  - component: {fileID: 2078997420}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -34365,6 +34368,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807c7f97940c12e46ba8f53ccbf53258, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CleaningManager
+--- !u!114 &2078997420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078997410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f55442ebc4558ea49b90c53122daca3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundFXManager
+  soundFXObject: {fileID: 3956104211327801893, guid: d07bb851a8d165a42840c49556c22c8d, type: 3}
 --- !u!1 &2092213335
 GameObject:
   m_ObjectHideFlags: 0

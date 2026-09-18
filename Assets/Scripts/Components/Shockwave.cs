@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Linq.Expressions;
+using Unity.Properties;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
@@ -7,7 +8,12 @@ using UnityEngine.AI;
 // Source: https://www.youtube.com/watch?v=-spc1GJAtLY
 public class Shockwave : MonoBehaviour
 {
+  [Header("AttributesScope")]
   [SerializeField] private float shockWaveTime = 0.75f;  
+  
+  [Header("SFX")]
+  [SerializeField] private AudioClip explosionSoundClip;
+  
   private Coroutine shockwaveCoroutine;
   private Material material;
   private CircleCollider2D col2d;
@@ -43,6 +49,8 @@ public class Shockwave : MonoBehaviour
   {
     gameObject.SetActive(true);
     shockwaveCoroutine = StartCoroutine(ShockWaveAction(-0.1f, 1f));
+
+    SoundFXManager.instance.PlaySoundFXClip(explosionSoundClip, transform, 1f);
   }
 
   private IEnumerator ShockWaveAction(float startPos, float endPos)

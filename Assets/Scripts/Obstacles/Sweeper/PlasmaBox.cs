@@ -7,6 +7,9 @@ public class PlasmaBox : MonoBehaviour, ICleanable
   [SerializeField] private ParticleSystem smokeTrailingParticles;
   [SerializeField] private ParticleSystem debrisParticles;
 
+  [Header("SFX")]
+  [SerializeField] private AudioClip explosionSoundClip;
+
   [Header("Misc")]
   [SerializeField] private FakeShadow fakeShadow;  
   public bool isDisabled = false;
@@ -36,20 +39,8 @@ public class PlasmaBox : MonoBehaviour, ICleanable
     spriteRenderer = GetComponent<SpriteRenderer>();
     sweeper = GetComponentInParent<Sweeper>();
 
-    healthComponent.OnNoHealth += () =>
-    {
-      Disable();
-      SpawnExplosionParticles();
-      SpawnSmokeTrailingParticles();
-
-      damageFlash.ResetFlash();
-    };
-    healthComponent.OnHealthLose = (source) =>
-    {
-      if (!sweeper.gameObject.activeSelf) return;
-
-      damageFlash.CallDamageFlash(); 
-    };
+    healthComponent.OnNoHealth += Destruct;
+    healthComponent.OnHealthLose = Hit;
   }
 
   private void Start()
@@ -108,6 +99,22 @@ public class PlasmaBox : MonoBehaviour, ICleanable
     transform.SetLocalPositionAndRotation(initLocalPosition, Quaternion.identity);
   }
 
+  public void Hit(GameObject source)
+  {
+    if (!sweeper.gameObject.activeSelf) return;
+
+    damageFlash.CallDamageFlash(); 
+  }
+
+  public void Destruct()
+  {
+    Disable();
+    SpawnExplosionParticles();
+    SpawnSmokeTrailingParticles();
+
+    damageFlash.ResetFlash();
+  }
+
   public void Disable()
   {
     isDisabled = true;
@@ -118,6 +125,11 @@ public class PlasmaBox : MonoBehaviour, ICleanable
     spriteRenderer.color = Color.gray;
     rb.AddForce(new Vector2(Random.Range(-200, 200), Random.Range(100, 500)));
     healthComponent.SetHealth(0);
+
+    SoundFXManager.instance.PlaySoundFXClip(explosionSoundClip, transform, 
+      volume: 0.25f, 
+      pitch: new(1, 3f)
+    );
 
     transform.SetParent(null);
   }

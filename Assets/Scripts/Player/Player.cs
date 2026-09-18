@@ -336,6 +336,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
       rb.AddForce(forceVector);
 
       mobileLookVector = lookVector;
+    
+      shockwave.CallShockWave();
     };
 
     altWeapon.Use(lookVector, onUse: onUse);
