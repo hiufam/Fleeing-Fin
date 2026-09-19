@@ -8,7 +8,8 @@ public class Bullet : Projectile
   public bool dealDamage = false;
 
   [Header("SFX")]
-  public AudioClip impactSoundClip; 
+  public AudioClip[] impactSoundClips; 
+  public AudioClip innerImpactSoundClips; 
 
   public override ProjectileType Type => ProjectileType.Bullet;
 
@@ -43,8 +44,8 @@ public class Bullet : Projectile
       
       if (collidedGameObj.TryGetComponent(out IEnemy enemy) && eTypes.Contains(enemy.EType))
       {
-        SoundFXManager.instance.PlaySoundFXClip(impactSoundClip, transform, 
-          pitch: new(1, 3f)
+        SoundFXManager.instance.PlaySoundFXClipMixture(impactSoundClips, transform, 
+          pitch: new(1, 1.2f)
         );
       }
     }

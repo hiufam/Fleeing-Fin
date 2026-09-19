@@ -113,7 +113,7 @@ public class Shotgun : Weapon
     );
 
     SoundFXManager.instance.PlaySoundFXClip(pumpSoundClip, transform, 
-      volume: 0.2f, 
+      volume: 0.1f, 
       pitch: new(1, 1.2f)
     );
 

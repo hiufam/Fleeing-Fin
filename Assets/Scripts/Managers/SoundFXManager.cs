@@ -69,4 +69,10 @@ public class SoundFXManager : MonoBehaviour
 
     Destroy(audioSource.gameObject, clipLength);
   }
+
+  public void PlaySoundFXClipMixture(AudioClip[] audioClips, Transform transform, float? volume = null, float2? pitch = null)
+  {    
+    int index = UnityEngine.Random.Range(0, audioClips.Length);
+    PlaySoundFXClip(audioClips[index], transform, volume, pitch);
+  }
 }

@@ -20474,7 +20474,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -28.698158}
+  m_AnchoredPosition: {x: 0, y: -28.69815}
   m_SizeDelta: {x: 148, y: 143.3963}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1207156959
@@ -35480,7 +35480,7 @@ PrefabInstance:
     - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
       propertyPath: pumpSoundClip
       value: 
-      objectReference: {fileID: 8300000, guid: 623a3241956efb14c9ba2ae6def2d070, type: 3}
+      objectReference: {fileID: 8300000, guid: 3e882e5528907544bb6e9106ccf55608, type: 3}
     - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
       propertyPath: gunshotSoundClip
       value: 
