@@ -30,8 +30,7 @@ public class SoundFXManager : MonoBehaviour
   {    
     if (soundCounts.TryGetValue(audioClip, out int count))
     {
-      Debug.Log(audioClip.name + ": " + count);
-      if (soundCounts[audioClip] >= maxDuplicatedSoundClips) 
+      if (soundCounts[audioClip] >= maxDuplicatedSoundClips)
         return;
       else 
         soundCounts[audioClip] = count + 1;
