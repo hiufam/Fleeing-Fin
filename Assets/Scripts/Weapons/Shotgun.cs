@@ -11,6 +11,11 @@ public class Shotgun : Weapon
   [SerializeField] private SpriteRenderer muzzleSpriteRenderer;
   [SerializeField] private GameObject shellPrefab;
   [SerializeField] private Transform casingSpawnPosition;
+
+  [Header("SFX")]
+  public AudioClip shotgunSoundClip; 
+
+  [Header("Attributes")]
   public float muzzleFlashTime = 0.1f;
   public SpriteRenderer spriteRenderer;
 
@@ -100,6 +105,11 @@ public class Shotgun : Weapon
         projectile.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
       }
     }
+
+    SoundFXManager.instance.PlaySoundFXClip(shotgunSoundClip, transform, 
+      volume: 0.1f, 
+      pitch: new(1, 2f)
+    );
 
     anim.Play("Shoot");
   }

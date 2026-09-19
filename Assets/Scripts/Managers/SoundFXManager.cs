@@ -11,6 +11,7 @@ public class SoundFXManager : MonoBehaviour
   
   public Dictionary<AudioClip, int> soundCounts = new();
   public int maxDuplicatedSoundClips = 3;
+  public float audibleRadius = 25f;
 
   [SerializeField] private AudioSource soundFXObject;
 
@@ -25,13 +26,32 @@ public class SoundFXManager : MonoBehaviour
       instance = this;
   }
 
-  public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float volume, float2? pitch = null)
+  public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float? volume = null, float2? pitch = null)
   {    
     if (soundCounts.TryGetValue(audioClip, out int count))
-      if (soundCounts[audioClip] >= maxDuplicatedSoundClips) return;
-      else soundCounts[audioClip] = count + 1;
+    {
+      Debug.Log(audioClip.name + ": " + count);
+      if (soundCounts[audioClip] >= maxDuplicatedSoundClips) 
+        return;
+      else 
+        soundCounts[audioClip] = count + 1;
+    }
     else
       soundCounts.Add(audioClip, 0);
+
+    float finalVolume;
+
+    if (volume != null)
+    {
+      finalVolume = volume.Value;
+    }
+    else
+    {
+      float distance = Vector2.Distance(Camera.main.transform.position, transform.position);
+      float distanceVolume = Mathf.Clamp01(1f - (distance / audibleRadius));
+
+      finalVolume = distanceVolume;
+    }
 
     AudioSource audioSource = Instantiate(soundFXObject, transform.position, Quaternion.identity);
 
@@ -39,7 +59,7 @@ public class SoundFXManager : MonoBehaviour
     sound.Init(audioClip);
 
     audioSource.clip = audioClip;
-    audioSource.volume = volume;
+    audioSource.volume = finalVolume;
     
     if (pitch != null)
       audioSource.pitch = UnityEngine.Random.Range(pitch.Value.x, pitch.Value.y);

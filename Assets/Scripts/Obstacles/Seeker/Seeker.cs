@@ -206,8 +206,7 @@ public class Seeker : ChunkObject
     timerFlash.ResetFlash(); 
 
     SoundFXManager.instance.PlaySoundFXClip(explosionSoundClip, transform, 
-      volume: 0.25f, 
-      pitch: new(1, 3f)
+      pitch: new(1, 1.2f)
     );
   }
   #endregion
