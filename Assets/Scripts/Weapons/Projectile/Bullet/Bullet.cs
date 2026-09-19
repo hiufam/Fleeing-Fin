@@ -1,13 +1,20 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 
 public class Bullet : Projectile
 {
+  [Header("Attributes")]
   public bool dealDamage = false;
+
+  [Header("SFX")]
+  public AudioClip impactSoundClip; 
 
   public override ProjectileType Type => ProjectileType.Bullet;
 
   private Collider2D col;
+  
+  private EnemyType[] eTypes = { EnemyType.Rocket, EnemyType.Seeker, EnemyType.Sweeper }; 
 
   private void Awake()
   {
@@ -31,7 +38,16 @@ public class Bullet : Projectile
       pool.Release(this);
 
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
+    {
       healthComponent.AffectHealth(-damage);
+      
+      if (collidedGameObj.TryGetComponent(out IEnemy enemy) && eTypes.Contains(enemy.EType))
+      {
+        SoundFXManager.instance.PlaySoundFXClip(impactSoundClip, transform, 
+          pitch: new(1, 3f)
+        );
+      }
+    }
   }
 
   public void ToggleDamageBox(bool toggle = true)

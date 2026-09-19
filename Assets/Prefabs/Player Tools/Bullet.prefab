@@ -337,3 +337,4 @@ MonoBehaviour:
   damage: 1
   direction: {x: 1, y: 0}
   dealDamage: 0
+  impactSoundClip: {fileID: 8300000, guid: 18767bbe569b3344080ca288f0efef78, type: 3}

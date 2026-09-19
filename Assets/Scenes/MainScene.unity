@@ -17932,7 +17932,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1658490115}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.2998682
+  m_Size: 0.5997366
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -34381,6 +34381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundFXManager
   maxDuplicatedSoundClips: 3
+  audibleRadius: 25
   soundFXObject: {fileID: 3956104211327801893, guid: d07bb851a8d165a42840c49556c22c8d, type: 3}
 --- !u!1 &2092213335
 GameObject:
@@ -35476,6 +35477,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shotgun
       objectReference: {fileID: 0}
+    - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
+      propertyPath: gunshotSoundClip
+      value: 
+      objectReference: {fileID: 8300000, guid: e42e3893f77529048864d2e2373fe37e, type: 3}
     - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
       propertyPath: shotgunSoundClip
       value: 

@@ -16,7 +16,7 @@ public struct SeekerData
   public float speed;
 }
 
-public class Seeker : ChunkObject
+public class Seeker : ChunkObject, IEnemy
 {
   [Header("Particles")]
   [SerializeField] private ParticleSystem explosionParticles;
@@ -47,6 +47,7 @@ public class Seeker : ChunkObject
   public SeekerSeekingState seekingState;
 
   public override ObjectType Type => ObjectType.Seeker;
+  public EnemyType EType => EnemyType.Seeker;
 
   [Header("Debugging")]
   public bool enableEnableChunkObjectDebugger = false;

@@ -1,10 +1,17 @@
+using System.Linq;
 using UnityEngine;
 
 public class Slug : Projectile
 {
+  [Header("Particles")]
   [SerializeField] private ParticleSystem projectileShrapnelParticle;
   
+  [Header("SFX")]
+  [SerializeField] private AudioClip impactSoundClip; 
+
   public override ProjectileType Type => ProjectileType.Slug;
+
+  private EnemyType[] eTypes = { EnemyType.Rocket, EnemyType.Seeker, EnemyType.Sweeper }; 
 
   private ParticleSystem projectileShrapnelParticleInstance;
 
@@ -27,6 +34,13 @@ public class Slug : Projectile
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
     {
       healthComponent.AffectHealth(-damage);
+
+      if (collidedGameObj.TryGetComponent(out IEnemy enemy) && eTypes.Contains(enemy.EType))
+      {
+        SoundFXManager.instance.PlaySoundFXClip(impactSoundClip, transform, 
+          pitch: new(1, 3f)
+        );
+      }
     }
 
     SpawnSharpnelParticles();

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlasmaBox : MonoBehaviour, ICleanable
+public class PlasmaBox : MonoBehaviour, ICleanable, IEnemy
 {
   [Header("Particles")]
   [SerializeField] private ParticleSystem explosionParticles;
@@ -15,6 +15,8 @@ public class PlasmaBox : MonoBehaviour, ICleanable
   public bool isDisabled = false;
   public float despawnTimeAfterDisabled = 2f;
   public Vector2 initLocalPosition;
+
+  public EnemyType EType => EnemyType.Sweeper;
 
   private Rigidbody2D rb;
   private Collider2D cl;

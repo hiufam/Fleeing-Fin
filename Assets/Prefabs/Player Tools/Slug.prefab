@@ -185,3 +185,4 @@ MonoBehaviour:
   damage: 3
   direction: {x: 1, y: 0}
   projectileShrapnelParticle: {fileID: 5953425948030918431, guid: 868007b4b3a386c4493d6c4dba8e4759, type: 3}
+  impactSoundClip: {fileID: 8300000, guid: 240ec379543dc704c8c9eeb2ea43dd2f, type: 3}

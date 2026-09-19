@@ -36,7 +36,7 @@ public class EnemeyObjectPool : MonoBehaviour
     rocketLaunchPadPool = new(launchPadPrefab);
     rocketPool = new(rocketPrefab);
 
-    pools.Add(launchPadPrefab.Type, rocketLaunchPadPool.pool);
-    pools.Add(rocketPrefab.Type, rocketPool.pool);
+    pools.Add(launchPadPrefab.EType, rocketLaunchPadPool.pool);
+    pools.Add(rocketPrefab.EType, rocketPool.pool);
   }
 }

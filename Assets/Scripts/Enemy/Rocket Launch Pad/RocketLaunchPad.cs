@@ -41,7 +41,7 @@ public class RocketLaunchPad : Enemy
   private float despawnTimer = 0f;
   private GameManager gameManager;
 
-  public override EnemyType Type => EnemyType.RocketLaunchPad;
+  public override EnemyType EType => EnemyType.RocketLaunchPad;
 
   void Awake()
   {

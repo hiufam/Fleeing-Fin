@@ -45,7 +45,7 @@ public class Rocket : Enemy, ICleanable
   private ParticleSystem electricSparkParticlesInstance;
 
   
-  public override EnemyType Type => EnemyType.Rocket;
+  public override EnemyType EType => EnemyType.Rocket;
 
   private void Awake()
   {
