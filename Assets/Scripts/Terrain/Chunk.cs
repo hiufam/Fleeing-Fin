@@ -75,6 +75,7 @@ public class Chunk : MonoBehaviour
   public int y;
   public bool isSafeZone = false;
   public bool isChallenge = false;
+  public bool isCustomChunk = false;
   public int padding = 0;
   public int chunkWidth = 20;
   public int chunkHeight = 20;
@@ -93,7 +94,6 @@ public class Chunk : MonoBehaviour
 
   private int saveZonePerChunks = 21; // Default value of 21
   private int chunkIndex;
-  private bool isCustomChunk = false;
   private float customChunkChance;
   private Rect spriteRect = new Rect(4, 4, 192, 192);
   private Vector2 center;
@@ -229,14 +229,13 @@ public class Chunk : MonoBehaviour
 
       if (challengeManager.isDoingChallenge ||
         (y >= challengeManager.currentChallengeChunkIndicesRange[0] && 
-        y <= challengeManager.currentChallengeChunkIndicesRange[1])
-      ) isChallenge = true;
+        y <= challengeManager.currentChallengeChunkIndicesRange[1])) 
+        isChallenge = true;
 
       float customChunkRoll = UnityEngine.Random.value; 
+      
       if (customChunkRoll <= customChunkChance)
-      {
         isCustomChunk = true;
-      }
     }
   }
 

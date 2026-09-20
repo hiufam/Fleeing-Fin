@@ -230,8 +230,6 @@ public class TerrainView : MonoBehaviour
 
     chunksBuffer = new List<ChunkData>();
     chunksCache = new ChunkCache[9];
-
-    GenerateChunkWithMuliplier(chunkWidth, chunkHeight, playerChunkIndex);
     
     // Revert removal destination
     removalDestinationIndex = -1;

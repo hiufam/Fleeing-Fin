@@ -163,6 +163,8 @@ public class Rocket : Enemy, ICleanable, IDestructable
     healthComponent.ResetHealth();
 
     damageFlash.ResetFlash();
+
+    turbineSoundSource.enabled = false;
   }
 
   private IEnumerator DestructAfterJammed(float delay = 1f)
