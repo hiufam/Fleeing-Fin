@@ -2,7 +2,13 @@ using UnityEngine;
 
 public class Spike : ChunkObject
 {
+  [Header("Attributes")]
   public float damage = 1f;
+  
+  [Header("SFX")]
+  public AudioSource electricitySoundSource;
+
+  [Header("Misc")]
   public Sprite disabledSprite;
 
   private SimpleAnimator simpleAnimator;
@@ -63,6 +69,12 @@ public class Spike : ChunkObject
   {
     base.EnableChunkObject();
 
+    Init();
+  }
+
+  public void Init()
+  {
+    electricitySoundSource.enabled = true;
     simpleAnimator.Play();
   }
 
@@ -73,6 +85,8 @@ public class Spike : ChunkObject
     simpleAnimator.Stop();
     spriteRenderer.sprite = disabledSprite;
     
+    electricitySoundSource.enabled = false;
+
     DisableChunkObject();
   }
   #endregion
