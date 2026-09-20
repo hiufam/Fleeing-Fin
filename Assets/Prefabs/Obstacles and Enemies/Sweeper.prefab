@@ -108,7 +108,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 12
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2840e8605a394ca4fa9d7035a539f291, type: 2}
+  m_fontAsset: {fileID: 0}
   m_sharedMaterial: {fileID: -3827738277835882623, guid: 2840e8605a394ca4fa9d7035a539f291, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -218,6 +218,7 @@ Transform:
   - {fileID: 954081556180249817}
   - {fileID: 8143331331932379898}
   - {fileID: 2119335108350250519}
+  - {fileID: 7019536723478158375}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &7816692539980873431
@@ -227,7 +228,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5982211354296073271}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -278,7 +279,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5bdbf1a9becba84c9b2b1347be59186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sweeper
+  objectPoolName: 
   chunkObjectActive: 1
+  chunkId:
+    x: 0
+    y: 0
   isClockwise: 0
   plasmaBeam: {fileID: 3974906576765794820}
   leftPlasmaBox: {fileID: 2499254992024254324}
@@ -310,6 +315,7 @@ MonoBehaviour:
   isSpin: 1
   minLength: 5
   maxLength: 7
+  electricalAudioSource: {fileID: 274715638261385604}
   minSpinSpeed: 10
   maxSpinSpeed: 100
   healthText: {fileID: 5453845804258558614}
@@ -439,7 +445,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: ID
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2840e8605a394ca4fa9d7035a539f291, type: 2}
+  m_fontAsset: {fileID: 0}
   m_sharedMaterial: {fileID: -3827738277835882623, guid: 2840e8605a394ca4fa9d7035a539f291, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -657,6 +663,73 @@ MonoBehaviour:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7769280566224941734, guid: c8fbca6d0bc0f644c9ced5e854950cf0, type: 3}
   m_PrefabInstance: {fileID: 1932302837808474204}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2628565254209159180
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7240798684274395190}
+    m_Modifications:
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6251454335089882533, guid: dbaf553448a9746408b038333079470c, type: 3}
+      propertyPath: m_Name
+      value: High Voltage Sound
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dbaf553448a9746408b038333079470c, type: 3}
+--- !u!82 &274715638261385604 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2861323185155131784, guid: dbaf553448a9746408b038333079470c, type: 3}
+  m_PrefabInstance: {fileID: 2628565254209159180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7019536723478158375 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4976738556843908139, guid: dbaf553448a9746408b038333079470c, type: 3}
+  m_PrefabInstance: {fileID: 2628565254209159180}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4062172558883237797
 PrefabInstance:

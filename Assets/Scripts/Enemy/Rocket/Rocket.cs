@@ -10,7 +10,7 @@ public struct RocketDifficulty
   public float attackTime;
 }
 
-
+// NOTE TO SELF: Add health component to this you stupid fuck
 public class Rocket : Enemy, ICleanable
 {
   [Header("Attribute")]
@@ -85,8 +85,6 @@ public class Rocket : Enemy, ICleanable
   private void OnTriggerEnter2D(Collider2D collision)
   {
     if (collision.gameObject.layer == 0) return; // default layer
-
-    Destruct();
     Hit(collision.gameObject);
   }
 
@@ -180,6 +178,7 @@ public class Rocket : Enemy, ICleanable
     if (gameObject.TryGetComponent(out HealthComponent healthComponent) && !isJammed)
     {
       healthComponent.AffectHealth(-damage, this.gameObject);
+      Destruct();
     }
   }
 

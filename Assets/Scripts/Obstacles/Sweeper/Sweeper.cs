@@ -29,14 +29,17 @@ public class Sweeper : ChunkObject
   public PlasmaBox leftPlasmaBox;
   public PlasmaBox rightPlasmaBox;
 
-  [Header("Object")]
+  [Header("Attributes")]
   public AnimationCurve finalRotateCurve;
   public bool isSpin = false;
   public int minLength = 5;
   public int maxLength = 7;
-
   public float minSpinSpeed = 10f;
   public float maxSpinSpeed = 30f;
+
+  [Header("SFX")]
+  [SerializeField] private AudioSource electricalAudioSource;
+
 
   [Header("Debugging")]
   public TextMeshPro healthText;
@@ -203,6 +206,8 @@ public class Sweeper : ChunkObject
     plasmaBeam.SetActive(true);
     leftPlasmaBox.gameObject.SetActive(true);
     rightPlasmaBox.gameObject.SetActive(true);
+
+    electricalAudioSource.gameObject.SetActive(true);
   }
 
   public override void DisableChunkObject()
@@ -225,6 +230,8 @@ public class Sweeper : ChunkObject
 
     isSpin = false;
     finalSpin = true;
+
+    electricalAudioSource.gameObject.SetActive(false);
 
     RemoveFromChunk();
 
