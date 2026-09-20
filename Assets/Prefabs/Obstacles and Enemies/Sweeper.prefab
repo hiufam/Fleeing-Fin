@@ -228,7 +228,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5982211354296073271}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -315,9 +315,9 @@ MonoBehaviour:
   isSpin: 1
   minLength: 5
   maxLength: 7
-  electricalAudioSource: {fileID: 274715638261385604}
   minSpinSpeed: 10
   maxSpinSpeed: 100
+  electricalAudioSource: {fileID: 274715638261385604}
   healthText: {fileID: 5453845804258558614}
   idText: {fileID: 8276672451516945584}
 --- !u!114 &6340220446147299379

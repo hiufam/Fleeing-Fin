@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -11,7 +12,7 @@ public struct RocketDifficulty
 }
 
 // NOTE TO SELF: Add health component to this you stupid fuck
-public class Rocket : Enemy, ICleanable
+public class Rocket : Enemy, ICleanable, IDestructable
 {
   [Header("Attribute")]
   public float damage = 1;
@@ -22,8 +23,13 @@ public class Rocket : Enemy, ICleanable
   [SerializeField] private ParticleSystem trailsParticles;
   [SerializeField] private ParticleSystem electricSparkParticles;
 
+  [Header("SFX")]
+  [SerializeField] private AudioClip explosionSoundClip;
+  [SerializeField] private AudioSource turbineSoundSource;
+
   [Header("Object")]
   [SerializeField] private SpriteRenderer dischargeSprite;
+  [SerializeField] private DamageFlash damageFlash;
   [SerializeField] private Animator animator;
 
   public float speed = 2f;
@@ -40,6 +46,7 @@ public class Rocket : Enemy, ICleanable
   private Vector3 trailLocalRot = new Vector3(0, 0, 180);
   private RocketPool rocketPool;
   private Rigidbody2D rb;
+  private HealthComponent healthComponent;
   private ParticleSystem debrisParticlesInstance;
   private ParticleSystem explosionParticlesInstance;
   private ParticleSystem electricSparkParticlesInstance;
@@ -50,6 +57,7 @@ public class Rocket : Enemy, ICleanable
   private void Awake()
   {
     rb = GetComponent<Rigidbody2D>();
+    healthComponent = GetComponent<HealthComponent>();
   }
 
   private void Start()
@@ -57,6 +65,9 @@ public class Rocket : Enemy, ICleanable
     rocketPool = EnemeyObjectPool.Instance.rocketPool;
 
     ObjectsCleaningManager.Instance.Register(this, gameObject);
+
+    healthComponent.OnNoHealth = Destruct;
+    healthComponent.OnHealthLose = TakeDamage;
   }
 
   private void OnEnable()
@@ -98,6 +109,9 @@ public class Rocket : Enemy, ICleanable
     animator.enabled = true;
     dischargeSprite.gameObject.SetActive(true);
     trailsParticles.Play();
+  
+    turbineSoundSource.enabled = true;
+    turbineSoundSource.pitch = UnityEngine.Random.Range(1, 1.2f);
   }
 
   public void Setup(RocketLaunchPad rocketLaunchPad)
@@ -145,6 +159,10 @@ public class Rocket : Enemy, ICleanable
     trailsParticles.transform.SetParent(transform);
     trailsParticles.transform.localPosition = trailLocalPos;
     trailsParticles.Stop();
+
+    healthComponent.ResetHealth();
+
+    damageFlash.ResetFlash();
   }
 
   private IEnumerator DestructAfterJammed(float delay = 1f)
@@ -160,7 +178,7 @@ public class Rocket : Enemy, ICleanable
     Destruct();
   }
 
-  private void Destruct()
+  public void Destruct()
   {
     if (!gameObject.activeSelf) return;
 
@@ -171,6 +189,14 @@ public class Rocket : Enemy, ICleanable
     onDestruct?.Invoke();
     SpawnExplosionParticles();
     SpawnDebisParticles();
+
+    damageFlash.ResetFlash();
+
+    SoundFXManager.instance.PlaySoundFXClip(explosionSoundClip, transform, 
+      pitch: new(2, 3f)
+    );
+
+    turbineSoundSource.enabled = false;
   }
 
   private void Hit(GameObject gameObject)
@@ -180,6 +206,11 @@ public class Rocket : Enemy, ICleanable
       healthComponent.AffectHealth(-damage, this.gameObject);
       Destruct();
     }
+  }
+
+  private void TakeDamage(GameObject source)
+  {
+    damageFlash.CallDamageFlash();
   }
 
   private void SpawnExplosionParticles()

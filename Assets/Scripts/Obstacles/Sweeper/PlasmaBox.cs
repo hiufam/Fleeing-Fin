@@ -42,7 +42,7 @@ public class PlasmaBox : MonoBehaviour, ICleanable, IEnemy
     sweeper = GetComponentInParent<Sweeper>();
 
     healthComponent.OnNoHealth += Destruct;
-    healthComponent.OnHealthLose = Hit;
+    healthComponent.OnHealthLose = TakeDamage;
   }
 
   private void Start()
@@ -101,7 +101,7 @@ public class PlasmaBox : MonoBehaviour, ICleanable, IEnemy
     transform.SetLocalPositionAndRotation(initLocalPosition, Quaternion.identity);
   }
 
-  public void Hit(GameObject source)
+  public void TakeDamage(GameObject source)
   {
     if (!sweeper.gameObject.activeSelf) return;
 

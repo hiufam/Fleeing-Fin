@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1600103763314238163}
   - component: {fileID: 3527245537794186868}
+  - component: {fileID: 7059904054688048701}
   m_Layer: 6
   m_Name: Layer 1
   m_TagString: Untagged
@@ -58,7 +59,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 160191fb68ac6b447b8a1e7205eb18aa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -91,6 +92,53 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &7059904054688048701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054907499514332226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9914a434f08cbb42a94c7913570f8fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.25
+  flashSpeedCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -8.250247
+      outSlope: -8.250247
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.09942527
+      value: 0.17971691
+      inSlope: -4.7218933
+      outSlope: -4.7218933
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.25
+      value: 0
+      inSlope: -1.1935397
+      outSlope: -1.1935397
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &5539284670103071490
 GameObject:
   m_ObjectHideFlags: 0
@@ -129,6 +177,7 @@ Transform:
   - {fileID: 159633538756001322}
   - {fileID: 8763165098923078408}
   - {fileID: 1600103763314238163}
+  - {fileID: 1632737043407820675}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &7616931731102759666
@@ -216,7 +265,10 @@ MonoBehaviour:
   debrisParticles: {fileID: 3638987482067826258, guid: 46577b9aedf81344a93157a9edcd2e27, type: 3}
   trailsParticles: {fileID: 3605727896978828722}
   electricSparkParticles: {fileID: 2190975149755439544, guid: 663831c74b3b6a84197a8d3eadcc038b, type: 3}
+  explosionSoundClip: {fileID: 8300000, guid: 7b6eadaea7af0054eaf515c87290e1c5, type: 3}
+  turbineSoundSource: {fileID: 8362409005000737312}
   dischargeSprite: {fileID: 6912722883855433945}
+  damageFlash: {fileID: 7059904054688048701}
   animator: {fileID: 5272868176073976329}
   speed: 16
   lifeDuration: 5
@@ -466,6 +518,77 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1001 &6032651869771926440
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1659852958649489153}
+    m_Modifications:
+    - target: {fileID: 2861323185155131784, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6251454335089882533, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+      propertyPath: m_Name
+      value: Rocket Turbine Sound
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+--- !u!4 &1632737043407820675 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4976738556843908139, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+  m_PrefabInstance: {fileID: 6032651869771926440}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &8362409005000737312 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2861323185155131784, guid: ceaf8fd53f73f38458bef8c45a0cc5be, type: 3}
+  m_PrefabInstance: {fileID: 6032651869771926440}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8303256660834370422
 PrefabInstance:
   m_ObjectHideFlags: 0

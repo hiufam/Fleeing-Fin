@@ -49,11 +49,14 @@ public class Sweeper : ChunkObject
   private int spinDirection = 1;
   private bool finalSpin = false;
   private float finalSpeedTime;
+  private Collider2D cl;
 
   public override ObjectType Type =>  ObjectType.Sweeper;
 
   private void Awake()
   {
+    cl = GetComponent<Collider2D>();
+
     if (leftPlasmaBox.TryGetComponent(out HealthComponent healthComponent)) {
       healthComponent.OnNoHealth += Destruct;
     }
@@ -208,6 +211,8 @@ public class Sweeper : ChunkObject
     rightPlasmaBox.gameObject.SetActive(true);
 
     electricalAudioSource.gameObject.SetActive(true);
+
+    cl.enabled = true;
   }
 
   public override void DisableChunkObject()
@@ -232,6 +237,7 @@ public class Sweeper : ChunkObject
     finalSpin = true;
 
     electricalAudioSource.gameObject.SetActive(false);
+    cl.enabled = false;
 
     RemoveFromChunk();
 

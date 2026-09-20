@@ -34,8 +34,8 @@ public class Shockwave : MonoBehaviour
     GameObject go = collision.gameObject;
     Transform goT = go.transform;
 
-    if (go.TryGetComponent(out ChunkObject chunkObject))
-      chunkObject.Destruct();
+    if (go.TryGetComponent(out IDestructable destroyableObj))
+      destroyableObj.Destruct();
 
     if (go.TryGetComponent(out Rigidbody2D rb))
     {
