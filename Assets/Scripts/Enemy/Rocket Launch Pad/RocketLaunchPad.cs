@@ -8,6 +8,10 @@ public class RocketLaunchPad : Enemy
   [SerializeField] private Transform holder;
   [SerializeField] private Rocket rocketPrefab;
 
+  [Header("SFX")]
+  [SerializeField] private AudioClip releaseSoundClip;
+
+  [Header("Debug")]
   public Vector2 destination;
   public AnimationCurve animationCurve;
 
@@ -200,10 +204,18 @@ public class RocketLaunchPad : Enemy
       direction = (origin - (Vector2)transform.localPosition).normalized;
 
       if (rocket.rocketLaunchPad && rocket.rocketLaunchPad.GetEntityId() == GetEntityId())
-        rocket.Activate(lookDirection);
+        Attack(rocket);
 
       rocket = null;
     }
+  }
+
+  private void Attack(Rocket rocket)
+  {
+    rocket.Activate(lookDirection);
+    SoundFXManager.instance.PlaySoundFXClip(releaseSoundClip, transform, 
+      pitch: new(1, 1.2f)
+    );
   }
 
   private void Move(Vector2 origin, Vector2 dir)

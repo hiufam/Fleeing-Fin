@@ -109,6 +109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RocketLauncher
   holder: {fileID: 8502271776478240374}
   rocketPrefab: {fileID: 7135048436907137079, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
+  releaseSoundClip: {fileID: 8300000, guid: 1a4d0204b7a499f4b89b83488a424aa4, type: 3}
   destination: {x: 0, y: 0}
   animationCurve:
     serializedVersion: 2
@@ -146,6 +147,7 @@ MonoBehaviour:
   enableAim: 1
   isActivated: 0
   speed: 20
+  destinationTolerance: 0.2
   speedModifier: 50
   attackTime: 1
   despawnTime: 4
