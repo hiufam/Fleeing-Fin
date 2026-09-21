@@ -169,7 +169,6 @@ MonoBehaviour:
   coolDown: 0.5
   reloadTime: 1
   usageDuration: 3
-  rotationRef: {fileID: 0}
   spinSpeed: 40
   damage: 6
   isEnabled: 0
@@ -185,6 +184,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c4b48bfcf2c2614497315843368fca6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
-  maxHealth: 3
+  shieldComponent: {fileID: 0}
+  maxHealth: 4
+  health: 4
   isInvulnerable: 0
   isDead: 0
