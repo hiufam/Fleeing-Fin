@@ -6,7 +6,11 @@ using UnityEngine;
 
 public class SkillSlots : MonoBehaviour
 {
+  [Header("Attributes")]
   public ItemSlotElement[] itemSlotElements;
+
+  [Header("SFX")]
+  [SerializeField] private AudioSource unequipSoundSource;
 
   private GameManager gameManager;
 
@@ -32,6 +36,8 @@ public class SkillSlots : MonoBehaviour
     slot.RemoveItem();
 
     gameManager.skillsSet.RemoveSkill(item.attributes.id);
+    
+    unequipSoundSource.Play();
 
     // Rearrange items in skill slots
     int emptyIndex = 0;

@@ -258,6 +258,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemInfoOverlayElement
   closeOnClick: 1
   element: {fileID: 0}
+  equipSoundSource: {fileID: 0}
+  unequipSoundSource: {fileID: 0}
   equipButton: {fileID: 263569672022215558}
   removeButton: {fileID: 5311109609205548931}
 --- !u!114 &1825965695650222705

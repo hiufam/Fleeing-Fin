@@ -50,12 +50,18 @@ public class ItemInfoOverlayElement : MonoBehaviour
 
   public void OnEquip()
   {
+    if (!element) return;
+    element.PlayEquipSound();
+
     onEquip?.Invoke(element);
     if (closeOnClick) OnClose();
   }
 
   public void OnRemove()
   {
+    if (!element) return;
+    element.PlayUnequipSound();
+
     onRemove?.Invoke(element);
     if (closeOnClick) OnClose();
   }

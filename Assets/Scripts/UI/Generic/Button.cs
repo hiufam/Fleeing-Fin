@@ -7,6 +7,8 @@ public class Button : MonoBehaviour
   private static readonly int PressHash = Animator.StringToHash("Press");
   private static readonly int DefaultHash = Animator.StringToHash("Default");
 
+  [Header("SFX")]
+  [SerializeField] private AudioSource ClickSoundSource;
 
   public Action OnPressEvent;
 
@@ -22,6 +24,8 @@ public class Button : MonoBehaviour
     animator.ResetTrigger(DefaultHash);
     animator.SetTrigger(PressHash);
 
+    PlaySound();
+    
     OnPressEvent?.Invoke();
   }
 
@@ -29,5 +33,10 @@ public class Button : MonoBehaviour
   {
     animator.ResetTrigger(PressHash);
     animator.SetTrigger(DefaultHash);
+  }
+
+  public void PlaySound()
+  {
+    ClickSoundSource.Play();
   }
 }

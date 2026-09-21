@@ -9,7 +9,12 @@ public class ItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
   public bool isSelected = false;
   public bool isSelectable = true;
   public Item item;
-  
+
+  [Header("SFX")]
+  [SerializeField] private AudioSource highlightSoundSource;
+  [SerializeField] private AudioSource equipSoundSource;
+  [SerializeField] private AudioSource unequipSoundSource;
+
   [Header("UI")]
   public GameObject soldOutOverlay;
 
@@ -55,6 +60,8 @@ public class ItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
 
     frame.color = Color.yellow;
     onItemHighlighted?.Invoke(this);
+
+    highlightSoundSource.Play();
   }
 
   public void OnPointerExitEvent()
@@ -83,6 +90,17 @@ public class ItemElement : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
   {
     frame.color = Color.white;
     isSelected = false;
+  }
+
+  public void PlayEquipSound()
+  {
+    equipSoundSource.Play();
+  }
+
+
+  public void PlayUnequipSound()
+  {
+    unequipSoundSource.Play();
   }
 
   // Using interface so event can be bubbled

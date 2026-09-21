@@ -7,9 +7,6 @@ public class Modal : MonoBehaviour
 
   private void Awake()
   {
-
-    Close();
-  
     if (closeOnClickOutside)
     {
       UI.OnClick += DetectClickOutside;
@@ -23,14 +20,14 @@ public class Modal : MonoBehaviour
 
   public virtual void Open()
   {
-    gameObject.SetActive(true);
     background.SetActive(true);
+    gameObject.SetActive(true);
   } 
 
   public void Close()
   {
-    gameObject.SetActive(false);
     background.SetActive(false);    
+    gameObject.SetActive(false);
   } 
 
   private void DetectClickOutside(Vector2 pos)

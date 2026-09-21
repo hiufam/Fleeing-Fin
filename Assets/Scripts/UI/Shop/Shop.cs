@@ -25,6 +25,9 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
   [Header("UI")]
   public UnityEngine.UI.Button buyButton;
 
+  [Header("SFX")]
+  [SerializeField] private AudioSource purchaseAudioSource;
+
   [Header("UI - Scroll")]
   public Scrollbar scrollbar;
   public RectTransform scrollRect;
@@ -103,6 +106,8 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       price = shopItem.price,
       quantity = 1,
     });
+
+    purchaseAudioSource.Play();
 
     GameManager.Instance.Balance -= (int)shopItem.price;
     GameManager.Instance.SaveGame();  
