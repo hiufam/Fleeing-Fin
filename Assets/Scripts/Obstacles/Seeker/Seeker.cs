@@ -26,6 +26,9 @@ public class Seeker : ChunkObject, IEnemy
 
   [Header("SFX")]
   [SerializeField] private AudioClip explosionSoundClip;
+  [SerializeField] private AudioClip attackSoundClip;
+  [SerializeField] private AudioClip shortCircuitSoundClip;
+  [SerializeField] private AudioSource beepSoundSource;
 
   [Header("Object")]  
   [SerializeField] private SeekerElectricWave seekerElectricWave;
@@ -218,6 +221,11 @@ public class Seeker : ChunkObject, IEnemy
     hasAttacked = false;
   }
 
+  public void Beep()
+  {
+    beepSoundSource.Play();
+  }
+
   public void Attack(GameObject target)
   {
     direction = (target.transform.position - transform.position).normalized; 
@@ -306,6 +314,10 @@ public class Seeker : ChunkObject, IEnemy
     SpawnSmokeTrailingParticles();
     SpawnElectricSparkParticles();
     RagdollSimulate();
+
+    SoundFXManager.instance.PlaySoundFXClip(shortCircuitSoundClip, transform, 
+      pitch: new(1, 1.2f)
+    );
   }
 
   private void Hit(GameObject source)
@@ -328,6 +340,10 @@ public class Seeker : ChunkObject, IEnemy
       timerFlash.StopTimerFlash();
 
       seekerElectricWave.ActivateAttack(onAttackEnd: SelfDeactivate);
+
+      SoundFXManager.instance.PlaySoundFXClip(attackSoundClip, transform, 
+        pitch: new(1, 1.2f)
+      );
     }
   }
 

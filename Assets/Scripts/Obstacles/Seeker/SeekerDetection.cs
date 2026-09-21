@@ -13,12 +13,15 @@ public class SeekerDectection : MonoBehaviour
       seeker.detectionOutline.SetColor(Color.red);
       seeker.stateContext.TransitionTo(seeker.seekingState);
 
+      seeker.Beep();
+
       seeker.timerFlash.CallTimerFlash(
         isLoop: true, 
         loopCount: -1,
         flashTimeLoopModifier: -0.2f,
         maxFlashTime: 1f,
-        minFlashTime: 0.25f
+        minFlashTime: 0.25f,
+        onFlashFinished: seeker.Beep
       );
     }
   }

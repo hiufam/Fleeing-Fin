@@ -37,7 +37,8 @@ public class TimerFlash : MonoBehaviour
     float minFlashTime = 0f, 
     float maxFlashTime = 0f,
     bool isLoop = false,
-    int loopCount = 0
+    int loopCount = 0,
+    Action onFlashFinished = null
   )
   {
     timerFlashCoroutine = StartCoroutine(TimerFlasher(
@@ -45,7 +46,8 @@ public class TimerFlash : MonoBehaviour
       minFlashTime, 
       maxFlashTime, 
       isLoop, 
-      loopCount
+      loopCount,
+      onFlashFinished
     ));
   }
 
@@ -76,7 +78,8 @@ public class TimerFlash : MonoBehaviour
     float minFlashTime = 0f, 
     float maxFlashTime = 0f,
     bool isLoop = false,
-    int loopCount = 0)
+    int loopCount = 0,
+    Action onFlashFinished = null)
   {
     // Set color
     SetFlashColor();
@@ -109,6 +112,8 @@ public class TimerFlash : MonoBehaviour
         {
           loopCounter++;
         }
+        
+        onFlashFinished?.Invoke();
       }
 
       yield return null;
