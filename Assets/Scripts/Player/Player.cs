@@ -26,10 +26,15 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   public Vector2 shotgunOriginPosition;
   public float speed = 1;
 
+  [Header("Particles")]
+  [SerializeField] private ParticleSystem electricSparkParticles;
+
+
   [Header("SFX")]
   [SerializeField] private AudioSource CoinPickupSoundSource;
   [SerializeField] private AudioSource ItemPickupSoundSource;
   [SerializeField] private AudioClip CoinPickupSoundClip;
+  [SerializeField] private AudioClip shockSoundClip;
 
   [Header("Items")]
   public ShieldBubble shieldBubble;
@@ -78,6 +83,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   private ShieldComponent shieldComponent;
   private DamageFlash damageFlash;
   private SpriteRenderer spriteRenderer;
+  private ParticleSystem electricSparkParticlesInstance;
+
   private GameManager gameManager;
 
   static private Player[] players = new Player[1];
@@ -124,8 +131,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     shockedState = new PlayerShockedState(this);
     stateContext = new StateContext(moveState);
 
-    healthComponent.OnHealthLose = OnHit;
-    healthComponent.OnNoHealth = () => EndGame();
+    healthComponent.OnHealthLose = TakeDamage;
+    healthComponent.OnNoHealth = EndGame;
     healthComponent.OnHealthChange = (source, finalValue) => HealthCheck((int)finalValue);
 
     shieldComponent.OnShieldLose = OnHitShield;
@@ -545,7 +552,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     EnterInvulnerable();
   }
 
-  private void OnHit(GameObject source)
+  private void TakeDamage(GameObject source)
   {
     if (!source) return;
 
@@ -557,12 +564,20 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
         )
       {
         stateContext.TransitionTo(shockedState);
+        
+        SpawnElectricSparkParticles();
+
+        SoundFXManager.instance.PlaySoundFXClip(shockSoundClip, transform, 1f);
       }
     }
 
     if (source.TryGetComponent(out Shredder shredder))
     {
       stateContext.TransitionTo(shockedState);
+
+      SpawnElectricSparkParticles();
+
+      SoundFXManager.instance.PlaySoundFXClip(shockSoundClip, transform, 1f);
     }
 
     StartCoroutine(FreezeTime(onUnfreeze: () =>
@@ -570,6 +585,11 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
       stateContext.TransitionTo(moveState);
       EnterInvulnerable();
     }));
+  }
+
+  private void SpawnElectricSparkParticles()
+  {
+    electricSparkParticlesInstance = Instantiate(electricSparkParticles, transform.position, Quaternion.identity);
   }
 
   private void EnterInvulnerable()
