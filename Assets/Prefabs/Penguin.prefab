@@ -36,6 +36,7 @@ Transform:
   - {fileID: 8847115390004535098}
   - {fileID: 3878431244917069633}
   - {fileID: 8564057394459222409}
+  - {fileID: 8399077953959494588}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &885061880676898436
@@ -123,13 +124,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccc504b4d54889e4fb7922f7dc8ba1c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Penguin
+  objectPoolName: 
   chunkObjectActive: 1
+  chunkId:
+    x: 0
+    y: 0
   speed: 3
+  quackInterval: 1
+  quackChance: 0.2
   skins:
   - {fileID: -6873895679171451485, guid: 63adf61c21663324d8312b9a9ad430a3, type: 3}
   - {fileID: 6469596102572431289, guid: e85a1c09d6186224e99a664cb6eb988c, type: 3}
   spriteRenderer: {fileID: 172959867140481111}
   animator: {fileID: 6616821468271014112}
+  quackSoundClip: {fileID: 8300000, guid: a26127096b9db22418295d32122c061b, type: 3}
+  quackSoundSource: {fileID: 1597124174394627615}
   idleTime:
     x: 1
     y: 5
@@ -614,3 +623,70 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 7010333183130028803}
   m_maskType: 0
+--- !u!1001 &3575692899863093143
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 666556322146511549}
+    m_Modifications:
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6251454335089882533, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+      propertyPath: m_Name
+      value: Quack
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+--- !u!82 &1597124174394627615 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2861323185155131784, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+  m_PrefabInstance: {fileID: 3575692899863093143}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8399077953959494588 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4976738556843908139, guid: 5e36ffd3883ab0c409c3582dbdd8682f, type: 3}
+  m_PrefabInstance: {fileID: 3575692899863093143}
+  m_PrefabAsset: {fileID: 0}

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Xml;
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
@@ -17,11 +18,17 @@ public struct PenguinPlatform
 
 public class Penguin : NPC
 {
-  [Header("Object")]
+  [Header("Attributes")]
   public float speed = 2f;
+  public float quackInterval = 3f;
+  public float quackChance = 0.2f;
   public Sprite[] skins;
   public SpriteRenderer spriteRenderer;
   public Animator animator;
+
+  [Header("SFX")]
+  [SerializeField] private AudioClip quackSoundClip;
+  [SerializeField] private AudioSource quackSoundSource;
 
   [Header("State Machine")]
   public float2 idleTime = new float2(1, 2);
@@ -44,6 +51,7 @@ public class Penguin : NPC
   private Collider2D penguinPlatformCollider;
   private Rigidbody2D rb;
   private Transform spriteTransform;
+  private Coroutine quackCoroutine;
 
   #region Data Fetching
   public override object GetData()
@@ -152,6 +160,8 @@ public class Penguin : NPC
     base.EnableChunkObject();
 
     Reanimate();
+
+    quackCoroutine = StartCoroutine(Quack());
   }
 
   public override void DisableChunkObject()
@@ -160,6 +170,9 @@ public class Penguin : NPC
 
     animator.speed = 0f;
     penguinPlatform = null;
+
+    if (quackCoroutine != null)
+      StopCoroutine(quackCoroutine);
   }
 
   public override void Destruct()
@@ -205,5 +218,32 @@ public class Penguin : NPC
     }
 
     RemoveFromPool();
+  }
+
+  private IEnumerator Quack()
+  {
+    float elapsedTime = 0f;
+
+    while (elapsedTime < quackInterval)
+    {
+      elapsedTime += Time.deltaTime;
+
+      if (elapsedTime >= quackInterval)
+      {
+        float chance = UnityEngine.Random.value;
+
+        if (chance < quackChance)
+        {
+          float pitch = UnityEngine.Random.Range(0.5f, 1.5f);
+          
+          quackSoundSource.pitch = pitch;
+          quackSoundSource.Play();
+        }
+          
+        elapsedTime = 0f;
+      }
+
+      yield return null;
+    }
   }
 }
