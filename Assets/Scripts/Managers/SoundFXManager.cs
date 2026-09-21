@@ -26,7 +26,7 @@ public class SoundFXManager : MonoBehaviour
       instance = this;
   }
 
-  public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float? volume = null, float2? pitch = null)
+  public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float? volume = null, float2? pitch = null, float? solidPitch = null)
   {    
     if (soundCounts.TryGetValue(audioClip, out int count))
     {
@@ -62,6 +62,10 @@ public class SoundFXManager : MonoBehaviour
     
     if (pitch != null)
       audioSource.pitch = UnityEngine.Random.Range(pitch.Value.x, pitch.Value.y);
+
+    if (solidPitch != null)
+      audioSource.pitch = solidPitch.Value;
+
 
     audioSource.Play();
 

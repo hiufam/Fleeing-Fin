@@ -14,10 +14,12 @@ public class ShieldPowerup : Powerup
   void OnTriggerEnter2D(Collider2D collision)
   {
     GameObject go = collision.gameObject;
-    if (go.layer == 3)
+    if (go.TryGetComponent(out Player player))
     {
       gameObject.SetActive(false);
+
       SpawnShieldParticles();
+      player.PlayPickupItemSound();
 
       if (go.TryGetComponent(out ShieldComponent shieldComponent))
       {

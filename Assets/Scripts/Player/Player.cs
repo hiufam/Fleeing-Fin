@@ -26,6 +26,11 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   public Vector2 shotgunOriginPosition;
   public float speed = 1;
 
+  [Header("SFX")]
+  [SerializeField] private AudioSource CoinPickupSoundSource;
+  [SerializeField] private AudioSource ItemPickupSoundSource;
+  [SerializeField] private AudioClip CoinPickupSoundClip;
+
   [Header("Items")]
   public ShieldBubble shieldBubble;
   public Shockwave shockwave;
@@ -60,6 +65,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   private float movementY;
   private float bgDrag = 0.01f;
   private float damageInvulnerabilityTimer = 0f;
+  private int coinSoundLoopMax = 5;
+  private int coinSoundCount = 0;
   private Rigidbody2D rb;
   private Collider2D cl;
   private SpriteRenderer sprite;
@@ -220,6 +227,21 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     customCamera.StartFollow(gameObject);
 
     healthComponent.ResetHealth();
+  }
+
+  public void PlayPickupCoinSound()
+  {
+    float pitch = 1f + coinSoundCount / (float)coinSoundLoopMax * 0.5f;
+    
+    CoinPickupSoundSource.pitch = pitch;    
+    CoinPickupSoundSource.Play();
+
+    coinSoundCount = (coinSoundCount + 1) % coinSoundLoopMax;
+  }
+
+  public void PlayPickupItemSound()
+  {
+    ItemPickupSoundSource.Play();
   }
 
   private void EquipWeapon(Weapon weapon)

@@ -145,6 +145,7 @@ public class Coin : Powerup
       onCollected?.Invoke();
 
       SpawnCoinParticles();
+      player.PlayPickupCoinSound();
       
       int coinCount = gameManager.doubleCoinWhenCollect ? 2 : 1;
       gameManager.ChangeCoinCount(coinCount);
