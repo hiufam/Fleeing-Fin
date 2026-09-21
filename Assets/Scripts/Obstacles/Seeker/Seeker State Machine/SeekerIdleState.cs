@@ -13,4 +13,8 @@ public class SeekerIdleState : State
   {
     // Debug.Log("idle");
   }
+
+  public override void OnExist()
+  {
+  }
 }

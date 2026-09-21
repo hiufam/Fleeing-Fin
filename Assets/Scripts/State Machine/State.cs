@@ -11,5 +11,7 @@ public abstract class State
   }
 
   public abstract void OnEnter();
+  public abstract void OnExist();
+
   public virtual void OnFixedUpdate() {}
 }

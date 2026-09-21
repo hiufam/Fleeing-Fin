@@ -13,4 +13,8 @@ public class SeekerSeekingState : State
   {
     // Debug.Log("seeking");
   }
+
+  public override void OnExist()
+  {
+  }
 }

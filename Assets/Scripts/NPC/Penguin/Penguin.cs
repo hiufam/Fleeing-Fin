@@ -29,6 +29,8 @@ public class Penguin : NPC
   [Header("SFX")]
   [SerializeField] private AudioClip quackSoundClip;
   [SerializeField] private AudioSource quackSoundSource;
+  [SerializeField] private AudioSource walkSoundSource;
+
 
   [Header("State Machine")]
   public float2 idleTime = new float2(1, 2);
@@ -173,6 +175,8 @@ public class Penguin : NPC
 
     if (quackCoroutine != null)
       StopCoroutine(quackCoroutine);
+
+    StopWalkSound();
   }
 
   public override void Destruct()
@@ -193,6 +197,17 @@ public class Penguin : NPC
     transform.rotation = Quaternion.identity;
     rb.angularVelocity = 0f;
     rb.linearVelocity = Vector2.zero;
+  }
+
+  public void PlayWalkSound()
+  {
+    walkSoundSource.Play();
+  }
+
+
+  public void StopWalkSound()
+  {
+    walkSoundSource.Stop();
   }
 
   private void PickSkin()

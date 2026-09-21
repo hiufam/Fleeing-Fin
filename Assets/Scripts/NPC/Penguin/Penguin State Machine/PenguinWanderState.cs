@@ -30,6 +30,8 @@ public class PenguinWanderState : State
   {
     if (!penguin.gameObject.activeSelf) return;
 
+    penguin.PlayWalkSound();
+
     maxWanderTime = Random.Range(penguin.wanderTime.x, penguin.wanderTime.y);
     animator.Play(Penguin.PenguinMoveHash);
     platform = penguin.penguinPlatform;
@@ -53,6 +55,13 @@ public class PenguinWanderState : State
     }
 
     wanderTime = 0f;
+  }
+
+  public override void OnExist()
+  {
+    if (!penguin.gameObject.activeSelf) return;
+
+    penguin.StopWalkSound();
   }
 
   public override void OnFixedUpdate()

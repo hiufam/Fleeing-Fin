@@ -23,6 +23,10 @@ public class PenguinIdleState : State
     idleTimer = 0f;
   }
 
+  public override void OnExist()
+  {
+  }
+
   public override void OnFixedUpdate()
   {
     base.OnFixedUpdate();

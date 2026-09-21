@@ -21,4 +21,8 @@ public class PlayerMoveState : State
       ragDdollSpriteRenderer.sprite = player.moveSprite;      
     }  
   }
+
+  public override void OnExist()
+  {
+  }
 }

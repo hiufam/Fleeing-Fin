@@ -15,14 +15,18 @@ MonoBehaviour:
   challengeDifficultyIncreaseRate: 150
   challengeDifficulties:
   - sideRockets: 0
-    obstaclesSpawnChance: 0.3
+    obstaclesSpawnChance: 0
     overrideObjectsDensityScale: 40
     obstacles: 01000000
   - sideRockets: 0
-    obstaclesSpawnChance: 0.5
+    obstaclesSpawnChance: 1
+    overrideObjectsDensityScale: 40
+    obstacles: 01000000
+  - sideRockets: 0
+    obstaclesSpawnChance: 1
     overrideObjectsDensityScale: 50
     obstacles: 0100000000000000
   - sideRockets: 0
-    obstaclesSpawnChance: 0.6
+    obstaclesSpawnChance: 1
     overrideObjectsDensityScale: 50
-    obstacles: 0100000000000000
+    obstacles: 010000000000000002000000

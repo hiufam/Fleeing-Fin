@@ -22,4 +22,8 @@ public class PlayerShockedState : State
       ragDdollSpriteRenderer.sprite = player.shockedSprite;      
     }  
   }
+
+  public override void OnExist()
+  {
+  }
 }
