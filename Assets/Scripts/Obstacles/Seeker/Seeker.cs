@@ -341,7 +341,8 @@ public class Seeker : ChunkObject, IEnemy
 
       seekerElectricWave.ActivateAttack(onAttackEnd: SelfDeactivate);
 
-      SoundFXManager.instance.PlaySoundFXClip(attackSoundClip, transform, 
+      SoundFXManager.instance.PlaySoundFXClip(attackSoundClip, transform,
+        volume: 0.4f,
         pitch: new(1, 1.2f)
       );
     }
