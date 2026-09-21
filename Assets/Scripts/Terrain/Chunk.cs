@@ -45,6 +45,7 @@ public struct ChunkSpriteItem
   }
 }
 
+[Serializable]
 public class ChunkData
 {
   public int x;

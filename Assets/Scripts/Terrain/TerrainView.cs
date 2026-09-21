@@ -243,6 +243,8 @@ public class TerrainView : MonoBehaviour
     heightLoopMultiplier = 0;
     removalHeightLoopMultiplier = 0;
 
+    if (playerAbsoluteChunkIndex.y == 0 && playerAbsoluteChunkIndex.x == 0)
+      GenerateChunkWithMuliplier(chunkWidth, chunkHeight, int2.zero);
   }
 
   private void UpdateVariables()

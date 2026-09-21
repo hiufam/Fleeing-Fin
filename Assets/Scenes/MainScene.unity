@@ -17999,7 +17999,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1658490115}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.2998683
+  m_Size: 0.2998682
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -20608,7 +20608,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -28.698158}
+  m_AnchoredPosition: {x: 0, y: -28.69815}
   m_SizeDelta: {x: 148, y: 143.3963}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1207156959
@@ -35835,10 +35835,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1463458027}
     m_Modifications:
-    - target: {fileID: 1675226035776091516, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
-      propertyPath: m_Volume
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 3182193652412928771, guid: 74c4de3cd838f984aaf41864e6db8d2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
