@@ -35,10 +35,11 @@ public class Bullet : Projectile
   {
     GameObject collidedGameObj = collision.gameObject;
 
+    if (gameObject.activeSelf)
+      pool.Release(this);
+
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
     {
-      if (gameObject.activeSelf)
-        pool.Release(this);
 
       healthComponent.AffectHealth(-damage);
       

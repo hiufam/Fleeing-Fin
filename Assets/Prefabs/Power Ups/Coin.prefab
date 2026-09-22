@@ -53,6 +53,7 @@ MonoBehaviour:
     y: 0
   coinParticles: {fileID: 2549278082586392781, guid: d1b9da383ade0b843b4d98f342a81468, type: 3}
   simpleAnimator: {fileID: 7330879584522801033}
+  coinBundle: {fileID: 0}
 --- !u!61 &72135939991541358
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -69,7 +70,7 @@ BoxCollider2D:
     m_Bits: 9
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2

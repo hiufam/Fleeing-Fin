@@ -27,12 +27,12 @@ public class Slug : Projectile
   {
     GameObject collidedGameObj = collision.gameObject;
     // Destroy(gameObject);
+    
+    if (gameObject.activeSelf)
+      pool.Release(this);
 
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
     {
-      if (gameObject.activeSelf)
-        pool.Release(this);
-
       healthComponent.AffectHealth(-damage);
 
       if (collidedGameObj.TryGetComponent(out IEnemy enemy) && eTypes.Contains(enemy.EType))
