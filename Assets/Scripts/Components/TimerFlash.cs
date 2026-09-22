@@ -53,7 +53,9 @@ public class TimerFlash : MonoBehaviour
 
   public void StopTimerFlash()
   {
-    StopCoroutine(timerFlashCoroutine);
+    if (timerFlashCoroutine != null)
+      StopCoroutine(timerFlashCoroutine);
+    
     SetFlashAmount(0);
   }
 

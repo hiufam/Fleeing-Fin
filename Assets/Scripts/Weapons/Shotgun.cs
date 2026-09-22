@@ -15,6 +15,7 @@ public class Shotgun : Weapon
   [Header("SFX")]
   [SerializeField] private AudioClip shotgunSoundClip; 
   [SerializeField] private AudioClip pumpSoundClip; 
+  [SerializeField] private AudioClip altShotSoundClip;
 
   [Header("Attributes")]
   public float muzzleFlashTime = 0.1f;
@@ -166,6 +167,11 @@ public class Shotgun : Weapon
     }
 
     anim.Play("Shoot");
+
+    SoundFXManager.instance.PlaySoundFXClip(altShotSoundClip, transform, 
+      volume: 0.8f, 
+      pitch: new(1, 1.2f)
+    );
 
     return true;
   }

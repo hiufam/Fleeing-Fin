@@ -208,7 +208,9 @@ MonoBehaviour:
   muzzleSpriteRenderer: {fileID: 3029727907471416621}
   shellPrefab: {fileID: 6829311977982246753, guid: 0697470cec32307408b91f141818cdaf, type: 3}
   casingSpawnPosition: {fileID: 4274520886158670697}
-  shotgunSoundClip: {fileID: 8300000, guid: 2e5428d5f1bf923439f7138bad9abc24, type: 3}
+  shotgunSoundClip: {fileID: 8300000, guid: e785ed34001e9774c880384cb14909f4, type: 3}
+  pumpSoundClip: {fileID: 8300000, guid: 3e882e5528907544bb6e9106ccf55608, type: 3}
+  altShotSoundClip: {fileID: 8300000, guid: 2e5428d5f1bf923439f7138bad9abc24, type: 3}
   muzzleFlashTime: 0.05
   spriteRenderer: {fileID: 1708465514401180626}
   mainNextUseTimeStamp: 0

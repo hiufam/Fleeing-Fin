@@ -36336,18 +36336,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shotgun
       objectReference: {fileID: 0}
-    - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
-      propertyPath: pumpSoundClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 3e882e5528907544bb6e9106ccf55608, type: 3}
-    - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
-      propertyPath: gunshotSoundClip
-      value: 
-      objectReference: {fileID: 8300000, guid: e42e3893f77529048864d2e2373fe37e, type: 3}
-    - target: {fileID: 4933561544059359070, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
-      propertyPath: shotgunSoundClip
-      value: 
-      objectReference: {fileID: 8300000, guid: e785ed34001e9774c880384cb14909f4, type: 3}
     - target: {fileID: 8199576373371012233, guid: e71f6b3117019ee42b58b8c7440a0156, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6
