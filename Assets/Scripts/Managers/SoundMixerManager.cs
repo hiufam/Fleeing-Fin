@@ -50,12 +50,9 @@ public class SoundMixerManager : MonoBehaviour
     if (PlayerPrefs.HasKey(key))
     {
       float value = PlayerPrefs.GetFloat(key);
-      
-      Debug.Log(value);
       return value;
     }
     
-    Debug.Log("NO KET");
     return defaultValue;
   }
 }

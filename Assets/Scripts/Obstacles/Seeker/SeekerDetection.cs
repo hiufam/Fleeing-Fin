@@ -4,6 +4,11 @@ public class SeekerDectection : MonoBehaviour
 {
   public Seeker seeker;
 
+  private void OnDisable()
+  {
+    seeker.timerFlash.StopTimerFlash();
+  }
+
   void OnTriggerEnter2D(Collider2D collision)
   {
     // Check if collider is from player
