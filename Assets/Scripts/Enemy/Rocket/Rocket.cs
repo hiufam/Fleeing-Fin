@@ -157,7 +157,7 @@ public class Rocket : Enemy, ICleanable, IDestructable
     dischargeSprite.gameObject.SetActive(false);
 
     trailsParticles.transform.SetParent(transform);
-    trailsParticles.transform.localPosition = trailLocalPos;
+    trailsParticles.transform.SetLocalPositionAndRotation(trailLocalPos, Quaternion.Euler(0f, 0f, 180f));
     trailsParticles.Stop();
 
     healthComponent.ResetHealth();
