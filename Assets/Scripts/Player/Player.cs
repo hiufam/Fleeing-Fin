@@ -230,6 +230,12 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
       shotgunRB.simulated = false;
       shotgunRB.bodyType = RigidbodyType2D.Static;
     }
+    if (shotgun.TryGetComponent(out SpriteRenderer weaponSpriteRenderer))
+    {
+      weaponSpriteRenderer.sortingLayerName = "Foreground";
+      weaponSpriteRenderer.sortingOrder = 1;
+      weaponSpriteRenderer.flipY = false;
+    }
 
     customCamera.StartFollow(gameObject);
 
