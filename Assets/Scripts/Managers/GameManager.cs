@@ -124,6 +124,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   private UIManager uiManager;
   private ObjectsCleaningManager cleaningManager;
   private MusicManager musicManager;
+  private SoundMixerManager soundMixerManager;
 
   private List<IObserver> observers = new List<IObserver>();
 
@@ -153,6 +154,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     terrainView = GetComponent<TerrainView>();
     cleaningManager = GetComponent<ObjectsCleaningManager>();
     musicManager = GetComponent<MusicManager>();
+    soundMixerManager = GetComponent<SoundMixerManager>();
 
     terrainView.onAbsoluteIndicesChange += UpdateDifficulty;
 
@@ -183,6 +185,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     playerTransform = player.transform;
 
     skillsSet = player.GetComponent<SkillsSet>();
+
+    soundMixerManager.InitVolumeSet();
 
     LoadGame();
   }
