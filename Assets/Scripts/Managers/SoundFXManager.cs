@@ -9,11 +9,17 @@ public class SoundFXManager : MonoBehaviour
 {
   public static SoundFXManager instance;
   
-  public Dictionary<AudioClip, int> soundCounts = new();
+  [Header("Attributes")]
   public int maxDuplicatedSoundClips = 3;
   public float audibleRadius = 25f;
 
   [SerializeField] private AudioSource soundFXObject;
+  [SerializeField] private Sound soundPrefab;
+
+  private SoundPool soundPool;
+
+  [Header("Debug")]
+  public Dictionary<AudioClip, int> soundCounts = new();
 
   public void Reset()
   {
@@ -24,19 +30,15 @@ public class SoundFXManager : MonoBehaviour
   {
     if (instance == null)
       instance = this;
+  
+    soundPool = new(soundPrefab);
   }
 
   public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float? volume = null, float? volModifer = null, float2? pitch = null, float? solidPitch = null)
   {    
-    if (soundCounts.TryGetValue(audioClip, out int count))
-    {
-      if (soundCounts[audioClip] >= maxDuplicatedSoundClips)
-        return;
-      else 
-        soundCounts[audioClip] = count + 1;
-    }
-    else
-      soundCounts.Add(audioClip, 0);
+    if (soundCounts.TryGetValue(audioClip, out int count) && count >= maxDuplicatedSoundClips) return;
+    // else
+    //   soundCounts.Add(audioClip, 0);
 
     float finalVolume;
 
@@ -52,10 +54,11 @@ public class SoundFXManager : MonoBehaviour
       finalVolume = distanceVolume;
     }
 
-    AudioSource audioSource = Instantiate(soundFXObject, transform.position, Quaternion.identity);
+    Sound sound = soundPool.pool.Get();
+    sound.Init(audioClip, soundPool, soundCounts);
+    sound.transform.position = transform.position;
 
-    Sound sound = audioSource.AddComponent<Sound>();
-    sound.Init(audioClip);
+    AudioSource audioSource = sound.audioSource;
 
     audioSource.clip = audioClip;
     audioSource.volume = finalVolume;
@@ -73,7 +76,8 @@ public class SoundFXManager : MonoBehaviour
 
     float clipLength = audioSource.clip.length;
 
-    Destroy(audioSource.gameObject, clipLength);
+    // Destroy(audioSource.gameObject, clipLength);
+    sound.ReleaseTimer(clipLength);
   }
 
   public void PlaySoundFXClipMixture(AudioClip[] audioClips, Transform transform, float? volume = null, float? volModifer = null, float2? pitch = null)
