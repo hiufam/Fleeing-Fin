@@ -193,7 +193,7 @@ public class Sweeper : ChunkObject
     boxCollider2D.isTrigger = true;
     boxCollider2D.size = new Vector2(plasmaSprite.size.x, plasmaSprite.size.y);
 
-    LayerMask mask = LayerMask.GetMask("Player", "Player Projectile");
+    LayerMask mask = LayerMask.GetMask("Player");
 
     boxCollider2D.includeLayers = mask;
     boxCollider2D.excludeLayers = ~mask;
