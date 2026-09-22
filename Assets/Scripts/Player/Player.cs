@@ -414,6 +414,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     skillsSet.DisableAll();
 
     customCamera.StopFollow();
+
+    altWeapon.Remove();
   }
 
   private void EnableWeaponRagdoll()

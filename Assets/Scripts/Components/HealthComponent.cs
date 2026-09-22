@@ -8,6 +8,7 @@ public class HealthComponent : MonoBehaviour
   public float health = 3;
   public bool isInvulnerable = false;
   public bool isDead = false;
+  public bool affectSelfOnly = false;
 
   public Action OnNoHealth;
   public Action<GameObject> OnHealthLose;
@@ -44,6 +45,7 @@ public class HealthComponent : MonoBehaviour
 
   public void AffectHealth(float value, GameObject source = null)
   {
+    if (affectSelfOnly && source && source != gameObject) return;
     if (isInvulnerable && value < 0) return;
 
     float affectedValue = value;

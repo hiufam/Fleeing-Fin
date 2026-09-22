@@ -189,3 +189,4 @@ MonoBehaviour:
   health: 4
   isInvulnerable: 0
   isDead: 0
+  affectSelfOnly: 1

@@ -41,6 +41,12 @@ public abstract class Weapon : MonoBehaviour
     }
 	}
 
+	public void Remove()
+	{
+		OnRemove();
+	}
+
+
   public void Start()
   {
     usageCount = maxUsageCount;
@@ -69,7 +75,9 @@ public abstract class Weapon : MonoBehaviour
   {
     return usageCount;
   }
+
 	protected abstract bool OnUse(Vector2 direction, GameObject origin);
+	protected abstract void OnRemove();
 	protected abstract void OnUpdate();
 	protected abstract void OnStart();
 }

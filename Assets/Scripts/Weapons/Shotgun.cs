@@ -64,6 +64,11 @@ public class Shotgun : Weapon
     UpdateMuzzleFlashTimer();
   }
 
+  protected override void OnRemove()
+  {
+    Debug.Log("Weapon " + gameObject.name + " removal function doesn't exist");
+  }
+
   public void UseMain(Vector2 direction, GameObject origin, Action onUse, bool dealDamage = false)
   {
     if (mainNextUseTimeStamp > Time.time) return;

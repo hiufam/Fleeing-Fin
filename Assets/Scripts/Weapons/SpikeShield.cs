@@ -43,6 +43,11 @@ public class SpikeShield : Weapon
     };
   }
 
+  protected override void OnRemove()
+  {
+    Disable();
+  }
+
   protected override bool OnUse(Vector2 direction, GameObject origin)
   {
     if (isEnabled || usageTimer > 0) return false;
@@ -75,20 +80,18 @@ public class SpikeShield : Weapon
   }
  
   protected override void OnUpdate()
-  {    
+  {
+    if (!isEnabled) return;
     if (spinSpeed != 0)
     {
       rotationRef.RotateAround(rotationRef.position, Vector3.forward, spinSpeed * Time.deltaTime);
     }
 
-    if (isEnabled)
-    {
-      // usageTimer += Time.deltaTime;
-      // if (usageTimer > usageDuration)
-      // {
-      //   Disable(); 
-      // }
-    }
+    // usageTimer += Time.deltaTime;
+    // if (usageTimer > usageDuration)
+    // {
+    //   Disable(); 
+    // }
   }
   
   void Hit(GameObject gameObject)
@@ -96,8 +99,8 @@ public class SpikeShield : Weapon
     GameObject collidedGameObj = gameObject;  
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent))
     {
-      healthComponent.AffectHealth(-damage);
-      this.healthComponent.AffectHealth(-1);
+      healthComponent.AffectHealth(-damage, gameObject);
+      this.healthComponent.AffectHealth(-1, this.gameObject);
     }
   }
 
