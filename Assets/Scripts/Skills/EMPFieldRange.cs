@@ -7,6 +7,9 @@ public class EMPFieldRange : MonoBehaviour
   private Animation ani;
   private Collider2D col;
 
+  [Header("SFX")]
+  [SerializeField] private AudioSource pulseSoundSource;
+
   private Coroutine fieldInstance;
 
   private void Awake()
@@ -58,6 +61,8 @@ public class EMPFieldRange : MonoBehaviour
       if (elapseTime >= fieldInterval)
       {
         ani.Play();
+        pulseSoundSource.Play();
+
         elapseTime = 0f;
       }
 
