@@ -12,6 +12,9 @@ public class Fishmael : MonoBehaviour
   public float distanceTolerance = 2f;
   public float teleportDistance = 20;
 
+  [Header("SFX")]
+  [SerializeField] private AudioSource JumpSoundSource;
+
   [Header("Debug")]
   public float debugForce;
   public float debugInterval;
@@ -66,6 +69,9 @@ public class Fishmael : MonoBehaviour
         debugForce = force;
 
         rb.AddForce(dir.normalized * force);
+
+        JumpSoundSource.pitch = Random.Range(1f, 1.2f);
+        JumpSoundSource.Play();
       }
       
       elaspedTime = 0f;

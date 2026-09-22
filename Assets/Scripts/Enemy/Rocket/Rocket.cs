@@ -195,7 +195,7 @@ public class Rocket : Enemy, ICleanable, IDestructable
     damageFlash.ResetFlash();
 
     SoundFXManager.instance.PlaySoundFXClip(explosionSoundClip, transform, 
-      pitch: new(2, 3f)
+      pitch: new(1, 1.2f)
     );
 
     turbineSoundSource.enabled = false;
@@ -212,7 +212,8 @@ public class Rocket : Enemy, ICleanable, IDestructable
 
   private void TakeDamage(GameObject source)
   {
-    damageFlash.CallDamageFlash();
+    if (gameObject.activeSelf)
+      damageFlash.CallDamageFlash();
   }
 
   private void SpawnExplosionParticles()

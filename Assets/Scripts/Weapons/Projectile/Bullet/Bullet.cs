@@ -45,7 +45,8 @@ public class Bullet : Projectile
       if (collidedGameObj.TryGetComponent(out IEnemy enemy) && eTypes.Contains(enemy.EType))
       {
         SoundFXManager.instance.PlaySoundFXClipMixture(impactSoundClips, transform, 
-          pitch: new(1, 1.2f)
+          pitch: new(1, 1.2f),
+          volModifer: 0.5f
         );
       }
     }

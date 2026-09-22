@@ -38,7 +38,8 @@ public class Slug : Projectile
       if (collidedGameObj.TryGetComponent(out IEnemy enemy) && eTypes.Contains(enemy.EType))
       {
         SoundFXManager.instance.PlaySoundFXClip(impactSoundClip, transform, 
-          pitch: new(1, 3f)
+          pitch: new(1, 3f),
+          volModifer: 0.5f
         );
       }
     }

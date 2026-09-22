@@ -26,7 +26,7 @@ public class SoundFXManager : MonoBehaviour
       instance = this;
   }
 
-  public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float? volume = null, float2? pitch = null, float? solidPitch = null)
+  public void PlaySoundFXClip(AudioClip audioClip, Transform transform, float? volume = null, float? volModifer = null, float2? pitch = null, float? solidPitch = null)
   {    
     if (soundCounts.TryGetValue(audioClip, out int count))
     {
@@ -66,6 +66,8 @@ public class SoundFXManager : MonoBehaviour
     if (solidPitch != null)
       audioSource.pitch = solidPitch.Value;
 
+    if (volModifer != null)
+      audioSource.volume *= volModifer.Value;
 
     audioSource.Play();
 
@@ -74,9 +76,9 @@ public class SoundFXManager : MonoBehaviour
     Destroy(audioSource.gameObject, clipLength);
   }
 
-  public void PlaySoundFXClipMixture(AudioClip[] audioClips, Transform transform, float? volume = null, float2? pitch = null)
+  public void PlaySoundFXClipMixture(AudioClip[] audioClips, Transform transform, float? volume = null, float? volModifer = null, float2? pitch = null)
   {    
     int index = UnityEngine.Random.Range(0, audioClips.Length);
-    PlaySoundFXClip(audioClips[index], transform, volume, pitch);
+    PlaySoundFXClip(audioClips[index], transform, volume, volModifer, pitch);
   }
 }
