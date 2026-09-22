@@ -23705,7 +23705,7 @@ MonoBehaviour:
   heightRecord: 0
   balance: 0
   skillsSet: {fileID: 0}
-  damageInvulnerabilityTime: 2
+  damageInvulnerabilityTime: 1
   damageFreezeTime: 0.15
   originPosition: {x: 6, y: 6}
   shotgunOriginPosition: {x: 6, y: 10.71}
