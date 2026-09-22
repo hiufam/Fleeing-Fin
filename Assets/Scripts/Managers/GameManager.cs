@@ -123,6 +123,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   private TerrainView terrainView;
   private UIManager uiManager;
   private ObjectsCleaningManager cleaningManager;
+  private MusicManager musicManager;
 
   private List<IObserver> observers = new List<IObserver>();
 
@@ -151,6 +152,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     uiManager = GetComponent<UIManager>();
     terrainView = GetComponent<TerrainView>();
     cleaningManager = GetComponent<ObjectsCleaningManager>();
+    musicManager = GetComponent<MusicManager>();
 
     terrainView.onAbsoluteIndicesChange += UpdateDifficulty;
 
@@ -242,6 +244,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     Time.timeScale = 0f;
     gamePaused = true;
 
+    musicManager.ChangeVolume(0.1f);
+
     Notify();
   }
 
@@ -252,7 +256,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     
     // Do this so button animation can play (Stupid way)
     StartCoroutine(UnPauseGameCoroutine());
-    
+
+    musicManager.ChangeVolume(1f,
+      fadeEnable: true, fadeIn: true, fadeDuraion: 2f
+    );
+
     Notify();
   }
 
@@ -303,6 +311,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
     uiManager.StartGame();
 
+    musicManager.Play("Platforming", 
+      delay: 0.7f, startVolume: 0f,
+      fadeEnable: true, fadeIn: true, targetVolume: 1f, fadeDuraion: 2f
+    );
+
     Notify();
   }
 
@@ -334,6 +347,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
     skillsSet.DeactivateAllSkills();
 
+    musicManager.Play("Lobby",
+      startVolume: 0f, 
+      fadeEnable: true, fadeIn: true, targetVolume: 0.8f, fadeDuraion: 2f
+    );
+
     LoadGame();
 
     Notify();
@@ -346,6 +364,10 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     
     StartCoroutine(Deplay(() => uiManager.EndGame(), deplayTime: 1f));
     
+    musicManager.ChangeVolume(0.1f,
+      fadeEnable: true, fadeIn: true, fadeDuraion: 2f
+    );
+
     SaveGame();
 
     Notify();
