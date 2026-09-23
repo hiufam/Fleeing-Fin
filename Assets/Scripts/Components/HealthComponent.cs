@@ -43,14 +43,14 @@ public class HealthComponent : MonoBehaviour
     OnHealthChange?.Invoke(null, health);
   }
 
-  public void AffectHealth(float value, GameObject affectHealthSource = null)
+  public void AffectHealth(float value, GameObject affectHealthSource = null, bool ignoreInvulnerbility = false, bool ignoreShield = false)
   {
     if (affectSelfOnly && affectHealthSource && affectHealthSource != gameObject) return;
-    if (isInvulnerable && value < 0) return;
+    if (!ignoreInvulnerbility && isInvulnerable && value < 0) return;
 
     float affectedValue = value;
 
-    if (shieldComponent && shieldComponent.GetShield() > 0 && affectedValue < 0)
+    if (!ignoreShield && shieldComponent && shieldComponent.GetShield() > 0 && affectedValue < 0)
     {
       if (shieldComponent.absorbAllDamage)
       {

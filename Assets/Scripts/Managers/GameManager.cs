@@ -330,8 +330,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   public void KillPlayer()
   {
-    if (player.TryGetComponent(out HealthComponent hc))
-      hc.AffectHealth(-hc.maxHealth);
+    if (player.TryGetComponent(out ShieldComponent shieldComponent))
+      shieldComponent.SetShield(0);
+
+    if (player.TryGetComponent(out HealthComponent healthComponent))
+      healthComponent.AffectHealth(-healthComponent.maxHealth, ignoreInvulnerbility: true, ignoreShield: true);
   }
 
   public void ResetGame()
