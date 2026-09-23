@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: b0c67e72eaf935e4ab2f34e8acd52ae9, type: 3}
   m_Name: CoinBundleVariantDataScriptable 1
   m_EditorClassIdentifier: Assembly-CSharp::CoinBundleVariantDataScriptable
-  coinBundleBlueprint: {fileID: 7715154361190626667, guid: 9cee914a4e23e0943873cb76a4f4100e, type: 3}
+  coinBundleBlueprint: {fileID: 7963766968825780759, guid: 37fb11f9eecc0284cad89a865024618d, type: 3}

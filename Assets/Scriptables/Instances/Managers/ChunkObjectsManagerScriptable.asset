@@ -47,12 +47,12 @@ MonoBehaviour:
     spawnWeight: 1
     maxInstances: 99
     prefab: {fileID: 1552931002895558583, guid: 031731f471501524ba3a4e1e44b8b5e2, type: 3}
-    variantData: {fileID: 11400000, guid: be44fb5d4f32ac24c93d59299cbce4d2, type: 2}
+    variantData: {fileID: 11400000, guid: e134b4309baa0a847aac2b1abb778b46, type: 2}
   - objectType: 5
     spawnWeight: 1
     maxInstances: 99
     prefab: {fileID: 1552931002895558583, guid: 031731f471501524ba3a4e1e44b8b5e2, type: 3}
-    variantData: {fileID: 11400000, guid: c21151e3f0d5d33408d1c3e230b67838, type: 2}
+    variantData: {fileID: 11400000, guid: 2051c9cb036334e439293931ea593567, type: 2}
   - objectType: 7
     spawnWeight: 2
     maxInstances: 1

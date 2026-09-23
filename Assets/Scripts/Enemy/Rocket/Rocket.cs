@@ -210,7 +210,7 @@ public class Rocket : Enemy, ICleanable, IDestructable
     }
   }
 
-  private void TakeDamage(GameObject source)
+  private void TakeDamage(GameObject damageSource)
   {
     if (gameObject.activeSelf)
       damageFlash.CallDamageFlash();

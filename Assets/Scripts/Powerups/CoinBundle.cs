@@ -84,10 +84,15 @@ public class CoinBundle : Powerup
 
   public override void LoadInitData(object data)
   {
+    if (data == null) return;
+
     CoinBundleVariantDataScriptable variantData = (CoinBundleVariantDataScriptable)data;
 
     // coinTransforms = coinBundlesBlueprint.positions;
     coinBundlesBlueprint = variantData.coinBundleBlueprint;
+
+    if (coinBundlesBlueprint == null || coinBundlesBlueprint.positions == null || coinBundlesBlueprint.positions.Count() == 0) return;
+
     coinPositions = coinBundlesBlueprint.positions.Select(i => i.position).ToArray();
     coinAmount = coinPositions.Length;
     visibleCoins = Enumerable.Range(0, coinAmount).ToArray();

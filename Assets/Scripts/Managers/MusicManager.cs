@@ -114,21 +114,23 @@ public class MusicManager : MonoBehaviour
   }
 
   // Source: https://www.youtube.com/watch?v=kYGXGDjL5jM
-  private IEnumerator Fade(bool fadeIn, AudioSource source, float duration, float targetVolume, Action onFaded = null)
+  private IEnumerator Fade(bool fadeIn, AudioSource audioSource, float duration, float targetVolume, Action onFaded = null)
   {
+    if (audioSource == null) yield break;
+
     if (!fadeIn)
     {
-      double sourceLength = (double)source.clip.samples / source.clip.frequency;
+      double sourceLength = (double)audioSource.clip.samples / audioSource.clip.frequency;
       yield return new WaitForSecondsRealtime((float)(sourceLength - duration));
     }
 
     float elapsedTime = 0f;
-    float startVol = source.volume;
+    float startVol = audioSource.volume;
 
     while (elapsedTime < duration)
     {
       elapsedTime += Time.deltaTime;
-      source.volume = Mathf.Lerp(startVol, targetVolume, elapsedTime / duration);
+      audioSource.volume = Mathf.Lerp(startVol, targetVolume, elapsedTime / duration);
 
       yield return null;
     }

@@ -161,6 +161,8 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
   private void DrawItems()
   {
+    if (shopItems == null) return;
+
     for (int i = 0; i < shopItems.Length; i++)
     {
       Item shopItem = shopItems[i];

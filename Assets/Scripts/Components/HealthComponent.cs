@@ -43,9 +43,9 @@ public class HealthComponent : MonoBehaviour
     OnHealthChange?.Invoke(null, health);
   }
 
-  public void AffectHealth(float value, GameObject source = null)
+  public void AffectHealth(float value, GameObject affectHealthSource = null)
   {
-    if (affectSelfOnly && source && source != gameObject) return;
+    if (affectSelfOnly && affectHealthSource && affectHealthSource != gameObject) return;
     if (isInvulnerable && value < 0) return;
 
     float affectedValue = value;
@@ -69,7 +69,7 @@ public class HealthComponent : MonoBehaviour
     // Set health
     if (health >= 0)
     {
-      if (affectedValue < 0) OnHealthLose?.Invoke(source);
+      if (affectedValue < 0) OnHealthLose?.Invoke(affectHealthSource);
       if (affectedValue > 0) OnHealthGain?.Invoke();
       
       health += affectedValue;
@@ -88,6 +88,6 @@ public class HealthComponent : MonoBehaviour
       }
     }
 
-    OnHealthChange?.Invoke(source, health);
+    OnHealthChange?.Invoke(affectHealthSource, health);
   }
 }

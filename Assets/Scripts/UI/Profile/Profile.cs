@@ -130,11 +130,14 @@ public class Profile : MonoBehaviour, ISaveable<InventorySaveData>, IObserver
   {
     // Clear
     selectedItemElement = null;
+    if (items == null) return;
 
     for (int i = 0; i < items.Length; i++)
     {
       Item item = items[i];
       ItemElement itemElement = itemElements[i];
+
+      if (item == null || itemElement == null) continue;
 
       // Create
       if (item.element == null)

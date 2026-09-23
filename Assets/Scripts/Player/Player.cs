@@ -554,17 +554,17 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     onUnfreeze();
   }
 
-  private void OnHitShield(GameObject source)
+  private void OnHitShield(GameObject playerShieldDamageSource)
   {
     shieldBubble.SpawnBrokenShieldParticles();
     EnterInvulnerable();
   }
 
-  private void TakeDamage(GameObject source)
+  private void TakeDamage(GameObject playerHealthDamageSource)
   {
-    if (!source) return;
+    if (!playerHealthDamageSource) return;
 
-    if (source.TryGetComponent(out ChunkObject chunkObject))
+    if (playerHealthDamageSource.TryGetComponent(out ChunkObject chunkObject))
     {
       if (chunkObject.Type == ObjectType.Spike ||
           chunkObject.Type == ObjectType.Sweeper ||
@@ -579,7 +579,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
       }
     }
 
-    if (source.TryGetComponent(out Shredder shredder))
+    if (playerHealthDamageSource.TryGetComponent(out Shredder shredder))
     {
       stateContext.TransitionTo(shockedState);
 

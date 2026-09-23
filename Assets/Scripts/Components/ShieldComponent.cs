@@ -32,11 +32,11 @@ public class ShieldComponent : MonoBehaviour
     OnShieldChange?.Invoke(null, shield);
   }
 
-  public void AffectShield(float value, GameObject source = null)
+  public void AffectShield(float value, GameObject affectShieldSource = null)
   {
     if (shield >= 0)
     {
-      if (value < 0) OnShieldLose?.Invoke(source);
+      if (value < 0) OnShieldLose?.Invoke(affectShieldSource);
       if (value > 0) OnShieldGain?.Invoke();
 
       shield += value;
@@ -49,6 +49,6 @@ public class ShieldComponent : MonoBehaviour
       OnNoShield?.Invoke();
     }
 
-    OnShieldChange?.Invoke(source, shield);
+    OnShieldChange?.Invoke(affectShieldSource, shield);
   }
 }

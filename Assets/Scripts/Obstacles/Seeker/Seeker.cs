@@ -320,7 +320,7 @@ public class Seeker : ChunkObject, IEnemy
     );
   }
 
-  private void Hit(GameObject source)
+  private void Hit(GameObject damageSource)
   {
     if (!gameObject.activeSelf) return;
     damageFlash.CallDamageFlash();

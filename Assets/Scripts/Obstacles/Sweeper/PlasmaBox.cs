@@ -101,7 +101,7 @@ public class PlasmaBox : MonoBehaviour, ICleanable, IEnemy
     transform.SetLocalPositionAndRotation(initLocalPosition, Quaternion.identity);
   }
 
-  public void TakeDamage(GameObject source)
+  public void TakeDamage(GameObject damageSource)
   {
     if (!sweeper.gameObject.activeSelf) return;
 
