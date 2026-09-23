@@ -196,6 +196,8 @@ public class ChallengeManager : MonoBehaviour, IObserver
     isDoingChallenge = true;
 
     challengeArea.EnableContainment();
+
+    rocketsSpawnerManager.Reset();
     rocketsSpawnerManager.Halt();
 
     int challengeIndex = UnityEngine.Random.Range(0, challengeSets.Length);
