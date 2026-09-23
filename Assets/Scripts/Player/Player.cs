@@ -555,6 +555,9 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   {
     Time.timeScale = 0f;
     yield return new WaitForSecondsRealtime(damageFreezeTime);
+
+    if (gamePaused) yield return new WaitForSeconds(damageFreezeTime);
+
     Time.timeScale = 1f;
 
     onUnfreeze();
