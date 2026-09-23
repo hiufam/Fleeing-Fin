@@ -48,6 +48,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   public Transform itemMount;
   public Transform arm;
   public Scroller backgroundImage;
+  public GameObject homeWall;
 
   [Header("Death")]
   public GameObject ragdoll;
@@ -204,6 +205,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   public void Reset()
   {
+    TerrainView.Instance.homeWall.SetActive(true);
+
     EnablePlayerInput();
     skillsSet.EnableAll();
 

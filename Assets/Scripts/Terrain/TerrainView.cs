@@ -44,6 +44,7 @@ public class TerrainView : MonoBehaviour
   public float customChunkChance = 0.02f;
 
   public GameObject home;
+  public GameObject homeWall;
   public Shredder removalShredder;
   public Shredder removalShredderClone;
   public List<ChunkData> chunksBuffer = new List<ChunkData>();
@@ -244,7 +245,12 @@ public class TerrainView : MonoBehaviour
     removalHeightLoopMultiplier = 0;
 
     if (playerAbsoluteChunkIndex.y == 0 && playerAbsoluteChunkIndex.x == 0)
+    {
       GenerateChunkWithMuliplier(chunkWidth, chunkHeight, int2.zero);
+    }
+
+    // Assuming chunk will be completely genereted within 0.1s before removing wall
+    StartCoroutine(DelayedAction(0.1f, () => homeWall.SetActive(false)));
   }
 
   private void UpdateVariables()
@@ -734,4 +740,14 @@ public class TerrainView : MonoBehaviour
   
     return chunk;
   }
+  
+  private IEnumerator DelayedAction(float delay = 0.2f, Action action = null)
+  {
+    if (action == null) yield break;
+
+    yield return new WaitForSeconds(delay);
+    
+    action?.Invoke();
+  }
+
 }
