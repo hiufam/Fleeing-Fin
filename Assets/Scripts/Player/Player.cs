@@ -613,7 +613,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   {
     healthComponent.isInvulnerable = true;
     // Since damage flash for 0.25 second and 2 second of invulnerability
-    damageFlash.CallDamageFlash(isLoop: true, loopCount: 8);
+    damageFlash.CallDamageFlash(isLoop: true, loopCount: 4);
 
     LayerMask mask = LayerMask.GetMask("Enemy");
     cl.excludeLayers = mask;
