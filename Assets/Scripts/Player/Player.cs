@@ -428,23 +428,27 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   {
     if (shotgun != null)
     {
-      shotgun.transform.parent = null;
+      // shotgun.transform.parent = null;
+      // shotgun.transform.position = transform.position;
 
-      // float forceValue = 500f;
-      // float torqueValue = 500f;
+      float forceValue = 500f;
+      float torqueValue = 500f;
 
       if (shotgun.TryGetComponent(out Rigidbody2D shotgunRB))
       {
         shotgunRB.simulated = true;
 
         shotgunRB.bodyType = RigidbodyType2D.Dynamic;
-        // shotgunRB.gravityScale = 1.5f;
-        // shotgunRB.linearDamping = 0.1f;
-        // shotgunRB.angularDamping = 0f;
-        // shotgunRB.mass = 1f;
+        shotgunRB.gravityScale = 1.5f;
+        shotgunRB.linearDamping = 0.1f;
+        shotgunRB.angularDamping = 0f;
+        shotgunRB.mass = 1f;
 
-        // shotgunRB.AddForce(forceValue * Vector2.up);
-        // shotgunRB.AddTorque(torqueValue); 
+        shotgunRB.linearVelocity = rb.linearVelocity;
+        shotgunRB.angularVelocity = rb.angularVelocity;
+
+        shotgunRB.AddForce(forceValue * Vector2.up);
+        shotgunRB.AddTorque(torqueValue); 
       }
 
       StartCoroutine(DisableDespawnTimer(shotgun.gameObject));
