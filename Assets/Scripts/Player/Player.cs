@@ -64,6 +64,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   public Sprite moveSprite;
 
   private bool gameStart = false;
+  private bool gameEnded = false;
   private bool gamePaused = false;
   private bool wasWindowUnfocused = false;
   private float movementX;
@@ -323,6 +324,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   private void OnAttack(InputValue inputValue)
   {
     if (UI.IsPointerOverUIElement(touchPosition)) return;
+    if (gameEnded) return;
 
     if (!gameStart)
     {
@@ -643,6 +645,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     GameManager gameManager = (GameManager)subject;
 
     gameStart = gameManager.gameStart;
+    gameEnded = gameManager.gameEnded;
     gamePaused = gameManager.gamePaused;
   }
 

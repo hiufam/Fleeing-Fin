@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   [Header("Attributes")]
   public int difficulty = 0;
   public bool gameStart = false;
+  public bool gameEnded = false;
   public bool gamePaused = false;
 
   [Header("Objects")]
@@ -307,7 +308,11 @@ public class GameManager : MonoBehaviour, IObserverableSubject
 
   public void StartGame()
   {
+    if (gameEnded || gamePaused) return;
+
     gameStart = true;
+    gameEnded = false;
+
     removalShredder.autoMove = true;
     aquarium.Explode(player.gameObject);
 
@@ -334,6 +339,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     Debug.Log("General: Game reset");
 
     gameStart = false;
+    gameEnded = false;
+
     mCoin = 0;
     mHeightLatest = 0f;
     difficulty = 0;
@@ -364,6 +371,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public void EndGame()
   {
     gameStart = false;
+    gameEnded = true;
     removalShredder.autoMove = false;
     
     StartCoroutine(Deplay(() => uiManager.EndGame(), deplayTime: 1f));
