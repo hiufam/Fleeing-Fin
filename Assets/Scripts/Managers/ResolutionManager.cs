@@ -8,6 +8,7 @@ using UnityEngine.Rendering.Universal;
 public class ResolutionManager : MonoBehaviour
 {
   [SerializeField] private TMP_Dropdown resolutionDropdown;
+  [SerializeField] private GameObject graphicSection;
   [SerializeField] int intentedPPU = 24;
   [SerializeField] int2 intentedResolution = new int2(1280, 720);
   [SerializeField] PixelPerfectCamera pixelPerfectCamera;
@@ -48,6 +49,12 @@ public class ResolutionManager : MonoBehaviour
 
   private void Start()
   {
+    if (Application.platform == RuntimePlatform.WebGLPlayer)
+    {
+      graphicSection.SetActive(false);
+      return;
+    }
+
     Screen.SetResolution(intentedResolution.x, intentedResolution.y, true);
     lastScreenSize = new Vector2(Screen.width, Screen.height);
 
