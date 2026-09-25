@@ -132,6 +132,8 @@ public class TerrainView : MonoBehaviour
 
     // chunksCache = new ChunkCache[(int)Mathf.Pow(chunkSize , 2)];
     chunksCache = new ChunkCache[chunkWidth * chunkHeight];
+
+    homeWall.SetActive(false);
   }
 
   void Update()

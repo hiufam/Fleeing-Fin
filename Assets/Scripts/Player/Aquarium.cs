@@ -22,6 +22,7 @@ public class Aquarium : MonoBehaviour
 
   [Header("Misc")]
   public GameObject[] debris;
+  public GameObject[] interiorObjects;
   public FakeShadow fakeShadow;
   public Transform[] guardPositionTransforms;
 
@@ -32,6 +33,7 @@ public class Aquarium : MonoBehaviour
   private ParticleSystem[] smokeParticlesInstances;
   private Vector3 time2Scale = new Vector3(2, 2, 1);
   private Vector3[] debrisOrigins;
+  private Vector3[] interiorObjectsOrigins;
   private Vector3[] guardPositions;
   private TerrainView terrainView;
   private ChunkObjectsPool penguinsPool;
@@ -50,6 +52,7 @@ public class Aquarium : MonoBehaviour
     guardPositions = guardPositionTransforms.Select(t => t.transform.position).ToArray();
 
     debrisOrigins = debris.Select(o => o.transform.position).ToArray();
+    interiorObjectsOrigins = interiorObjects.Select(o => o.transform.position).ToArray();
     smokeParticlesInstances = new ParticleSystem[debris.Length];
   }
 
@@ -62,6 +65,20 @@ public class Aquarium : MonoBehaviour
       var item = debris[i];
       item.SetActive(false);
       item.transform.position = debrisOrigins[i];
+    }
+
+    for (int i = 0; i < interiorObjects.Length; i++)
+    {
+      var item = interiorObjects[i];
+      item.SetActive(true);
+
+      item.transform.position = interiorObjectsOrigins[i];
+      item.transform.rotation = Quaternion.identity;
+
+      if(item.TryGetComponent(out Rigidbody2D itemRB)) {
+        itemRB.linearVelocity = Vector3.zero; 
+        itemRB.angularVelocity = 0;         
+      }
     }
 
     spriteRenderer.sprite = defaultSprite;

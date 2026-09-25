@@ -158,7 +158,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 19
-      y: 124
+      y: 149
       width: 153
       height: 17
     spriteID: f49029d79075fbb42b85f80489d58b54
@@ -179,7 +179,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 20
-      y: 89
+      y: 114
       width: 83
       height: 17
     spriteID: 76dbad5d67bfb4741a0b4c3fc0918a39
@@ -200,7 +200,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 116
-      y: 89
+      y: 114
       width: 78
       height: 17
     spriteID: 0b4df3e64e632e34897a173415d8c144
@@ -221,7 +221,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 20
-      y: 60
+      y: 85
       width: 156
       height: 17
     spriteID: 742422c264ad5304b887be85a9113b7f
@@ -242,7 +242,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 20
-      y: 36
+      y: 61
       width: 152
       height: 17
     spriteID: 29379e5b0cf54544d935eae4f8fc2054
@@ -263,10 +263,31 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 4
+      y: 29
       width: 192
       height: 18
     spriteID: e78444b20c872b343854acd9cc1e4ddf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: Railing_6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 22
+      y: 4
+      width: 153
+      height: 17
+    spriteID: 63cbcea1cb25a884a8bcb798cb3713bc
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -294,9 +315,9 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 0
-        y: 40
+        y: 15
         width: 192
-        height: 137
+        height: 162
       spriteId: 4169aaf0924bf0f409be2966a2199ffb
     linkedCells: []
     tileCells: []
