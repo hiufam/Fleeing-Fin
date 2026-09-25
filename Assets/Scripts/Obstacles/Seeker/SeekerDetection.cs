@@ -12,7 +12,7 @@ public class SeekerDectection : MonoBehaviour
   void OnTriggerEnter2D(Collider2D collision)
   {
     // Check if collider is from player
-    if (collision.gameObject.layer == 3 && gameObject.activeSelf)
+    if (collision.gameObject.layer == 3 && seeker.gameObject.activeSelf)
     {
       seeker.player = collision.gameObject.GetComponent<Player>();
       seeker.detectionOutline.SetColor(Color.red);

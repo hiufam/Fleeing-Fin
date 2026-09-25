@@ -20396,8 +20396,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1658490116}
   m_HandleRect: {fileID: 1658490115}
   m_Direction: 2
-  m_Value: 0.0000012035191
-  m_Size: 0.40945458
+  m_Value: -0.00000020058691
+  m_Size: 0.40945438
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -22748,7 +22748,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1189022075
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22764,9 +22764,9 @@ RectTransform:
   - {fileID: 345083915}
   m_Father: {fileID: 443855006}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 16, y: -256}
   m_SizeDelta: {x: 32, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1189022076
@@ -23139,7 +23139,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 1
+  m_overflowMode: 4
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -23208,7 +23208,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 9.508816}
+  m_AnchoredPosition: {x: 0, y: 9.508827}
   m_SizeDelta: {x: 148, y: 105.0177}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1207156959
@@ -32059,7 +32059,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1704849400
 RectTransform:
   m_ObjectHideFlags: 0
@@ -32075,9 +32075,9 @@ RectTransform:
   - {fileID: 1525237574}
   m_Father: {fileID: 443855006}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 16, y: -176}
   m_SizeDelta: {x: 32, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1704849401
@@ -38784,7 +38784,7 @@ MonoBehaviour:
   chunkPrefab: {fileID: 1762037674931005624, guid: 5e24e6e68903f6b41a8a0909d0d7a4a3, type: 3}
   chunkWidth: 7
   chunkHeight: 5
-  chunkLoopMultiplier: 15
+  chunkLoopMultiplier: 8325
   removeChunks: 1
   removalDestinationIndex: -16
   removalHeightLoopMultiplier: 0
