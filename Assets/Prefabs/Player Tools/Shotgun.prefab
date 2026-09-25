@@ -148,9 +148,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1266930159
   m_SortingLayer: 4
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4251401390040929824, guid: d720732dd9254c74fb18c630f154371a, type: 3}
+  m_Sprite: {fileID: -1437209172066508476, guid: c9193213afec8c7448f613e32c319614, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -213,6 +213,8 @@ MonoBehaviour:
   altShotSoundClip: {fileID: 8300000, guid: 2e5428d5f1bf923439f7138bad9abc24, type: 3}
   muzzleFlashTime: 0.05
   spriteRenderer: {fileID: 1708465514401180626}
+  defaultSprite: {fileID: -1437209172066508476, guid: c9193213afec8c7448f613e32c319614, type: 3}
+  equipedSprite: {fileID: -4251401390040929824, guid: d720732dd9254c74fb18c630f154371a, type: 3}
   mainNextUseTimeStamp: 0
   mainCoolDown: 0.2
   knockbackForce: 750

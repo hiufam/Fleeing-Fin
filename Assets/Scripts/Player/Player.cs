@@ -229,16 +229,12 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     ragdoll.transform.localPosition = Vector2.zero;
 
     shotgun.gameObject.SetActive(true);
+    shotgun.SetDefault();
+    
     if (shotgun.TryGetComponent(out Rigidbody2D shotgunRB))
     {
       shotgunRB.simulated = false;
       shotgunRB.bodyType = RigidbodyType2D.Static;
-    }
-    if (shotgun.TryGetComponent(out SpriteRenderer weaponSpriteRenderer))
-    {
-      weaponSpriteRenderer.sortingLayerName = "Foreground";
-      weaponSpriteRenderer.sortingOrder = 1;
-      weaponSpriteRenderer.flipY = false;
     }
 
     customCamera.StartFollow(gameObject);
@@ -404,11 +400,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     spriteRenderer.sortingLayerName = "Player";
     spriteRenderer.sortingOrder = 1;
 
-    if (shotgun.TryGetComponent(out SpriteRenderer weaponSpriteRenderer))
-    {
-      weaponSpriteRenderer.sortingLayerName = "Player";
-      weaponSpriteRenderer.sortingOrder = 2;
-    }
+    shotgun.SetEquiped();
 
     EquipWeapon(shotgun);
     EquipWeapon(altWeapon);

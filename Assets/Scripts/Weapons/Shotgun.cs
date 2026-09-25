@@ -20,6 +20,8 @@ public class Shotgun : Weapon
   [Header("Attributes")]
   public float muzzleFlashTime = 0.1f;
   public SpriteRenderer spriteRenderer;
+  public Sprite defaultSprite;
+  public Sprite equipedSprite;
 
   [Header("Main Usage Attributes")]
   public float mainNextUseTimeStamp = 0f;
@@ -67,6 +69,21 @@ public class Shotgun : Weapon
   protected override void OnRemove()
   {
     Debug.Log("Weapon " + gameObject.name + " removal function doesn't exist");
+  }
+
+  public void SetDefault()
+  {
+    spriteRenderer.sprite = defaultSprite;
+    spriteRenderer.sortingLayerName = "Foreground";
+    spriteRenderer.sortingOrder = 1;
+    spriteRenderer.flipY = false;
+  }
+
+  public void SetEquiped()
+  {
+    spriteRenderer.sprite = equipedSprite;
+    spriteRenderer.sortingLayerName = "Player";
+    spriteRenderer.sortingOrder = 2;
   }
 
   public void UseMain(Vector2 direction, GameObject origin, Action onUse, bool dealDamage = false)
