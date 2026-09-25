@@ -17,3 +17,4 @@ MonoBehaviour:
   icon: {fileID: 1441304378491295460, guid: 23c2d8b934fc7ab4f97e34b5f1ee5c6c, type: 3}
   prefab: {fileID: 4987064692070369453, guid: 07a69e91f7d78834bb74b14f134a1339, type: 3}
   description: Increase maximum hearts by 2
+  title: Additional Hearts

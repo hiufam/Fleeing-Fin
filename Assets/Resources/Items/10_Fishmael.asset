@@ -16,4 +16,6 @@ MonoBehaviour:
   type: 0
   icon: {fileID: -7306349320061604849, guid: bcdab5a88238f1641b2d866cf25c86e9, type: 3}
   prefab: {fileID: 4987064692070369453, guid: dbe9addc7d8c87a46aac308774d5bc01, type: 3}
-  description: Call her Fishmael, she decided to follow you
+  description: Call her Fishmael, she decided to escape with you though she is kinda
+    useless right now
+  title: Fishmael

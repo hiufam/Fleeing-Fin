@@ -16,6 +16,7 @@ MonoBehaviour:
   type: 0
   icon: {fileID: 3741756956119879360, guid: d556a6108399c2f42a8224a37dd91e8e, type: 3}
   prefab: {fileID: 4987064692070369453, guid: 6a5f706f2d3d8984ea66beadb3be89c1, type: 3}
-  description: Small chance to gain spike shield letting you destroy enemies and
-    obstacles upon contact (spike shield has max usage of 4)
-  title: 
+  description: Small chance to gain spike shield when obtain normal shield, letting
+    you destroy enemies and obstacles upon contact (spike shield has max usage of
+    4)
+  title: Spike Shield

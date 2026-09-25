@@ -16,5 +16,6 @@ MonoBehaviour:
   type: 0
   icon: {fileID: -4116105873004202197, guid: 175871567cff53b46941aab112f9e60c, type: 3}
   prefab: {fileID: 4987064692070369453, guid: cb825344db5d0d24fbfc9203c384a2c6, type: 3}
-  description: Upon taking damage, unlease a blast wave, destroying and disabling
-    obstacles and enemies
+  description: For a small chance upon taking damage, unlease a blast wave, destroying
+    and disabling obstacles and enemies
+  title: Damage Nuke

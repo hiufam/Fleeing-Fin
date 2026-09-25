@@ -17,3 +17,4 @@ MonoBehaviour:
   icon: {fileID: -4968891353526685184, guid: 684ad97427132404f9508bde38dc926a, type: 3}
   prefab: {fileID: 4987064692070369453, guid: 742fd1309f8235c4284ff7cfaf09aae5, type: 3}
   description: Obtain a shield upon reaching new section
+  title: Checkpoint Shield

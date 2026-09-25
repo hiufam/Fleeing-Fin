@@ -41,6 +41,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
 
   [Header("UI - Item Description")]
   public TextMeshProUGUI itemDescription;
+  public TextMeshProUGUI itemTitle;
 
   [Header("UI - Item Price")]
   public GameObject priceTag;
@@ -268,6 +269,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     itemImage.SetNativeSize();
 
     itemDescription.text = shopItem.attributes.description;
+    itemTitle.text = shopItem.attributes.title;
 
     priceTag.SetActive(true);
     priceText.text = shopItem.price.ToString();
@@ -286,11 +288,13 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       itemImage.SetNativeSize();
 
       itemDescription.text = shopItem.attributes.description;
+      itemTitle.text = shopItem.attributes.title;
     }
     else
     {
       itemImage.color = transparent;
       itemDescription.text = "";
+      itemTitle.text = "";
       priceTag.SetActive(false);
     }
 
@@ -318,6 +322,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
     itemImage.SetNativeSize();
 
     itemDescription.text = shopItem.attributes.description;
+    itemTitle.text = shopItem.attributes.title;
   }
 
 

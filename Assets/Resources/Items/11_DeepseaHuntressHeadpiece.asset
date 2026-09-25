@@ -16,5 +16,5 @@ MonoBehaviour:
   type: 0
   icon: {fileID: 3421112377546792559, guid: ddabad3c9628c6f4e9f68d4c00ec3e5c, type: 3}
   prefab: {fileID: 4987064692070369453, guid: e10ef719cf702d746824d845aea00582, type: 3}
-  description: Provide 1 max health and 1 max shield
-  title: 
+  description: Provide 1 additional max health and 1 additional max shield
+  title: Deepsea Huntress Headpiece

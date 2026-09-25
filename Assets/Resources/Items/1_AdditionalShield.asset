@@ -17,3 +17,4 @@ MonoBehaviour:
   icon: {fileID: 328427593217776647, guid: 273e04ad59841bf45b1fa2996a788d0d, type: 3}
   prefab: {fileID: 4987064692070369453, guid: 742fd1309f8235c4284ff7cfaf09aae5, type: 3}
   description: Increase maximum shields by 2
+  title: Additional Shields

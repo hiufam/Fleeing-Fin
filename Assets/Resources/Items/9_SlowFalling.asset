@@ -17,3 +17,4 @@ MonoBehaviour:
   icon: {fileID: -4922192244223157455, guid: 115c3fdfe54225c4a8b31bdf26c810e9, type: 3}
   prefab: {fileID: 4987064692070369453, guid: 8a95b712b7d710245b3b2d3b58ec2773, type: 3}
   description: Decrease falling speed
+  title: Slow Falling

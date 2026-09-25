@@ -5,6 +5,7 @@ public class ItemInfoModal : Modal
 {
   public Image itemImageDisplay;
   public TextMeshProUGUI itemDescription;
+  public TextMeshProUGUI itemTitle;
 
   public void SetItem(Item item)
   {
@@ -12,6 +13,7 @@ public class ItemInfoModal : Modal
     itemImageDisplay.SetNativeSize();
 
     itemDescription.text = item.attributes.description;
+    itemTitle.text = item.attributes.title;
   }
 
   public void Open(ItemElement itemEle)
