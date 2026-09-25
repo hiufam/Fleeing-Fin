@@ -15,7 +15,7 @@ MonoBehaviour:
   difficultyIncreaseRate: 75
   chunkDifficulties:
   - objectsDensityScale: 50
-  - objectsDensityScale: 55
+  - objectsDensityScale: 60
   - objectsDensityScale: 60
   - objectsDensityScale: 65
   - objectsDensityScale: 70

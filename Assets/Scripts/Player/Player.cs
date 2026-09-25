@@ -294,13 +294,13 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
       gameManager.PauseGame();
   }
 
-  private void OnMove(InputValue movementValue)
-  {
-    Vector2 movementVector = movementValue.Get<Vector2>();
+  // private void OnMove(InputValue movementValue)
+  // {
+  //   Vector2 movementVector = movementValue.Get<Vector2>();
 
-    movementX = movementVector.x;
-    movementY = movementVector.y;
-  }
+  //   movementX = movementVector.x;
+  //   movementY = movementVector.y;
+  // }
 
   private void OnLook(InputValue value)
   {
@@ -352,32 +352,32 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   }
 
   // Secondary use. Apply no knockback
-  private void OnAltAttack(InputValue inputValue)
-  {
-    if (shotgun == null) return;
+  // private void OnAltAttack(InputValue inputValue)
+  // {
+  //   if (shotgun == null) return;
 
-    if (playerInput.currentControlScheme == "Gamepad")
-    {
-      Vector2 lookVector = inputValue.Get<Vector2>().normalized;
-      if (lookVector != Vector2.zero)
-      {
-        this.lookVector = lookVector;
-        arm.transform.right = lookVector;
-      }
-    }
+  //   if (playerInput.currentControlScheme == "Gamepad")
+  //   {
+  //     Vector2 lookVector = inputValue.Get<Vector2>().normalized;
+  //     if (lookVector != Vector2.zero)
+  //     {
+  //       this.lookVector = lookVector;
+  //       arm.transform.right = lookVector;
+  //     }
+  //   }
 
-    Action<bool> onUse = (isUsed) =>
-    {
-      Vector2 forceVector = -1 * lookVector;
-      rb.AddForce(forceVector);
+  //   Action<bool> onUse = (isUsed) =>
+  //   {
+  //     Vector2 forceVector = -1 * lookVector;
+  //     rb.AddForce(forceVector);
 
-      mobileLookVector = lookVector;
+  //     mobileLookVector = lookVector;
     
-      shockwave.CallShockWave();
-    };
+  //     shockwave.CallShockWave();
+  //   };
 
-    altWeapon.Use(lookVector, onUse: onUse);
-  }
+  //   altWeapon.Use(lookVector, onUse: onUse);
+  // }
 
   private void HealthCheck(int value)
   {

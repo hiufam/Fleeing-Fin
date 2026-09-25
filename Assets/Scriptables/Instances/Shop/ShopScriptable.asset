@@ -22,7 +22,7 @@ MonoBehaviour:
   - price: 500
     quantity: 1
     item: {fileID: 11400000, guid: 7ae21d34249356d4094422ce2d7b3f02, type: 2}
-  - price: 500
+  - price: 200
     quantity: 1
     item: {fileID: 11400000, guid: 3c678c055a2d4784e9a9084b9899fc37, type: 2}
   - price: 500
@@ -31,7 +31,7 @@ MonoBehaviour:
   - price: 500
     quantity: 1
     item: {fileID: 11400000, guid: 3e614a1bd0c59094481d24fd37090b83, type: 2}
-  - price: 500
+  - price: 200
     quantity: 1
     item: {fileID: 11400000, guid: ec37825e758ceda4b846509cae4d02bc, type: 2}
   - price: 500
@@ -49,7 +49,7 @@ MonoBehaviour:
   - price: 500
     quantity: 1
     item: {fileID: 11400000, guid: b823341d53bd60b449dcef406a3e63b3, type: 2}
-  - price: 500
+  - price: 200
     quantity: 1
     item: {fileID: 11400000, guid: 13e1c41baaab3d14fa2126afadb00113, type: 2}
   - price: 500
