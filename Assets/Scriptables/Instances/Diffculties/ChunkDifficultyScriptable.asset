@@ -16,7 +16,7 @@ MonoBehaviour:
   chunkDifficulties:
   - objectsDensityScale: 50
   - objectsDensityScale: 60
-  - objectsDensityScale: 60
   - objectsDensityScale: 65
   - objectsDensityScale: 70
   - objectsDensityScale: 75
+  - objectsDensityScale: 78
