@@ -36,6 +36,9 @@ public class UIManager : MonoBehaviour
 
     pauseButton.gameObject.SetActive(false);
     profileButton.gameObject.SetActive(true);
+
+    gameOverScreen.SetCoinText(GameManager.Instance.GetCoinCount().ToString());
+    gameOverScreen.SetheightText(((int)GameManager.Instance.GetHeightCount()).ToString());
   }
 
   public void Reset()

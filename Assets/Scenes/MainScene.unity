@@ -10986,6 +10986,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76b7ff3abfe28a54ebfe10cdcef19351, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverScreen
+  coinText: {fileID: 1401943292}
+  heightText: {fileID: 1560395099}
   screenBackground: {fileID: 51440842}
 --- !u!1 &609505717
 GameObject:
@@ -24843,7 +24845,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -28578,7 +28580,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}

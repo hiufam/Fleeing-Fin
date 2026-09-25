@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class GameOverScreen : MonoBehaviour
@@ -5,6 +6,9 @@ public class GameOverScreen : MonoBehaviour
   private static readonly int EnableHash = Animator.StringToHash("Enable");
   private static readonly int DisableHash = Animator.StringToHash("Disable");
   
+  [Header("UI")]
+  public TextMeshProUGUI coinText;
+  public TextMeshProUGUI heightText;
   public ScreenBackground screenBackground;
 
   private Animator animator;
@@ -28,5 +32,15 @@ public class GameOverScreen : MonoBehaviour
     animator.SetTrigger(DisableHash);
 
     screenBackground.Disable();
+  }
+
+  public void SetCoinText(string coin)
+  {
+    coinText.text = coin;
+  }
+
+  public void SetheightText(string height)
+  {
+    heightText.text = height;
   }
 }
