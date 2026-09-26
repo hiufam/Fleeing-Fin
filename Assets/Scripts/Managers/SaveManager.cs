@@ -14,21 +14,20 @@ public class SaveManager
 {
   private static SaveData saveData = new SaveData();
 
-  public static string SaveFileName()
+  public static string GetSavePath(string fileName = "save")
   {
-    string saveFile = Application.persistentDataPath + "/saves" + ".save";
-    return saveFile;
+    return Path.Combine(Application.persistentDataPath, fileName);
   }
 
   public static void Cheat()
-  {  
+  {
     GameManager.Instance.Balance = 10000;
 
     saveData.playerSaveData.coins = GameManager.Instance.Balance;
 
     string jsonData = JsonUtility.ToJson(saveData, true);
 
-    File.WriteAllText(SaveFileName(), jsonData);
+    File.WriteAllText(GetSavePath(), jsonData);
     Load();
 
     Debug.Log("Game Cheated: true");
@@ -36,7 +35,7 @@ public class SaveManager
 
   public static void Delete()
   {
-    string path = SaveFileName();
+    string path = GetSavePath();
     if (File.Exists(path))
     {
       File.Delete(path);
@@ -45,7 +44,7 @@ public class SaveManager
 
       string jsonData = JsonUtility.ToJson(saveData, true);
 
-      File.WriteAllText(SaveFileName(), jsonData);
+      File.WriteAllText(GetSavePath(), jsonData);
       Load();
 
       Debug.Log("Game Data: Deleted");
@@ -55,9 +54,25 @@ public class SaveManager
   public static void Save()
   {
     HandleSaveData();
+
+    string path = GetSavePath();
     string jsonData = JsonUtility.ToJson(saveData, true);
 
-    File.WriteAllText(SaveFileName(), jsonData);
+    try
+    {
+      File.WriteAllText(path, jsonData);
+
+      Debug.Log($"File.Exists after WriteAllText: {File.Exists(path)}");
+
+      if (File.Exists(path))
+      {
+        Debug.Log($"File contents: {File.ReadAllText(path)}");
+      }
+    }
+    catch (System.Exception e)
+    {
+      Debug.LogError($"Save failed: {e}");
+    }
 
     Debug.Log(string.Format("Game Saved: {0}", jsonData));
   }
@@ -73,14 +88,14 @@ public class SaveManager
   // First called at GameManager Start
   public static void Load()
   {
-    string path = SaveFileName();
-    
+    string path = GetSavePath();
+
     if (File.Exists(path))
     {
       string saveContent = File.ReadAllText(path);
 
       saveData = JsonUtility.FromJson<SaveData>(saveContent);
-      HandleLoadData();  
+      HandleLoadData();
 
       Debug.Log(string.Format("Game Loaded: {0}", saveContent));
     }
