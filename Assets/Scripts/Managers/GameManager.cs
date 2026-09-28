@@ -328,6 +328,30 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     Notify();
   }
 
+  public void RevivePlayer()
+  {
+    Debug.Log("General: Player revived");
+
+    gameStart = true;
+    gameEnded = false;
+
+    player.TempReset();
+
+    skillsSet.ActivateAllSkills();
+
+    uiManager.Reset();
+    uiManager.StartGame();
+
+    removalShredder.autoMove = true;
+
+    musicManager.Play("Platforming", 
+      delay: 0.7f, startVolume: 0f,
+      fadeEnable: true, fadeIn: true, targetVolume: 1f, fadeDuraion: 2f
+    );
+
+    Notify();
+  }
+
   public void KillPlayer()
   {
     if (player.TryGetComponent(out ShieldComponent shieldComponent))
@@ -382,6 +406,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     musicManager.ChangeVolume(0.1f,
       fadeEnable: true, fadeIn: true, fadeDuraion: 2f
     );
+
+    skillsSet.DeactivateAllSkills();
 
     SaveGame();
 

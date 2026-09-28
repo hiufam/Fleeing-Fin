@@ -203,42 +203,103 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     }
   }
 
-  public void Reset()
+  public void TempReset()
   {
-    TerrainView.Instance.homeWall.SetActive(true);
+    shockwave.CallShockWave();
 
+    // reset input
     EnablePlayerInput();
+    
+    // reset skills
     skillsSet.EnableAll();
 
-    transform.position = originPosition;
-    shotgun.transform.position = shotgunOriginPosition;
-    shotgun.transform.rotation = Quaternion.identity;
-
-    spriteRenderer.sortingLayerName = "Foreground";
-    spriteRenderer.sortingOrder = 0;
-    spriteRenderer.color = Color.white;
-
-    rb.bodyType = RigidbodyType2D.Dynamic;
-    rb.simulated = false;
-
-    cl.enabled = true;
-    fakeShadow.gameObject.SetActive(true);
-
-    ragdoll.SetActive(false);
-    ragdoll.transform.parent = transform;
-    ragdoll.transform.localPosition = Vector2.zero;
-
+    // reset weapon
+    EquipWeapon(shotgun);
+    shotgun.SetEquiped();
     shotgun.gameObject.SetActive(true);
-    shotgun.SetDefault();
-    
     if (shotgun.TryGetComponent(out Rigidbody2D shotgunRB))
     {
       shotgunRB.simulated = false;
       shotgunRB.bodyType = RigidbodyType2D.Static;
     }
 
+    // reset sprite
+    spriteRenderer.sortingLayerName = "Foreground";
+    spriteRenderer.sortingOrder = 0;
+    spriteRenderer.color = Color.white;
+
+    // reset rb
+    rb.bodyType = RigidbodyType2D.Dynamic;
+    rb.simulated = true;
+    rb.AddForce(Vector2.up * 1000f);
+
+    // reset cl
+    cl.enabled = true;
+    
+    // reset shadow
+    fakeShadow.gameObject.SetActive(true);
+
+    // reset ragdoll
+    ragdoll.SetActive(false);
+    ragdoll.transform.parent = transform;
+    ragdoll.transform.localPosition = Vector2.zero;
+
+    // reset camera
     customCamera.StartFollow(gameObject);
 
+    // reset health
+    EnterInvulnerable();
+    healthComponent.ResetHealth();
+  }
+
+  public void Reset()
+  {
+    TerrainView.Instance.homeWall.SetActive(true);
+
+    // reset input
+    EnablePlayerInput();
+
+    // reset skills
+    skillsSet.EnableAll();
+
+    // reset position
+    transform.position = originPosition;
+
+    // reset weapon
+    shotgun.transform.position = shotgunOriginPosition;
+    shotgun.transform.rotation = Quaternion.identity;
+    shotgun.gameObject.SetActive(true);
+    shotgun.SetDefault();
+    if (shotgun.TryGetComponent(out Rigidbody2D shotgunRB))
+    {
+      shotgunRB.simulated = false;
+      shotgunRB.bodyType = RigidbodyType2D.Static;
+    }
+
+    // reset sprite
+    spriteRenderer.sortingLayerName = "Foreground";
+    spriteRenderer.sortingOrder = 0;
+    spriteRenderer.color = Color.white;
+
+    // reset rb
+    rb.bodyType = RigidbodyType2D.Dynamic;
+    rb.simulated = false;
+
+    // reset cl
+    cl.enabled = true;
+    
+    // reset shadow
+    fakeShadow.gameObject.SetActive(true);
+
+    // reset ragdoll
+    ragdoll.SetActive(false);
+    ragdoll.transform.parent = transform;
+    ragdoll.transform.localPosition = Vector2.zero;
+
+    // reset camera
+    customCamera.StartFollow(gameObject);
+
+    // reset health
     healthComponent.ResetHealth();
   }
 
