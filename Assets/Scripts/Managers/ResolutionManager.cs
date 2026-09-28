@@ -9,8 +9,8 @@ public class ResolutionManager : MonoBehaviour
 {
   [SerializeField] private TMP_Dropdown resolutionDropdown;
   [SerializeField] private GameObject graphicSection;
-  [SerializeField] int intentedPPU = 24;
-  [SerializeField] int2 intentedResolution = new int2(1280, 720);
+  // [SerializeField] int intentedPPU = 24;
+  // [SerializeField] int2 intentedResolution = new int2(1280, 720);
   [SerializeField] PixelPerfectCamera pixelPerfectCamera;
 
   private Resolution[] resolutions;
@@ -29,11 +29,11 @@ public class ResolutionManager : MonoBehaviour
     if (ScreenSizeChangeEvent != null) 
       ScreenSizeChangeEvent(Width, Height);
   
-    if (pixelPerfectCamera != null)
-    {
-      int newPPU = Width / intentedResolution.x * intentedPPU;
-      pixelPerfectCamera.assetsPPU = newPPU;
-    }
+    // if (pixelPerfectCamera != null)
+    // {
+    //   int newPPU = Width / intentedResolution.x * intentedPPU;
+    //   pixelPerfectCamera.assetsPPU = newPPU;
+    // }
   }
 
   // private void Update()
@@ -55,7 +55,7 @@ public class ResolutionManager : MonoBehaviour
       return;
     }
 
-    Screen.SetResolution(intentedResolution.x, intentedResolution.y, true);
+    // Screen.SetResolution(intentedResolution.x, intentedResolution.y, true);
     lastScreenSize = new Vector2(Screen.width, Screen.height);
 
     resolutions = Screen.resolutions;
