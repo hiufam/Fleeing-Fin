@@ -13,6 +13,7 @@ public class RocketsSpawnerManager : MonoBehaviour, IObserver
 {
   [Header("Attributes")]
   public bool running = true;
+  public float homingChance = 0.2f;
 
   [Header("Spawner Attributes")]
   public bool isSpawning = false;

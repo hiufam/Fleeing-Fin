@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Unity.VisualScripting;
+using UnityEditor.Animations;
 using UnityEngine;
 
 [Serializable]
@@ -16,6 +17,8 @@ public class Rocket : Enemy, ICleanable, IDestructable
 {
   [Header("Attribute")]
   public float damage = 1;
+  public bool homing = false;
+  public float homingRotationConstraint = 1f;
 
   [Header("Particles")]
   [SerializeField] private ParticleSystem explosionParticles;
@@ -27,10 +30,19 @@ public class Rocket : Enemy, ICleanable, IDestructable
   [SerializeField] private AudioClip explosionSoundClip;
   [SerializeField] private AudioSource turbineSoundSource;
 
+  [Header("Sprites")]
+  [SerializeField] private Sprite defaultSprite;
+  [SerializeField] private Sprite homingSprite;
+
+  [Header("Animators")]
+  [SerializeField] private AnimatorController defaultAnimator;
+  [SerializeField] private AnimatorController homingAnimator;
+
   [Header("Object")]
   [SerializeField] private SpriteRenderer dischargeSprite;
   [SerializeField] private DamageFlash damageFlash;
   [SerializeField] private Animator animator;
+  [SerializeField] private SpriteRenderer spriteRenderer;
 
   public float speed = 2f;
   public float lifeDuration = 2f;
@@ -42,6 +54,7 @@ public class Rocket : Enemy, ICleanable, IDestructable
   
 
   private float lifeTimer = 0f;
+  private GameObject homingTarget = null;
   private Vector2 trailLocalPos = new Vector2(-0.5f, 0);
   private Vector3 trailLocalRot = new Vector3(0, 0, 180);
   private RocketPool rocketPool;
@@ -90,6 +103,18 @@ public class Rocket : Enemy, ICleanable, IDestructable
   {
     if (!IsActivate) return;
 
+    if (homing && homingTarget)
+    {
+      Vector2 homingDirection = (homingTarget.transform.position - transform.position).normalized;
+      
+      float angle = Mathf.Atan2(homingDirection.y, homingDirection.x) * Mathf.Rad2Deg;
+      Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
+      Quaternion currentRotation = Quaternion.Lerp(transform.rotation, targetRotation, Time.deltaTime * homingRotationConstraint);
+
+      direction = currentRotation * Vector2.right;
+      transform.rotation = currentRotation;
+    }
+
     transform.position = (Vector2)transform.position + speed * Time.deltaTime * direction;
   }
 
@@ -99,11 +124,14 @@ public class Rocket : Enemy, ICleanable, IDestructable
     Hit(collision.gameObject);
   }
 
-  public void Activate(Vector2 direction)
+  public void Activate(Vector2 direction, GameObject target = null)
   {
     IsActivate = true;
     rocketLaunchPad = null;
+
     this.direction = direction;
+    if (homing) homingTarget = target;
+    
     transform.SetParent(null);
 
     animator.enabled = true;
@@ -117,6 +145,18 @@ public class Rocket : Enemy, ICleanable, IDestructable
   public void Setup(RocketLaunchPad rocketLaunchPad)
   {
     this.rocketLaunchPad = rocketLaunchPad;
+    
+    if (homing)
+    {
+      spriteRenderer.sprite = homingSprite;
+      animator.runtimeAnimatorController = homingAnimator;
+    }
+    else
+    {
+      spriteRenderer.sprite = defaultSprite;
+      animator.runtimeAnimatorController = defaultAnimator;
+    }
+
   }
 
   public void RemoveSelf()
@@ -147,12 +187,15 @@ public class Rocket : Enemy, ICleanable, IDestructable
   {
     isJammed = false;
     IsActivate = false;
+    homingTarget = null;
 
     rb.gravityScale = 0f;
 
     lifeTimer = 0f; 
 
     animator.enabled = false;
+    animator.runtimeAnimatorController = null;
+
     transform.rotation = Quaternion.identity;
     dischargeSprite.gameObject.SetActive(false);
 
@@ -187,6 +230,7 @@ public class Rocket : Enemy, ICleanable, IDestructable
     transform.SetParent(null);
     IsActivate = false;
     rocketLaunchPad = null;
+    homing = false;
 
     onDestruct?.Invoke();
     SpawnExplosionParticles();

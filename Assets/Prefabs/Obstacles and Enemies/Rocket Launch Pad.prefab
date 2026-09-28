@@ -110,6 +110,8 @@ MonoBehaviour:
   holder: {fileID: 8502271776478240374}
   rocketPrefab: {fileID: 7135048436907137079, guid: cdcdd5b899fe5fc4ab9c150b6c469e50, type: 3}
   releaseSoundClip: {fileID: 8300000, guid: 1a4d0204b7a499f4b89b83488a424aa4, type: 3}
+  defaultSprite: {fileID: 9146493902515446722, guid: a0682f57660b9b042821eecce57720c9, type: 3}
+  homingSprite: {fileID: 4478952906581123557, guid: 400674565ec061046815ba709c7d3ab7, type: 3}
   destination: {x: 0, y: 0}
   animationCurve:
     serializedVersion: 2

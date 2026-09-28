@@ -5,11 +5,16 @@ using UnityEngine;
 public class RocketLaunchPad : Enemy
 {
   [Header("Attributes")]
+  public bool homing = false;
   [SerializeField] private Transform holder;
   [SerializeField] private Rocket rocketPrefab;
 
   [Header("SFX")]
   [SerializeField] private AudioClip releaseSoundClip;
+
+  [Header("Sprites")]
+  [SerializeField] private Sprite defaultSprite;
+  [SerializeField] private Sprite homingSprite;
 
   [Header("Debug")]
   public Vector2 destination;
@@ -30,19 +35,21 @@ public class RocketLaunchPad : Enemy
   public Action onDespawn;
 
   // private Vector2 rocketInitPosition = new Vector2(-1, -1);
-  private Rocket rocket;
-  private Vector2 direction;
-  private Vector2 lookDirection;
-  private Vector2 origin;
-  private Transform playerTransform;
-  private Player player;
-  private RocketPool rocketPool;
   private bool destinationReached = false;
   private bool attacked = false;
   private float distanceTotal;
   private float currentSpeed = 0f;
   private float attackTimer = 0f;
   private float despawnTimer = 0f;
+  private Rocket rocket;
+  private Vector2 direction;
+  private Vector2 lookDirection;
+  private Vector2 origin;
+  private SpriteRenderer spriteRenderer;
+  private Transform playerTransform;
+  private Player player;
+
+  private RocketPool rocketPool;
   private GameManager gameManager;
 
   public override EnemyType EType => EnemyType.RocketLaunchPad;
@@ -55,6 +62,8 @@ public class RocketLaunchPad : Enemy
     gameManager = GameManager.Instance;
 
     rocketPool = EnemeyObjectPool.Instance.rocketPool;
+
+    spriteRenderer = GetComponent<SpriteRenderer>();
 
     if (enableDebugger)
     {
@@ -139,7 +148,9 @@ public class RocketLaunchPad : Enemy
     despawnTimer = 0f;
 
     currentSpeed = speed;
-    
+
+    spriteRenderer.sprite = homing ? homingSprite : defaultSprite;
+
     InitRocket();
   }
 
@@ -155,6 +166,7 @@ public class RocketLaunchPad : Enemy
     Rocket poolRocket = (Rocket)rocketPool.pool.Get();
 
     rocket = poolRocket;
+    rocket.homing = homing;
     rocket.transform.SetParent(holder.transform);
     rocket.transform.localPosition = Vector2.zero; 
 
@@ -212,7 +224,7 @@ public class RocketLaunchPad : Enemy
 
   private void Attack(Rocket rocket)
   {
-    rocket.Activate(lookDirection);
+    rocket.Activate(lookDirection, player.gameObject);
     SoundFXManager.instance.PlaySoundFXClip(releaseSoundClip, transform, 
       pitch: new(1, 1.2f)
     );

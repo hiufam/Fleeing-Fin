@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class RocketLaunchPadSpawner : MonoBehaviour
 {
-
   [Header("Object")]
   public Player player;
   public float spawnInterval = 1f;
@@ -17,6 +16,7 @@ public class RocketLaunchPadSpawner : MonoBehaviour
   private float horizontalRange;
 
   private RocketsSpawnerManager rocketsSpawnerManager;
+  private ShieldComponent playerShieldComponent;
 
 
   void Start()
@@ -27,12 +27,26 @@ public class RocketLaunchPadSpawner : MonoBehaviour
 
     verticalRange =  destinationArea.rect.height / 2;
     horizontalRange = destinationArea.rect.width / 2;
+  
+    if (player.TryGetComponent(out ShieldComponent shieldComponent))
+      playerShieldComponent = shieldComponent;
   }
 
   void Update()
   {
     UpdatePosition();
     UpdateSpawnTimer();
+  }
+  
+  private bool AllowHomingRocket()
+  {
+    if (player == null) return false;
+    if (playerShieldComponent == null || playerShieldComponent.shield <= 0) return false;
+
+    float chance = Random.value;
+    if (chance < rocketsSpawnerManager.homingChance) return true;
+
+    return false;
   }
 
   private void UpdatePosition()
@@ -56,6 +70,8 @@ public class RocketLaunchPadSpawner : MonoBehaviour
       if (des != null && spawnPos != null)
       {
         RocketLaunchPad go = (RocketLaunchPad)rocketLaunchPadPool.pool.Get();
+
+        go.homing = AllowHomingRocket();
 
         go.transform.position = spawnPos;
         go.transform.SetParent(gameObject.transform);
