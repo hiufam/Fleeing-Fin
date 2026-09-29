@@ -64,3 +64,6 @@ MonoBehaviour:
   - price: 250
     quantity: 1
     item: {fileID: 11400000, guid: ef8e215c9a86f4840a55a0893f2e382a, type: 2}
+  - price: 500
+    quantity: 1
+    item: {fileID: 11400000, guid: 31a971211e4ab9d4a87eba15320521de, type: 2}

@@ -223,7 +223,11 @@ public class SkillsSet : MonoBehaviour, ISaveable<SkillsSaveData>
           RemoveSkillComponent
         );        
         return;
-
+ 
+      case SkillType.LifeSteal:
+        ModifierComponent<LifeSteal>(gameObject, rule, AddSkillComponent, RemoveSkillComponent);
+        return;
+ 
       default: 
         return;
     }

@@ -21,6 +21,7 @@ public enum SkillType
   SpikeShield,
   SuperShotgun,
   InvulnerabilityExtender,
+  LifeSteal,
 }
 
 public class Skill : MonoBehaviour

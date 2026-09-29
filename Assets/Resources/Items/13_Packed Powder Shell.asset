@@ -17,4 +17,4 @@ MonoBehaviour:
   icon: {fileID: 8926213853838770880, guid: af23c34816b3230449134b0f0e020ef7, type: 3}
   prefab: {fileID: 4987064692070369453, guid: fc32a91fee6f31342bf1f3bf46cc6ce4, type: 3}
   description: Make shotgun knockback stronger
-  title: Packed Poweder
+  title: Packed Powder

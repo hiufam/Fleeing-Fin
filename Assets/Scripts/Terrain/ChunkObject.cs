@@ -64,15 +64,27 @@ public abstract class ChunkObject : MonoBehaviour, ICleanable, IDestructable
 
   public virtual void Destruct()
   {
-    if ((Type == ObjectType.Seeker || Type == ObjectType.Sweeper) && GameManager.Instance.gainCoinWhenDestroy)
+    if (Type == ObjectType.Seeker || Type == ObjectType.Sweeper)
     {
-      Coin coin = (Coin)GetCoinPool().Get();
+      if (GameManager.Instance.gainCoinWhenDestroy)
+      {
+        Coin coin = (Coin)GetCoinPool().Get();
 
-      coin.transform.position = gameObject.transform.position;
-      coin.MoveToTargetSet(GameManager.Instance.coinCoffer);
+        coin.transform.position = gameObject.transform.position;
+        coin.MoveToTargetSet(GameManager.Instance.coinCoffer);
+      }
+
+      if (GameManager.Instance.gainHeartWhenDestroy)
+      {
+        float chance = UnityEngine.Random.value;
+        if (chance > GameManager.Instance.heartOnDestroyChance) return;
+
+        ChunkObject heart = terrainView.chunkObjectsPools.GetValueOrDefault(ObjectType.HealthPowerup).pool.Get();
+
+        heart.transform.position = gameObject.transform.position;
+      }
     }
   }
-
 
   public void RemoveSelf()
   {

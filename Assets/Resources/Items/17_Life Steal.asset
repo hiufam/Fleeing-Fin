@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72f4a5dadaa00fa46b0cce8a7e8f847e, type: 3}
+  m_Name: 17_Life Steal
+  m_EditorClassIdentifier: Assembly-CSharp::ItemScriptable
+  id: 17
+  type: 0
+  icon: {fileID: -1524045961070112083, guid: 3ac2ae95de4930f419dbe252a42c6576, type: 3}
+  prefab: {fileID: 4987064692070369453, guid: 02f91488e8f490542a65de2bd436aa70, type: 3}
+  description: Small chance to drop a heart when an enemy or obstacle is destroyed
+  title: Life Steal
