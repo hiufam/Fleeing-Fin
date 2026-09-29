@@ -28,6 +28,8 @@ public class UIManager : MonoBehaviour
     pauseButton.gameObject.SetActive(true);
     profileButton.gameObject.SetActive(false);
     shopButton.gameObject.SetActive(false);
+
+    gameOverScreen.LoadAds();
   }
 
   public void EndGame()
@@ -40,6 +42,11 @@ public class UIManager : MonoBehaviour
     profileButton.gameObject.SetActive(true);
     shopButton.gameObject.SetActive(true);
 
+    UpdateEndStats();
+  }
+
+  public void UpdateEndStats()
+  {
     gameOverScreen.SetCoinText(GameManager.Instance.GetCoinCount().ToString());
     gameOverScreen.SetheightText(((int)GameManager.Instance.GetHeightCount()).ToString());
   }

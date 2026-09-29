@@ -1,7 +1,5 @@
 using System;
 using System.Collections;
-using Unity.VisualScripting;
-using UnityEditor.Animations;
 using UnityEngine;
 
 [Serializable]
@@ -35,8 +33,8 @@ public class Rocket : Enemy, ICleanable, IDestructable
   [SerializeField] private Sprite homingSprite;
 
   [Header("Animators")]
-  [SerializeField] private AnimatorController defaultAnimator;
-  [SerializeField] private AnimatorController homingAnimator;
+  [SerializeField] private RuntimeAnimatorController  defaultAnimator;
+  [SerializeField] private RuntimeAnimatorController  homingAnimator;
 
   [Header("Object")]
   [SerializeField] private SpriteRenderer dischargeSprite;

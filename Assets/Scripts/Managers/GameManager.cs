@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public bool gameStart = false;
   public bool gameEnded = false;
   public bool gamePaused = false;
+  public int reviveCount = 1;
+  public int doubleCoinCount = 1;
 
   [Header("Objects")]
   public Player player;
@@ -330,6 +332,16 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     Notify();
   }
 
+  public void DoubleCoin()
+  {
+    ChangeCoinCount(mCoin);
+    uiManager.UpdateEndStats();
+
+    doubleCoinCount -= 1;
+    
+    SaveGame();
+  }
+
   public void RevivePlayer()
   {
     Debug.Log("General: Player revived");
@@ -351,7 +363,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
       fadeEnable: true, fadeIn: true, targetVolume: 1f, fadeDuraion: 2f
     );
 
-    Notify();
+    reviveCount -= 1;
+
+    SaveGame();
   }
 
   public void KillPlayer()
@@ -373,6 +387,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     mCoin = 0;
     mHeightLatest = 0f;
     difficulty = 0;
+
+    doubleCoinCount = 1;
+    reviveCount = 1;
 
     cleaningManager.Clean();
     

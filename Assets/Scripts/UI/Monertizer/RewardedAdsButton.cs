@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Advertisements;
+using System;
 
 // Source: https://docs.unity.com/en-us/grow/ads/unity-sdk/rewarded-ads
 public class RewardedAdsButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowListener
@@ -9,6 +10,9 @@ public class RewardedAdsButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAds
   [SerializeField] string _androidAdUnitId = "Rewarded_Android";
   [SerializeField] string _iOSAdUnitId = "Rewarded_iOS";
   string _adUnitId = null; // This will remain null for unsupported platforms
+
+  public Action OnAdLoaded;
+  public Action OnAdCompleted;
 
   void Awake()
   {   
@@ -42,6 +46,8 @@ public class RewardedAdsButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAds
       _showAdButton.onClick.AddListener(ShowAd);
       // Enable the button for users to click:
       _showAdButton.interactable = true;
+
+      OnAdLoaded?.Invoke();
     }
   }
 
@@ -61,6 +67,7 @@ public class RewardedAdsButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAds
     {
       Debug.Log("Unity Ads Rewarded Ad Completed");
       // Grant a reward.
+      OnAdCompleted?.Invoke();
     }
   }
 

@@ -186,7 +186,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
       if (Application.isMobilePlatform)
       {
-        playerInput.SwitchCurrentControlScheme("Gamepad", Gamepad.current);
+        playerInput.SwitchCurrentControlScheme("Touch", Touchscreen.current);
       }
       else
       {
@@ -365,7 +365,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   private void OnLook(InputValue value)
   {
-    if (playerInput.currentControlScheme == "Gamepad")
+    if (playerInput.currentControlScheme == "Touch")
     {
       Vector2 lookVector = value.Get<Vector2>().normalized;
       if (lookVector != Vector2.zero)
@@ -400,7 +400,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
     if (shotgun == null) return;
 
-    if (playerInput.currentControlScheme == "Gamepad")
+    if (playerInput.currentControlScheme == "Touch")
     {
       lookVector = mobileLookVector;
     }
@@ -417,7 +417,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   // {
   //   if (shotgun == null) return;
 
-  //   if (playerInput.currentControlScheme == "Gamepad")
+  //   if (playerInput.currentControlScheme == "Touch")
   //   {
   //     Vector2 lookVector = inputValue.Get<Vector2>().normalized;
   //     if (lookVector != Vector2.zero)
@@ -568,7 +568,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   {
     if (!gameStart || gamePaused) return;
 
-    if (playerInput.currentControlScheme == "Gamepad")
+    if (playerInput.currentControlScheme == "Touch")
     {
       var weaponAngle = Vector2.SignedAngle(Vector2.right, lookVector);
       arm.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle));
