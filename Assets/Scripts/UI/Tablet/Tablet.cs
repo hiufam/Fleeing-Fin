@@ -40,6 +40,10 @@ public class Tablet : MonoBehaviour
         tb = toggleButtonsGroup.FindButton("inventory");
         break;
 
+      case "shop":
+        tb = toggleButtonsGroup.FindButton("shop");
+        break;
+
       default:
         break;
     }

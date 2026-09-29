@@ -16,6 +16,7 @@ public class UIManager : MonoBehaviour
   [Header("Buttons")]
   public Button pauseButton;
   public Button profileButton;
+  public Button shopButton;
 
   private string[] statNames = {"heart", "coin", "height"};
   private string[] shieldStatName = {"shield"};
@@ -26,6 +27,7 @@ public class UIManager : MonoBehaviour
 
     pauseButton.gameObject.SetActive(true);
     profileButton.gameObject.SetActive(false);
+    shopButton.gameObject.SetActive(false);
   }
 
   public void EndGame()
@@ -36,6 +38,7 @@ public class UIManager : MonoBehaviour
 
     pauseButton.gameObject.SetActive(false);
     profileButton.gameObject.SetActive(true);
+    shopButton.gameObject.SetActive(true);
 
     gameOverScreen.SetCoinText(GameManager.Instance.GetCoinCount().ToString());
     gameOverScreen.SetheightText(((int)GameManager.Instance.GetHeightCount()).ToString());
