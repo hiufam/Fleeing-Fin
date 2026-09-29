@@ -20,6 +20,7 @@ public enum SkillType
   PackedPowderShell,
   SpikeShield,
   SuperShotgun,
+  InvulnerabilityExtender,
 }
 
 public class Skill : MonoBehaviour

@@ -20,8 +20,8 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   public SkillsSet skillsSet;
 
   [Header("Attributes")]
-  [SerializeField] private float damageInvulnerabilityTime = 2f;
   [SerializeField] private float damageFreezeTime = 0.2f;
+  public float damageInvulnerabilityTime = 2f;
   public Vector2 originPosition;
   public Vector2 shotgunOriginPosition;
   public float speed = 1;
@@ -669,7 +669,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   {
     healthComponent.isInvulnerable = true;
     // Since damage flash for 0.25 second and 2 second of invulnerability
-    damageFlash.CallDamageFlash(isLoop: true, loopCount: 4);
+    damageFlash.CallDamageFlash(isLoop: true, loopCount: (int)(damageInvulnerabilityTime / 0.25));
 
     LayerMask mask = LayerMask.GetMask("Enemy");
     cl.excludeLayers = mask;
