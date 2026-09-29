@@ -282,6 +282,7 @@ public class ChallengeManager : MonoBehaviour, IObserver
     ObjectPool<Enemy> enemyPool = enemeyObjectPool.pools.GetValueOrDefault(item.type);
     RocketLaunchPad go = (RocketLaunchPad)enemyPool.Get();
 
+    go.homing = false;
     go.transform.SetParent(challengeArea.transform);
     go.transform.localPosition = item.spawnPosition;
 
