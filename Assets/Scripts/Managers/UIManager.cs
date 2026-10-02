@@ -12,6 +12,7 @@ public class UIManager : MonoBehaviour
 
   [Header("Hud")]
   public Hud hud;
+  public StartTitle startTitle;
 
   [Header("Buttons")]
   public Button pauseButton;
@@ -28,6 +29,7 @@ public class UIManager : MonoBehaviour
     pauseButton.gameObject.SetActive(true);
     profileButton.gameObject.SetActive(false);
     shopButton.gameObject.SetActive(false);
+    startTitle.gameObject.SetActive(false);
 
     gameOverScreen.LoadAds();
   }
@@ -54,6 +56,7 @@ public class UIManager : MonoBehaviour
   public void Reset()
   {
     gameOverScreen.Disable();
+    startTitle.gameObject.SetActive(true);
   }
 
   public void SetHealth(int health)
