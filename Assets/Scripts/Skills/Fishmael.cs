@@ -21,6 +21,9 @@ public class Fishmael : MonoBehaviour
   public float debugForce;
   public float debugInterval;
 
+  [HideInInspector]
+  public Transform playerTransform;
+  
   private float elaspedTime = 0f;
   private Unity.Mathematics.float2 randomJumpPitch = new(1f, 2f); 
   private Rigidbody2D playerRB;
@@ -29,7 +32,6 @@ public class Fishmael : MonoBehaviour
   private Vector2 dir;
   private Vector3 end;
   private Vector3 posOffset = new Vector2(0, 0);
-  private Transform playerTransform;
   
   private void Awake()
   {
@@ -45,6 +47,23 @@ public class Fishmael : MonoBehaviour
 
   private void FixedUpdate()
   {
+    UpdateJump();
+    UpdateSpriteAndRotation();
+  }
+
+  public void Initialize(Player player = null, bool soundEnabled = true)
+  {
+    this.soundEnabled = soundEnabled;
+    this.player = player;
+
+    playerTransform = player.transform;
+    JumpSoundSource.enabled = soundEnabled;
+  }
+
+  private void UpdateJump()
+  {
+    if (!playerTransform) return;
+    
     float dx = Random.Range(-1, 1);
     float dy = Random.Range(-1, 1);
 
@@ -87,16 +106,6 @@ public class Fishmael : MonoBehaviour
     }
 
     elaspedTime += Time.deltaTime;
-
-    UpdateSpriteAndRotation();
-  }
-
-  public void Initialize(Player player = null, bool soundEnabled = true)
-  {
-    this.soundEnabled = soundEnabled;
-    this.player = player;
-
-    JumpSoundSource.enabled = soundEnabled;
   }
 
   private void UpdateSpriteAndRotation()

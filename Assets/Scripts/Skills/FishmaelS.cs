@@ -10,8 +10,9 @@ public class FishmaelS : Skill
   public override SkillType SkillType { get => SkillType.Fishmael; }
   
   private Player player;
-  private Fishmael[] fishmaels;
-  
+  private Fishmael[] fishmaels;  
+  private Coroutine removeRoutine;
+
   public void Initialize(Player player)
   {
     this.player = player;
@@ -26,6 +27,21 @@ public class FishmaelS : Skill
   public override void Activate()
   {
     base.Activate();
+
+    if (removeRoutine != null)
+    {
+      StopCoroutine(removeRoutine); 
+
+      for (int i = 0; i < fishmaels.Length; i++)
+      {
+        Fishmael instance = fishmaels[i];
+        
+        if (instance != null)
+          Destroy(instance.gameObject);
+      }
+
+      removeRoutine = null;
+    }
 
     fishmaels = new Fishmael[Mathf.Max(1, GameManager.Instance.fishmaelCounts)];
 
@@ -45,6 +61,34 @@ public class FishmaelS : Skill
   public override void Deactivate()
   {
     base.Deactivate();
+
+    if (removeRoutine != null)
+    {
+      StopCoroutine(removeRoutine);
+      
+      for (int i = 0; i < fishmaels.Length; i++)
+      {
+        Fishmael instance = fishmaels[i];
+        
+        if (instance != null)
+          Destroy(instance.gameObject);
+      }
+
+      removeRoutine = null;
+    }
+    else
+      removeRoutine = StartCoroutine(RemoveCoroutine()); 
+  }
+
+  private IEnumerator RemoveCoroutine()
+  {
+    for (int i = 0; i < fishmaels.Length; i++)
+    {
+      Fishmael instance = fishmaels[i];
+      instance.playerTransform = null;
+    }
+
+    yield return new WaitForSeconds(3);
 
     for (int i = 0; i < fishmaels.Length; i++)
     {
