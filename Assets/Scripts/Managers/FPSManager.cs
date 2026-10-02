@@ -19,7 +19,9 @@ public class FPSManager : MonoBehaviour
 
 	void Start()
 	{
-		StartCoroutine(FPS());
+		#if UNITY_EDITOR
+			StartCoroutine(FPS());
+		#endif
 	}
 
 	// Source: https://discussions.unity.com/t/how-can-i-display-fps-on-android-device/616865

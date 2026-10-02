@@ -49,6 +49,9 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   public Transform arm;
   public Scroller backgroundImage;
   public GameObject homeWall;
+  public GameObject touchCanvas;
+  public InputActionAsset inputActions;
+
 
   [Header("Death")]
   public GameObject ragdoll;
@@ -77,7 +80,6 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   private Rigidbody2D rb;
   private Collider2D cl;
   private SpriteRenderer sprite;
-  private Vector2 touchPosition;
   private Vector2 lookVector = Vector2.right;
   private Vector2 mobileLookVector = Vector2.down; // Make so look for movement take priority
   private PlayerInput playerInput;
@@ -86,6 +88,16 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   private DamageFlash damageFlash;
   private SpriteRenderer spriteRenderer;
   private ParticleSystem electricSparkParticlesInstance;
+  private PlayerTouchMovement playerTouchMovement;
+  private bool isMobile = false;
+
+  private InputAction attackAction;
+  private InputAction touchAction;
+  private InputAction tabAction;
+  private InputAction pauseAction;
+
+  private Vector2 attackAmt;
+  private Vector2 touchInputValue;
 
   private GameManager gameManager;
 
@@ -110,8 +122,25 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     shieldComponent = GetComponent<ShieldComponent>();
     damageFlash = GetComponent<DamageFlash>();
     skillsSet = GetComponent<SkillsSet>();
+    playerTouchMovement = GetComponent<PlayerTouchMovement>();
 
     players[0] = this;
+
+    if (Application.isMobilePlatform)
+    {
+      isMobile = true;
+      // playerInput.SwitchCurrentControlScheme("Touch", Touchscreen.current);
+    }
+    else
+    {
+      isMobile = false;
+      // playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Mouse.current, Keyboard.current);
+    }
+
+    attackAction = InputSystem.actions.FindAction("Attack");
+    touchAction = InputSystem.actions.FindAction("Touch");
+    tabAction = InputSystem.actions.FindAction("Tab");
+    pauseAction = InputSystem.actions.FindAction("Pause");
   }
 
   void Start()
@@ -146,6 +175,18 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     UpdateArmRotation();
     UpdateDamageInvulnerabilityTimer();
 
+    Vector2 touchPos = touchAction.ReadValue<Vector2>();
+    touchInputValue = touchPos;
+
+    if (tabAction.WasPerformedThisFrame())
+      OnTab();
+
+    if (attackAction.WasPressedThisFrame())
+      OnAttack();
+
+    if (pauseAction.WasPerformedThisFrame())
+      OnPause();
+
     fakeShadow.UpdateShadowLocation(flipX: sprite.flipX);
   }
 
@@ -179,28 +220,15 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   public void EnablePlayerInput()
   {
-    if (playerInput)
-    {
-      playerInput.actions.Disable();
-      playerInput.actions.FindActionMap("Player").Enable();
-
-      if (Application.isMobilePlatform)
-      {
-        playerInput.SwitchCurrentControlScheme("Touch", Touchscreen.current);
-      }
-      else
-      {
-        playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Mouse.current, Keyboard.current);
-      }
-    }
+    inputActions.FindActionMap("Player").Enable();
+    // playerInput.actions.Disable();
+    // playerInput.actions.FindActionMap("Player").Enable();
   }
 
   public void DisablePlayerInput()
   {
-    if (playerInput)
-    {
-      playerInput.actions.FindActionMap("Player").Disable();
-    }
+    inputActions.FindActionMap("Player").Disable();
+    // playerInput.actions.FindActionMap("Player").Disable();
   }
 
   public void TempReset()
@@ -355,90 +383,47 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
       gameManager.PauseGame();
   }
 
-  // private void OnMove(InputValue movementValue)
+  // private void OnTouch(InputValue inputValue)
   // {
-  //   Vector2 movementVector = movementValue.Get<Vector2>();
-
-  //   movementX = movementVector.x;
-  //   movementY = movementVector.y;
+  //   touchInputValue = inputValue.Get<Vector2>();
   // }
 
-  private void OnLook(InputValue value)
+  public void OnTab()
   {
-    if (playerInput.currentControlScheme == "Touch")
-    {
-      Vector2 lookVector = value.Get<Vector2>().normalized;
-      if (lookVector != Vector2.zero)
-      {
-        mobileLookVector = lookVector;
-        this.lookVector = mobileLookVector;
-
-        arm.transform.right = lookVector;
-      }
-    }
+    StartGameTouch(touchInputValue);    
   }
-  private void OnTouch(InputValue inputValue)
+
+  public void OnAttack()
   {
-    touchPosition = inputValue.Get<Vector2>();
+    AttackTouch(touchInputValue);
   }
-  private void OnAttack(InputValue inputValue)
+
+  private void StartGameTouch(Vector2 value)
   {
-    if (UI.IsPointerOverUIElement(touchPosition)) return;
-    if (gameEnded) return;
+    if (gameStart || gameEnded) return;
+    if (UI.IsPointerOverUIElement(value)) return;
 
-    if (!gameStart)
+    if (wasWindowUnfocused)
     {
-      if (wasWindowUnfocused)
-      {
-        wasWindowUnfocused = false;
-        return;
-      }
-
-      StartGame();
+      wasWindowUnfocused = false;
       return;
     }
 
+    StartGame();
+    return;
+  }
+
+  private void AttackTouch(Vector2 value)
+  {
+    if (gameEnded || !gameStart || UI.IsPointerOverUIElement(value)) return;
+
     if (shotgun == null) return;
-
-    if (playerInput.currentControlScheme == "Touch")
-    {
-      lookVector = mobileLookVector;
-    }
-
     shotgun.UseMain(lookVector, gameObject, () =>
     {
       Vector2 forceVector = -1 * shotgun.knockbackForce * lookVector;
       rb.AddForce(forceVector);
     }, dealDamage: gameManager.dealDamageWithShotgun);
   }
-
-  // Secondary use. Apply no knockback
-  // private void OnAltAttack(InputValue inputValue)
-  // {
-  //   if (shotgun == null) return;
-
-  //   if (playerInput.currentControlScheme == "Touch")
-  //   {
-  //     Vector2 lookVector = inputValue.Get<Vector2>().normalized;
-  //     if (lookVector != Vector2.zero)
-  //     {
-  //       this.lookVector = lookVector;
-  //       arm.transform.right = lookVector;
-  //     }
-  //   }
-
-  //   Action<bool> onUse = (isUsed) =>
-  //   {
-  //     Vector2 forceVector = -1 * lookVector;
-  //     rb.AddForce(forceVector);
-
-  //     mobileLookVector = lookVector;
-    
-  //     shockwave.CallShockWave();
-  //   };
-
-  //   altWeapon.Use(lookVector, onUse: onUse);
-  // }
 
   private void HealthCheck(int value)
   {
@@ -568,27 +553,25 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
   {
     if (!gameStart || gamePaused) return;
 
-    if (playerInput.currentControlScheme == "Touch")
+    if (isMobile)
     {
-      var weaponAngle = Vector2.SignedAngle(Vector2.right, lookVector);
-      arm.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle));
+      if (playerTouchMovement.isMove)
+      {
+        lookVector = playerTouchMovement.movementAmount.normalized;
+      }
     }
-    else if (Mouse.current != null)
+    else 
     {
-      Vector2 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-      lookVector = (pos - (Vector2)transform.position).normalized;
+      if (Mouse.current != null)
+      {
+        Vector2 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        lookVector = (pos - (Vector2)transform.position).normalized;
+      }
+    }
 
-      arm.transform.right = lookVector;
-    }
 
-    if (lookVector.x > 0)
-    {
-      shotgun.spriteRenderer.flipY = false;
-    }
-    if (lookVector.x < 0)
-    {
-      shotgun.spriteRenderer.flipY = true;
-    }
+    arm.transform.right = lookVector;
+    shotgun.spriteRenderer.flipY = lookVector.x < 0;
   }
 
   private IEnumerator DisableDespawnTimer(GameObject go, float aliveTime = 12f)
@@ -706,6 +689,16 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     gameStart = gameManager.gameStart;
     gameEnded = gameManager.gameEnded;
     gamePaused = gameManager.gamePaused;
+
+    if (isMobile)
+    {
+      touchCanvas.SetActive(!gamePaused && gameStart && !gameEnded);
+      
+      if (touchCanvas && !playerTouchMovement.enabled)
+        playerTouchMovement.enabled = true;
+      if (!touchCanvas && playerTouchMovement.enabled)
+        playerTouchMovement.enabled = false;
+    }
   }
 
   // Source: https://www.youtube.com/watch?v=1mf730eb5Wo
