@@ -49,7 +49,7 @@ public class ResolutionManager : MonoBehaviour
 
   private void Start()
   {
-    if (Application.platform == RuntimePlatform.WebGLPlayer)
+    if (Application.platform == RuntimePlatform.WebGLPlayer || Application.isMobilePlatform)
     {
       graphicSection.SetActive(false);
       return;

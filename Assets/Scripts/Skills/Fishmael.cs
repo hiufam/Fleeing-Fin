@@ -42,7 +42,10 @@ public class Fishmael : MonoBehaviour
 
   private void FixedUpdate()
   {
-    end = playerTransform.position + posOffset;
+    float dx = Random.Range(-1, 1);
+    float dy = Random.Range(-1, 1);
+
+    end = playerTransform.position + posOffset + new Vector3(dx, dy);
     dir = end - transform.position;
 
     float dis = Vector2.Distance(transform.position, end);
@@ -64,7 +67,7 @@ public class Fishmael : MonoBehaviour
       if (dir.y > 0 && dis > distanceTolerance)
       {
 
-        float force = Mathf.Min(maxForce, minForce * addedPercentage);
+        float force = Mathf.Min(maxForce, Random.Range(minForce, maxForce) * addedPercentage);
 
         debugForce = force;
 

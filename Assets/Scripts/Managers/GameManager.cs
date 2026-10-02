@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -31,6 +32,9 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public Fishmael fishmaelPrefab;
   public Shotgun superShotgunPrefab;
 
+  [Header("UI")]
+  [SerializeField] private TMP_InputField fishmaelSpawncountInputField;
+  
   [Header("Skill Addons")]
   public GameObject coinCoffer;
   public bool dealDamageWithShotgun = false;
@@ -39,6 +43,7 @@ public class GameManager : MonoBehaviour, IObserverableSubject
   public bool gainHeartWhenDestroy = false;
   public bool spikeShieldChance = false;
   public float heartOnDestroyChance = 0;
+  public int fishmaelCounts = 1;
 
   [Header("Chunk Difficulty")]
   public int chunkDifficulty = 0;
@@ -192,6 +197,10 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     skillsSet = player.GetComponent<SkillsSet>();
 
     soundMixerManager.InitVolumeSet();
+
+    // Setting
+    fishmaelCounts = GetOrDefaultInt("fishmaelCounts", 1);
+    fishmaelSpawncountInputField.text = fishmaelCounts.ToString();
 
     LoadGame();
   }
@@ -368,6 +377,34 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     SaveGame();
   }
 
+  public void SetFishmaelCount(string valueString)
+  {
+    if (int.TryParse(valueString, out int intValue))
+    {
+      if (intValue <= 1)
+      {
+        fishmaelSpawncountInputField.text = "1";
+        fishmaelCounts = 1;
+      } 
+      else if (intValue >= 99)
+      {
+        fishmaelSpawncountInputField.text = "99";
+        fishmaelCounts = 99;
+      }
+      else
+      {
+        fishmaelCounts = intValue;
+      }
+    }
+    else
+    {
+      fishmaelSpawncountInputField.text = "1";
+      fishmaelCounts = 1;
+    }
+
+    PlayerPrefs.SetInt("fishmaelCounts", fishmaelCounts);
+  }
+
   public void KillPlayer()
   {
     if (player.TryGetComponent(out ShieldComponent shieldComponent))
@@ -503,5 +540,16 @@ public class GameManager : MonoBehaviour, IObserverableSubject
     }
 
     action?.Invoke();
+  }
+
+  private int GetOrDefaultInt(string key, int defaultValue)
+  {
+    if (PlayerPrefs.HasKey(key))
+    {
+      int value = PlayerPrefs.GetInt(key);
+      return value;
+    }
+    
+    return defaultValue;
   }
 }

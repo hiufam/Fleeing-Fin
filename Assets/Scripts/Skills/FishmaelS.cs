@@ -1,3 +1,6 @@
+using System;
+using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class FishmaelS : Skill
@@ -7,7 +10,7 @@ public class FishmaelS : Skill
   public override SkillType SkillType { get => SkillType.Fishmael; }
   
   private Player player;
-  private Fishmael fishmael;
+  private Fishmael[] fishmaels;
   
   public void Initialize(Player player)
   {
@@ -23,15 +26,29 @@ public class FishmaelS : Skill
   public override void Activate()
   {
     base.Activate();
-  
-    fishmael = Instantiate(fishmaelPrefab, player.transform.position, Quaternion.identity);
+
+    fishmaels = new Fishmael[Mathf.Max(1, GameManager.Instance.fishmaelCounts)];
+
+    for (int i = 0; i < fishmaels.Length; i++)
+    {
+      float dx = UnityEngine.Random.Range(-1f, 1f);
+      float dy = UnityEngine.Random.Range(-1f, 1f);
+
+      Fishmael instance = Instantiate(fishmaelPrefab, player.transform.position + new Vector3(dx, dy), Quaternion.identity);
+      fishmaels[i] = instance;
+    }
   }
 
   public override void Deactivate()
   {
     base.Deactivate();
 
-    if (fishmael != null)
-      Destroy(fishmael.gameObject);
+    for (int i = 0; i < fishmaels.Length; i++)
+    {
+      Fishmael instance = fishmaels[i];
+      
+      if (instance != null)
+        Destroy(instance.gameObject);
+    }
   }
 }
