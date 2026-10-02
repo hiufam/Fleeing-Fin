@@ -178,6 +178,9 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     Vector2 touchPos = touchAction.ReadValue<Vector2>();
     touchInputValue = touchPos;
 
+    // Cursor.visible = UI.IsPointerOverUIElement(touchInputValue);
+
+
     if (tabAction.WasPerformedThisFrame())
       OnTab();
 

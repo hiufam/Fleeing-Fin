@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShredderDifficultyScriptable
   shredderDifficultyIncreaseRate: 150
   shredderDifficulties:
-  - speed: 5
-  - speed: 6
   - speed: 7
+  - speed: 7.5
   - speed: 8
+  - speed: 8.5
   - speed: 9
   - speed: 10

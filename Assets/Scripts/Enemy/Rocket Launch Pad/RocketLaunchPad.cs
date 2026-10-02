@@ -71,10 +71,10 @@ public class RocketLaunchPad : Enemy
     }
   }
 
-  void OnEnable()
-  {
-    Init(); 
-  }
+  // void OnEnable()
+  // {
+  //   Init(); 
+  // }
 
   void OnDisable()
   {
@@ -137,7 +137,7 @@ public class RocketLaunchPad : Enemy
     holder.rotation = Quaternion.Euler(new Vector3(0, 0, weaponAngle)); 
   }
 
-  private void Init()
+  public void Init()
   {
     isActivated = true;
     destinationReached = false;

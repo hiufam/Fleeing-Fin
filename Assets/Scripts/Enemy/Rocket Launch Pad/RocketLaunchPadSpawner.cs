@@ -72,6 +72,7 @@ public class RocketLaunchPadSpawner : MonoBehaviour
         RocketLaunchPad go = (RocketLaunchPad)rocketLaunchPadPool.pool.Get();
 
         go.homing = AllowHomingRocket();
+        go.Init();
 
         go.transform.position = spawnPos;
         go.transform.SetParent(gameObject.transform);

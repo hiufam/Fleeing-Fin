@@ -20,13 +20,13 @@ MonoBehaviour:
     obstacles: 01000000
   - sideRockets: 0
     obstaclesSpawnChance: 1
-    overrideObjectsDensityScale: 40
+    overrideObjectsDensityScale: 60
     obstacles: 01000000
   - sideRockets: 0
     obstaclesSpawnChance: 1
-    overrideObjectsDensityScale: 50
+    overrideObjectsDensityScale: 70
     obstacles: 0100000000000000
   - sideRockets: 0
     obstaclesSpawnChance: 1
-    overrideObjectsDensityScale: 50
+    overrideObjectsDensityScale: 70
     obstacles: 010000000000000002000000
