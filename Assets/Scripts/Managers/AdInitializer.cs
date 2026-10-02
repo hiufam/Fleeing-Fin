@@ -10,14 +10,17 @@ public class AdsInitializer : MonoBehaviour, IUnityAdsInitializationListener
 
   void Awake()
   {
-    try
+    if (Application.isMobilePlatform)
     {
-      InitializeAds();      
-    }
-    catch (System.Exception e)
-    {
-      Debug.Log("Error during Ad Initialization: " + e.ToString());
-      throw;
+      try
+      {
+        InitializeAds();      
+      }
+      catch (System.Exception e)
+      {
+        Debug.Log("Error during Ad Initialization: " + e.ToString());
+        throw;
+      }
     }
   }
 

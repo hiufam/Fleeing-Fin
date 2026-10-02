@@ -54,7 +54,7 @@ MonoBehaviour:
     prefab: {fileID: 1552931002895558583, guid: 031731f471501524ba3a4e1e44b8b5e2, type: 3}
     variantData: {fileID: 11400000, guid: 2051c9cb036334e439293931ea593567, type: 2}
   - objectType: 7
-    spawnWeight: 2
+    spawnWeight: 1
     maxInstances: 1
     prefab: {fileID: 7019721901856742858, guid: 7255d4712a6d4f04094d904805ca443b, type: 3}
     variantData: {fileID: 11400000, guid: 6382bdf32ecb77e4dbfffda68fd43fee, type: 2}
