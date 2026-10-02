@@ -78,6 +78,20 @@ public class Spike : ChunkObject
     simpleAnimator.Play();
   }
 
+  public override void EnableSound()
+  {
+    base.EnableSound();
+    
+    if (chunkObjectActive)
+      electricitySoundSource.enabled = true;
+  }
+
+  public override void DisableSound()
+  {
+    base.DisableSound();
+    electricitySoundSource.enabled = false;
+  }
+
   public override void Destruct()
   {
     base.Destruct();

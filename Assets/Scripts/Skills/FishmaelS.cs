@@ -35,6 +35,9 @@ public class FishmaelS : Skill
       float dy = UnityEngine.Random.Range(-1f, 1f);
 
       Fishmael instance = Instantiate(fishmaelPrefab, player.transform.position + new Vector3(dx, dy), Quaternion.identity);
+
+      // Clamp maximum sound sources
+      instance.Initialize(player, soundEnabled: i < 5);
       fishmaels[i] = instance;
     }
   }

@@ -269,6 +269,30 @@ public class TerrainView : MonoBehaviour
     playerAbsoluteChunkIndex = GetActualPositionChunkIndices(playerChunkIndex);
   }
 
+  // For audio sources optimization
+  private void UpdateSoundSource()
+  {
+    for (int i = 0; i < chunksCache.Length; i++)
+    {
+      ChunkCache chunkCache = chunksCache[i];
+      Chunk chunk = chunkCache.chunk;
+
+      if (
+        chunk.x <= playerAbsoluteChunkIndex.x + 1 && 
+        chunk.x >= playerAbsoluteChunkIndex.x - 1 &&
+        chunk.y <= playerAbsoluteChunkIndex.y + 1 && 
+        chunk.y >= playerAbsoluteChunkIndex.y - 1 
+      )
+      {
+        chunk.chunkObjects.ForEach((obj) => obj.EnableSound());
+      }
+      else
+      {
+        chunk.chunkObjects.ForEach((obj) => obj.DisableSound());        
+      }
+    }
+  }
+
   private void UpdateScenery()
   {
     if (heightLoopMultiplier == 0 && playerAbsoluteChunkIndex.y < 6)
@@ -483,6 +507,7 @@ public class TerrainView : MonoBehaviour
     {
       UpdateChunks();
       UpdateShredderProperties();
+      UpdateSoundSource();
 
       onAbsoluteIndicesChange?.Invoke(playerAbsoluteChunkIndex);
     }

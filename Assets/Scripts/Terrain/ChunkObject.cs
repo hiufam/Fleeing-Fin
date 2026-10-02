@@ -43,7 +43,15 @@ public abstract class ChunkObject : MonoBehaviour, ICleanable, IDestructable
 
   // This will only load once when the object is created for the first time
   public abstract void LoadInitData(object data);
-  
+
+  public virtual void EnableSound()
+  {
+  }
+
+  public virtual void DisableSound()
+  {
+  }
+
   // Must manually be called
   public virtual void EnableChunkObject()
   {

@@ -223,7 +223,22 @@ public class Seeker : ChunkObject, IEnemy
 
   public void Beep()
   {
-    beepSoundSource.Play();
+    if (beepSoundSource.enabled)
+      beepSoundSource.Play();
+  }
+
+  public override void DisableSound()
+  {
+    base.DisableSound();
+   
+    if (chunkObjectActive)
+      beepSoundSource.enabled = false;
+  }
+
+  public override void EnableSound()
+  {
+    base.EnableSound();
+    beepSoundSource.enabled = true;
   }
 
   public void Attack(GameObject target)

@@ -13,13 +13,16 @@ public class Fishmael : MonoBehaviour
   public float teleportDistance = 20;
 
   [Header("SFX")]
+  public bool soundEnabled = true;
   [SerializeField] private AudioSource JumpSoundSource;
+  [SerializeField] private AudioClip JumpSoundClip;
 
   [Header("Debug")]
   public float debugForce;
   public float debugInterval;
 
   private float elaspedTime = 0f;
+  private Unity.Mathematics.float2 randomJumpPitch = new(1f, 2f); 
   private Rigidbody2D playerRB;
   private SpriteRenderer spriteRenderer;
   private Rigidbody2D rb;
@@ -73,8 +76,11 @@ public class Fishmael : MonoBehaviour
 
         rb.AddForce(dir.normalized * force);
 
-        JumpSoundSource.pitch = Random.Range(1f, 1.2f);
-        JumpSoundSource.Play();
+        if (soundEnabled)
+        {
+          JumpSoundSource.pitch = Random.Range(1f, 1.2f);
+          JumpSoundSource.Play();
+        }
       }
       
       elaspedTime = 0f;
@@ -85,9 +91,12 @@ public class Fishmael : MonoBehaviour
     UpdateSpriteAndRotation();
   }
 
-  public void Initialize(Player player)
+  public void Initialize(Player player = null, bool soundEnabled = true)
   {
+    this.soundEnabled = soundEnabled;
     this.player = player;
+
+    JumpSoundSource.enabled = soundEnabled;
   }
 
   private void UpdateSpriteAndRotation()

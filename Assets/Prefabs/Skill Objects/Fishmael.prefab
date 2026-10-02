@@ -142,6 +142,7 @@ MonoBehaviour:
   distanceTolerance: 2
   teleportDistance: 50
   JumpSoundSource: {fileID: 1357037309238857777}
+  JumpSoundClip: {fileID: 8300000, guid: 39028cdfc38a2d64da7c87d725002635, type: 3}
   debugForce: 0
   debugInterval: 0
 --- !u!1 &3557525360668523943

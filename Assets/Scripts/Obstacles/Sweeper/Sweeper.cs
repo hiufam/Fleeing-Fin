@@ -220,6 +220,20 @@ public class Sweeper : ChunkObject
     base.DisableChunkObject();
   }
 
+  public override void EnableSound()
+  {
+    base.EnableSound();
+
+    if (chunkObjectActive)
+      electricalAudioSource.enabled = true;
+  }
+
+  public override void DisableSound()
+  {
+    base.DisableSound();
+    electricalAudioSource.enabled = false;
+  }
+
   public override void Destruct()
   {
     base.Destruct();
