@@ -51,7 +51,7 @@ public class Slug : Projectile
   // Source: https://www.youtube.com/watch?v=0HKSvT2gcuk
   private void SpawnSharpnelParticles()
   {
-    Quaternion spawnRotation = Quaternion.FromToRotation(Vector2.right, direction * -1);
+    Quaternion spawnRotation = Quaternion.FromToRotation(Vector2.right, direction);
     projectileShrapnelParticleInstance = Instantiate(projectileShrapnelParticle, transform.position, spawnRotation);
   }
 }

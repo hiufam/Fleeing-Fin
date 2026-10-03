@@ -5,16 +5,20 @@ using UnityEngine.InputSystem.LowLevel;
 public class Bullet : Projectile
 {
   [Header("Attributes")]
-  public bool dealDamage = false;
+  public float dealMoreDamage = 0f;
 
   [Header("SFX")]
   public AudioClip[] impactSoundClips; 
   public AudioClip innerImpactSoundClips; 
 
+  [Header("Particles")]
+  [SerializeField] private ParticleSystem projectileShrapnelParticle;
+
   public override ProjectileType Type => ProjectileType.Bullet;
 
   private Collider2D col;
-  
+  private ParticleSystem projectileShrapnelParticleInstance;
+
   private EnemyType[] eTypes = { EnemyType.Rocket, EnemyType.Seeker, EnemyType.Sweeper }; 
 
   private void Awake()
@@ -38,11 +42,23 @@ public class Bullet : Projectile
     if (gameObject.activeSelf)
       pool.Release(this);
 
+    // NPC
+    if (collidedGameObj.layer == 8 && collidedGameObj.TryGetComponent(out Penguin penguin))
+    {
+      penguin.Knockback(direction, fromBullet: true);
+      penguin.Destruct();
+
+      SpawnSharpnelParticles();
+
+      return;
+    }
+
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
     {
+      healthComponent.AffectHealth(-0.6f - dealMoreDamage);
 
-      healthComponent.AffectHealth(-damage);
-      
+      SpawnSharpnelParticles();
+
       if (collidedGameObj.TryGetComponent(out IEnemy enemy) && eTypes.Contains(enemy.EType))
       {
         SoundFXManager.instance.PlaySoundFXClipMixture(impactSoundClips, transform, 
@@ -50,6 +66,8 @@ public class Bullet : Projectile
           volModifer: 0.5f
         );
       }
+
+      return;
     }
   }
 
@@ -57,13 +75,19 @@ public class Bullet : Projectile
   {
     if (toggle)
     {
-      dealDamage = true;
-      col.enabled = true;
+      dealMoreDamage = 0.4f;
+      // col.enabled = true;
     }
     else
     {
-      dealDamage = false;
-      col.enabled = false;    
+      dealMoreDamage = 0f;
+      // col.enabled = false;    
     }
+  }
+
+  private void SpawnSharpnelParticles()
+  {
+    // Quaternion spawnRotation = Quaternion.FromToRotation(Vector2.right, direction);
+    projectileShrapnelParticleInstance = Instantiate(projectileShrapnelParticle, transform.position, Quaternion.identity);
   }
 }

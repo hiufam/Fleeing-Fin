@@ -30,6 +30,7 @@ public class Penguin : NPC
   [SerializeField] private AudioClip quackSoundClip;
   [SerializeField] private AudioSource quackSoundSource;
   [SerializeField] private AudioSource walkSoundSource;
+  [SerializeField] private AudioClip hurtSoundClip;
 
 
   [Header("State Machine")]
@@ -52,8 +53,11 @@ public class Penguin : NPC
   public PenguinPlatform? penguinPlatform;
   private Collider2D penguinPlatformCollider;
   private Rigidbody2D rb;
+  private Collider2D cl;
   private Transform spriteTransform;
   private Coroutine quackCoroutine;
+  private LayerMask destructLayer;
+  private LayerMask defaultLayers;
 
   #region Data Fetching
   public override object GetData()
@@ -79,11 +83,15 @@ public class Penguin : NPC
   {
     // Components
     rb = GetComponent<Rigidbody2D>();
+    cl = GetComponent<BoxCollider2D>();
 
     // Initialize states
     idleState = new PenguinIdleState(this);
     wanderState = new PenguinWanderState(this);
     stateContext = new StateContext();
+
+    defaultLayers = LayerMask.GetMask("Player Projectile", "Default");
+    destructLayer = LayerMask.GetMask("Default");
 
     spriteTransform = spriteRenderer.transform;
 
@@ -99,6 +107,9 @@ public class Penguin : NPC
   private void Start()
   {
     StartChunkObject();
+
+    // playerProjectileLayer = LayerMask.NameToLayer("Player Projectile");    
+    // defaultLayer = LayerMask.NameToLayer("Default");
   }
 
   private void FixedUpdate()
@@ -120,6 +131,8 @@ public class Penguin : NPC
   private void OnEnable()
   {
     EnableChunkObject();
+    cl.includeLayers = defaultLayers;
+    cl.excludeLayers = ~defaultLayers;
   }
 
   private void OnDisable()
@@ -188,8 +201,28 @@ public class Penguin : NPC
 
     if (Chunk != null)
       RemoveFromChunk();
+  
+    cl.includeLayers = destructLayer;
+    cl.excludeLayers = ~destructLayer;
   }
   #endregion
+
+  public void Knockback(Vector2 direction, bool fromBullet = false)
+  {
+    if (chunkObjectActive)
+    {
+      rb.AddForce(700f * direction);
+      rb.AddTorque(UnityEngine.Random.Range(0, 2) > 0 ? -200 : 200);
+      
+      if (fromBullet)
+      {
+        SoundFXManager.instance.PlaySoundFXClip(hurtSoundClip, transform, 
+          pitch: new(1.5f, 1.7f),
+          volModifer: 0.5f
+        );
+      }
+    }
+  }
 
   public void Reanimate()
   {

@@ -253,7 +253,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4112966250326360473}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -336,8 +336,9 @@ MonoBehaviour:
   speed: 30
   damage: 1
   direction: {x: 1, y: 0}
-  dealDamage: 0
+  dealMoreDamage: 0.5
   impactSoundClips:
   - {fileID: 8300000, guid: 18767bbe569b3344080ca288f0efef78, type: 3}
   - {fileID: 8300000, guid: 240ec379543dc704c8c9eeb2ea43dd2f, type: 3}
   innerImpactSoundClips: {fileID: 8300000, guid: fea0d579a2f083145ac8c353de0b38b9, type: 3}
+  projectileShrapnelParticle: {fileID: 5953425948030918431, guid: 7709824f89b313346b7fdfe3c5e71775, type: 3}
