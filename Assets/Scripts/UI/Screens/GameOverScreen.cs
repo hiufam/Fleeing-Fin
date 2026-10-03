@@ -19,8 +19,8 @@ public class GameOverScreen : MonoBehaviour
   private Animator animator;
   private Animator reviveButtonAnimator;
   private Animator doubleCoinButtonAnimator;
-  private bool reviveEnable = false;
-  private bool doubleEnable = false;
+  // private bool reviveEnable = false;
+  // private bool doubleEnable = false;
 
   private void Awake()
   {
@@ -64,44 +64,39 @@ public class GameOverScreen : MonoBehaviour
 
     if (allowMonitization && Application.isMobilePlatform)
     {
-      if (reviveEnable) 
-        DisableRevive();
-      
-      if (doubleEnable) 
-        DisableDouble();
+      DisableRevive();
+      DisableDouble();
     }
   }
 
   public void EnableRevive()
   {
-    reviveButtonAnimator.ResetTrigger(DisableHash);
-    reviveButtonAnimator.SetTrigger(EnableHash);
-
-    reviveEnable = true;
+    if (GameManager.Instance.reviveCount >= 1)
+    {
+      reviveButtonAnimator.ResetTrigger(DisableHash);
+      reviveButtonAnimator.SetTrigger(EnableHash);
+    }
   }
 
   public void DisableRevive()
   {
     reviveButtonAnimator.ResetTrigger(EnableHash);
     reviveButtonAnimator.SetTrigger(DisableHash);
-
-    reviveEnable = false;
   }
 
   public void EnableDouble()
   {
-    doubleCoinButtonAnimator.ResetTrigger(DisableHash);
-    doubleCoinButtonAnimator.SetTrigger(EnableHash);  
-
-    doubleEnable = true;
+    if (GameManager.Instance.doubleCoinCount >= 1)
+    {
+      doubleCoinButtonAnimator.ResetTrigger(DisableHash);
+      doubleCoinButtonAnimator.SetTrigger(EnableHash);  
+    }
   }
 
   public void DisableDouble()
   {
     doubleCoinButtonAnimator.ResetTrigger(EnableHash);
     doubleCoinButtonAnimator.SetTrigger(DisableHash);
-
-    doubleEnable = false;
   }
 
   public void SetCoinText(string coin)

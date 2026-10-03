@@ -382,7 +382,7 @@ public class Shop : MonoBehaviour, IObserver, ISaveable<ShopSaveData>
       
       if (foundShopItem != null)
       {
-        foundShopItem.price = shopItemData.price;
+        // foundShopItem.price = shopItemData.price;
         foundShopItem.quantity = shopItemData.quantity;
       }
     }
