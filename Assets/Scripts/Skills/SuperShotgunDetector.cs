@@ -10,7 +10,7 @@ public class SuperShotgunDetector : MonoBehaviour
   public Transform nearestObjectTransform;
   public List<GameObject> detectedGameObjects = new();
 
-  private bool allowAttack = true;
+  private bool allowAttack = false;
   private bool beginAttack = false;
   private bool hidden = false;
   private float hideElapsedTime = 0f;
@@ -27,6 +27,7 @@ public class SuperShotgunDetector : MonoBehaviour
 
   private void OnEnable()
   {
+    allowAttack = false;
     detectionCorountine = StartCoroutine(DetectionRoutine());
   }
 
@@ -45,7 +46,9 @@ public class SuperShotgunDetector : MonoBehaviour
     }
 
     if (allowAttack && !beginAttack)
+    {
       StartCoroutine(AttackRoutine());
+    }
   } 
 
   public void Init(Shotgun shotgun)
