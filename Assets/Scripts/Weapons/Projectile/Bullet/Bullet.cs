@@ -55,7 +55,7 @@ public class Bullet : Projectile
 
     if (collidedGameObj.TryGetComponent(out HealthComponent healthComponent) && collidedGameObj.activeSelf)
     {
-      healthComponent.AffectHealth(-0.6f - dealMoreDamage);
+      healthComponent.AffectHealth(damage - dealMoreDamage);
 
       SpawnSharpnelParticles();
 
@@ -75,7 +75,7 @@ public class Bullet : Projectile
   {
     if (toggle)
     {
-      dealMoreDamage = 0.4f;
+      dealMoreDamage = 0.5f;
       // col.enabled = true;
     }
     else
