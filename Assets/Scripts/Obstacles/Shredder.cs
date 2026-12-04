@@ -75,28 +75,39 @@ public class Shredder : MonoBehaviour, IObserver
 
   void FixedUpdate()
   {
-    UpdateMovement();
     if (destination != null)
     {
-      if (destinationReached) return;
+      UpdateMovementDestination();
+    }
+    else
+    {
+      UpdateMovement();
+    }
+  }
 
-      Move2(origin, direction);
+  private void UpdateMovementDestination()
+  {
+    if (destinationReached) return;
 
-      if (destinationCheck == DestinationCheck.Vertical && Mathf.Abs(transform.localPosition.y - destination.Value.y) < 2)
-      {
-        onReachDestination?.Invoke();
-        destinationReached = true;
-        RemoveDestination();
-      }
+    float distanceTravel = 0f;
 
-      if (destinationCheck == DestinationCheck.Horizontal && Mathf.Abs(transform.localPosition.x - destination.Value.x) < 2)
-      {
-        onReachDestination?.Invoke();
-        destinationReached = true;
-        RemoveDestination();
-      }
+    if (destinationCheck == DestinationCheck.Vertical)
+    {
+      distanceTravel = Mathf.Abs(transform.localPosition.y - origin.y);
+    }
 
-      return;
+    if (destinationCheck == DestinationCheck.Horizontal)
+    {
+      distanceTravel = Mathf.Abs(transform.localPosition.x - origin.x);
+    }
+
+    Move2(direction, distanceTravel);
+
+    if (distanceTotal - distanceTravel < 2)
+    {
+      onReachDestination?.Invoke();
+      destinationReached = true;
+      RemoveDestination(); 
     }
   }
 
@@ -131,6 +142,7 @@ public class Shredder : MonoBehaviour, IObserver
     destination = des;
     distanceTotal = Vector2.Distance(transform.localPosition, des);
     origin = new Vector2(transform.localPosition.x, transform.localPosition.y);
+    closingSpeed = speed;
   }
 
   public void RemoveDestination()
@@ -147,20 +159,18 @@ public class Shredder : MonoBehaviour, IObserver
     transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.deltaTime * dir;
   }
 
-  private void Move2(Vector2 origin, Vector2 dir, float finalDistance = 50f)
+  private void Move2(Vector2 dir, float distanceTravel)
   {
-    float distanceTraveled = finalDistance - (distanceTotal - Vector2.Distance(transform.localPosition, origin));
+    float eval = Mathf.Max(0, animationCurve.Evaluate(distanceTravel / distanceTotal));
+    currentSpeed = closingSpeed + speedModifier * eval;
 
-    if (distanceTraveled < 0 ) currentSpeed = closingSpeed + speedModifier;
-    else
+    transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.fixedDeltaTime * dir;
+
+    if (playerXSticky)
     {
-      currentSpeed = closingSpeed + speedModifier * animationCurve.Evaluate(distanceTraveled / finalDistance);    
+      transform.position = new Vector2(playerTransform.position.x, transform.position.y);
     }
-
-    transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.deltaTime * dir;
   }
-
-
 
   private void UpdateMovement()
   {

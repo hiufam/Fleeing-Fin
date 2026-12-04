@@ -16141,15 +16141,6 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.5
-      value: 0.9999988
-      inSlope: -0.0037540975
-      outSlope: -0.0037540975
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 1
-      outWeight: 0.33333334
-    - serializedVersion: 3
       time: 1
       value: 0
       inSlope: 0
@@ -30399,8 +30390,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   shieldComponent: {fileID: 1463458034}
-  maxHealth: 2
-  health: 2
+  maxHealth: 99
+  health: 99
   isInvulnerable: 0
   isDead: 0
   affectSelfOnly: 0
@@ -34594,15 +34585,6 @@ MonoBehaviour:
       weightedMode: 0
       inWeight: 0
       outWeight: 0
-    - serializedVersion: 3
-      time: 0.5
-      value: 0.9999988
-      inSlope: -0.0037540975
-      outSlope: -0.0037540975
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 1
-      outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
       value: 0
