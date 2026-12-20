@@ -93,12 +93,12 @@ public class Shredder : MonoBehaviour, IObserver
 
     if (destinationCheck == DestinationCheck.Vertical)
     {
-      distanceTravel = Mathf.Abs(transform.localPosition.y - origin.y);
+      distanceTravel = Mathf.Abs(transform.position.y - origin.y);
     }
 
     if (destinationCheck == DestinationCheck.Horizontal)
     {
-      distanceTravel = Mathf.Abs(transform.localPosition.x - origin.x);
+      distanceTravel = Mathf.Abs(transform.position.x - origin.x);
     }
 
     Move2(direction, distanceTravel);
@@ -140,7 +140,16 @@ public class Shredder : MonoBehaviour, IObserver
 
     destinationReached = false;
     destination = des;
-    distanceTotal = Vector2.Distance(transform.localPosition, des);
+
+    if (destinationCheck == DestinationCheck.Vertical)
+    {
+      distanceTotal = Mathf.Abs(transform.position.y - des.y);
+    }
+    else
+    {
+      distanceTotal = Mathf.Abs(transform.position.x - des.x);      
+    }
+
     origin = new Vector2(transform.localPosition.x, transform.localPosition.y);
     closingSpeed = speed;
   }

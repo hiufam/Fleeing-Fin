@@ -23054,8 +23054,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1658490116}
   m_HandleRect: {fileID: 1658490115}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.8280425
+  m_Value: 0.4999998
+  m_Size: 0.8280423
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -26142,7 +26142,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -8.929699}
+  m_AnchoredPosition: {x: 0, y: -0.0000019073486}
   m_SizeDelta: {x: 148, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1207156959
@@ -30390,8 +30390,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthComponent
   shieldComponent: {fileID: 1463458034}
-  maxHealth: 99
-  health: 99
+  maxHealth: 2
+  health: 2
   isInvulnerable: 0
   isDead: 0
   affectSelfOnly: 0
@@ -31777,7 +31777,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 1000}
   m_SizeDelta: {x: 1280, y: 720}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &1511980390
