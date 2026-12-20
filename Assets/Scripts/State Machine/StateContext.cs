@@ -1,9 +1,9 @@
-/// <summary>
-/// Source: https://refactoring.guru/design-patterns/state/csharp/example
-/// </summary>
+using System;
+
 public class StateContext
 {
   public State state = null;
+  public Action<State> OnTransition;
   
   public StateContext(State state = null)
   {
@@ -12,14 +12,15 @@ public class StateContext
 
   public void TransitionTo(State state)
   {
-    if (this.state != null)
-      state.OnExist();
+    this.state?.OnExist();
 
     if (state != null)
     {
       state.OnEnter();
       this.state = state;
       this.state.SetContext(this);
+
+      OnTransition?.Invoke(state);
     }
   }
 
