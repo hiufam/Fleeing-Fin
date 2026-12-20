@@ -126,16 +126,15 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
     players[0] = this;
 
-    if (Application.isMobilePlatform)
-    {
-      isMobile = true;
-      // playerInput.SwitchCurrentControlScheme("Touch", Touchscreen.current);
-    }
-    else
-    {
-      isMobile = false;
-      // playerInput.SwitchCurrentControlScheme("Keyboard&Mouse", Mouse.current, Keyboard.current);
-    }
+    isMobile = true;
+    // if (Application.isMobilePlatform)
+    // {
+    //   isMobile = true;
+    // }
+    // else
+    // {
+    //   isMobile = false;
+    // }
 
     attackAction = InputSystem.actions.FindAction("Attack");
     touchAction = InputSystem.actions.FindAction("Touch");
@@ -393,7 +392,12 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
   public void OnTab()
   {
-    StartGameTouch(touchInputValue);    
+    StartGameTouch(touchInputValue);
+    
+    if (ControlsManager.Instance.controlType == ControlsManager.ControlType.Touch)
+    {
+      AttackTouch(touchInputValue);
+    }
   }
 
   public void OnAttack()
@@ -558,23 +562,42 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
     if (isMobile)
     {
-      if (playerTouchMovement.isMove)
-      {
-        lookVector = playerTouchMovement.movementAmount.normalized;
-      }
+      UpdateMobileLookVector();
     }
     else 
     {
-      if (Mouse.current != null)
-      {
-        Vector2 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        lookVector = (pos - (Vector2)transform.position).normalized;
-      }
+      UpdateDesktopLookVector();
     }
-
 
     arm.transform.right = lookVector;
     shotgun.spriteRenderer.flipY = lookVector.x < 0;
+  }
+
+  private void UpdateMobileLookVector()
+  {
+    switch (ControlsManager.Instance.controlType)
+    {
+      case ControlsManager.ControlType.MovementPad:
+        if (playerTouchMovement.isMove)
+        {
+          lookVector = playerTouchMovement.movementAmount.normalized;
+        }
+        break;
+
+      case ControlsManager.ControlType.Touch:
+        Vector2 pos = Camera.main.ScreenToWorldPoint(touchInputValue);
+        lookVector = (pos - (Vector2)transform.position).normalized;
+        break;
+    }
+  }
+
+  private void UpdateDesktopLookVector()
+  {
+    if (Mouse.current != null)
+    {
+      Vector2 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+      lookVector = (pos - (Vector2)transform.position).normalized;
+    }
   }
 
   private IEnumerator DisableDespawnTimer(GameObject go, float aliveTime = 12f)
@@ -693,7 +716,7 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
     gameEnded = gameManager.gameEnded;
     gamePaused = gameManager.gamePaused;
 
-    if (isMobile)
+    if (isMobile && ControlsManager.Instance.controlType == ControlsManager.ControlType.MovementPad)
     {
       touchCanvas.SetActive(!gamePaused && gameStart && !gameEnded);
       
