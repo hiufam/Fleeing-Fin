@@ -57,10 +57,11 @@ public class SaveManager
 
     string path = GetSavePath();
     string jsonData = JsonUtility.ToJson(saveData, true);
+    string encryptedData = EncryptionUtility.EncryptString(jsonData);
 
     try
     {
-      File.WriteAllText(path, jsonData);
+      File.WriteAllText(path, encryptedData);
 
       Debug.Log($"File.Exists after WriteAllText: {File.Exists(path)}");
 
@@ -93,11 +94,12 @@ public class SaveManager
     if (File.Exists(path))
     {
       string saveContent = File.ReadAllText(path);
+      string decryptedContent = EncryptionUtility.DecryptString(saveContent);
 
-      saveData = JsonUtility.FromJson<SaveData>(saveContent);
+      saveData = JsonUtility.FromJson<SaveData>(decryptedContent);
       HandleLoadData();
 
-      Debug.Log(string.Format("Game Loaded: {0}", saveContent));
+      Debug.Log(string.Format("Game Loaded: {0}", decryptedContent));
     }
   }
 
