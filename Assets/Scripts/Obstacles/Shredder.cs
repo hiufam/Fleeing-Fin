@@ -150,7 +150,7 @@ public class Shredder : MonoBehaviour, IObserver
       distanceTotal = Mathf.Abs(transform.position.x - des.x);      
     }
 
-    origin = new Vector2(transform.localPosition.x, transform.localPosition.y);
+    origin = new Vector2(transform.position.x, transform.position.y);
     closingSpeed = speed;
   }
 
@@ -162,10 +162,10 @@ public class Shredder : MonoBehaviour, IObserver
 
   private void Move(Vector2 origin, Vector2 dir)
   {
-    float distanceTraveled = Vector2.Distance(transform.localPosition, origin);
+    float distanceTraveled = Vector2.Distance(transform.position, origin);
 
     currentSpeed = speed + speedModifier * animationCurve.Evaluate(distanceTraveled / distanceTotal);    
-    transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.deltaTime * dir;
+    transform.position = (Vector2)transform.position + currentSpeed * Time.deltaTime * dir;
   }
 
   private void Move2(Vector2 dir, float distanceTravel)
@@ -173,7 +173,7 @@ public class Shredder : MonoBehaviour, IObserver
     float eval = Mathf.Max(0, animationCurve.Evaluate(distanceTravel / distanceTotal));
     currentSpeed = closingSpeed + speedModifier * eval;
 
-    transform.localPosition = (Vector2)transform.localPosition + currentSpeed * Time.fixedDeltaTime * dir;
+    transform.position = (Vector2)transform.position + currentSpeed * Time.fixedDeltaTime * dir;
 
     if (playerXSticky)
     {

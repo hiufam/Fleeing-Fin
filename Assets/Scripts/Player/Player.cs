@@ -126,15 +126,14 @@ public class Player : MonoBehaviour, IObserver, ISaveable<PlayerSaveData>
 
     players[0] = this;
 
-    isMobile = true;
-    // if (Application.isMobilePlatform)
-    // {
-    //   isMobile = true;
-    // }
-    // else
-    // {
-    //   isMobile = false;
-    // }
+    if (Application.isMobilePlatform)
+    {
+      isMobile = true;
+    }
+    else
+    {
+      isMobile = false;
+    }
 
     attackAction = InputSystem.actions.FindAction("Attack");
     touchAction = InputSystem.actions.FindAction("Touch");

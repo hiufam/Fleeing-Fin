@@ -27,11 +27,11 @@ public class ChallengeArea : MonoBehaviour
 
     shredderLeft.direction = Vector2.right;
     shredderLeft.gameObject.SetActive(true);
-    shredderLeft.SetDestination(shredderPlacement * -1);
+    shredderLeft.SetDestination((Vector2)transform.position + shredderPlacement * -1);
 
     shredderRight.gameObject.SetActive(true);
     shredderRight.direction = Vector2.left;
-    shredderRight.SetDestination(shredderPlacement);
+    shredderRight.SetDestination((Vector2)transform.position + shredderPlacement);
   }
 
   public void RemoveContainment()
@@ -40,7 +40,7 @@ public class ChallengeArea : MonoBehaviour
     Vector2 originPlacement = new Vector2(12, 0);
 
     shredderLeft.direction = Vector2.left;
-    shredderLeft.SetDestination(tempPlacement * -1, () =>
+    shredderLeft.SetDestination((Vector2)transform.position + tempPlacement * -1, () =>
     {
       shredderLeft.gameObject.SetActive(false);
       shredderLeft.transform.localPosition = originPlacement * -1;
@@ -48,7 +48,7 @@ public class ChallengeArea : MonoBehaviour
     });
 
     shredderRight.direction = Vector2.right;
-    shredderRight.SetDestination(tempPlacement, () =>
+    shredderRight.SetDestination((Vector2)transform.position + tempPlacement, () =>
     {
       shredderRight.gameObject.SetActive(false);
       shredderRight.transform.localPosition = originPlacement;
