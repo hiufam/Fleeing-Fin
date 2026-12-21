@@ -39,7 +39,7 @@ public class ControlsManager : MonoBehaviour
 
   public void SetControl(int index)
   {
-    PlayerPrefs.SetFloat("controlType", index);
+    PlayerPrefs.SetInt("controlType", index);
     controlType = (ControlType)index;  
   }
 

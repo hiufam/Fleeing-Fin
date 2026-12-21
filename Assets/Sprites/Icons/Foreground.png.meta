@@ -129,10 +129,10 @@ TextureImporter:
       name: Foreground_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 8
-        width: 63
-        height: 55
+        x: 85
+        y: 95
+        width: 254
+        height: 219
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
