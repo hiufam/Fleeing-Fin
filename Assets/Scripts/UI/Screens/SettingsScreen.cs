@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SettingsScreen : MonoBehaviour
 {
@@ -6,8 +7,14 @@ public class SettingsScreen : MonoBehaviour
   private static readonly int DisableHash = Animator.StringToHash("Disable");
   
   public ScreenBackground screenBackground;
+  public Scrollbar scrollbar;
 
   private Animator animator;
+
+  private void Start()
+  {
+    scrollbar.value = 1;
+  }
 
   private void Awake()
   {

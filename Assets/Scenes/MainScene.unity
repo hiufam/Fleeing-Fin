@@ -33226,6 +33226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsScreen
   screenBackground: {fileID: 51440842}
+  scrollbar: {fileID: 1100584358}
 --- !u!1001 &1513449596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44089,7 +44090,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1280, y: 720}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -45502,7 +45503,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChallengeManager
   running: 0
   challengeZoneSize: 5
-  generateTimer: 0
+  generateTimer: 70
   allowChallenge: 1
   allowObstacles: 0
   challengeCompleted: 1
